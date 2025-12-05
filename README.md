@@ -249,4 +249,29 @@ A comprehensive collection of Three.js documentation files, organized by categor
 - [matrix4.md](https://github.com/TonyGeez/threejs_docs/blob/master/Math/matrix4.md)
 - [plane.md](https://github.com/TonyGeez/threejs_docs/blob/master/Math/plane.md)
 - [quaternion.md](https://github.com/TonyGeez/threejs_docs/blob/master/Math/quaternion.md)
-- [quaternionlinearinterpolant.md](https://github.com/TonyGeez/threejs_docs/blob/master/
+- [quaternionlinearinterpolant.md](https://github.com/TonyGeez/threejs_docs/blob/master//scene.md)
+
+## Textures
+
+- [canvastexture.md](https://github.com/TonyGeez/threejs_docs/blob/master/Textures/canvastexture.md)
+- [compressedarraytexture.md](https://github.com/TonyGeez/threejs_docs/blob/master/Textures/compressedarraytexture.md)
+- [compressedcubetexture.md](https://github.com/TonyGeez/threejs_docs/blob/master/Textures/compressedcubetexture.md)
+- [compressedtexture.md](https://github.com/TonyGeez/threejs_docs/blob/master/Textures/compressedtexture.md)
+- [cubetexture.md](https://github.com/TonyGeez/threejs_docs/blob/master/Textures/cubetexture.md)
+- [data3dtexture.md](https://github.com/TonyGeez/threejs_docs/blob/master/Textures/data3dtexture.md)
+- [dataarraytexture.md](https://github.com/TonyGeez/threejs_docs/blob/master/Textures/dataarraytexture.md)
+- [datatexture.md](https://github.com/TonyGeez/threejs_docs/blob/master/Textures/datatexture.md)
+- [depthtexture.md](https://github.com/TonyGeez/threejs_docs/blob/master/Textures/depthtexture.md)
+- [externaltexture.md](https://github.com/TonyGeez/threejs_docs/blob/master/Textures/externaltexture.md)
+- [framebuffertexture.md](https://github.com/TonyGeez/threejs_docs/blob/master/Textures/framebuffertexture.md)
+- [source.md](https://github.com/TonyGeez/threejs_docs/blob/master/Textures/source.md)
+- [texture.md](https://github.com/TonyGeez/threejs_docs/blob/master/Textures/texture.md)
+- [videoframetexture.md](https://github.com/TonyGeez/threejs_docs/blob/master/Textures/videoframetexture.md)
+- [videotexture.md](https://github.com/TonyGeez/threejs_docs/blob/master/Textures/videotexture.md)
+
+---
+
+## About
+
+This repository contains official documentation for Three.js, organized by module and category. 
+**I am not the author.**
