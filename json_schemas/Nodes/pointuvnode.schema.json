@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PointUVNode.schema.json",
+  "title": "PointUVNode",
+  "description": "A node for representing the uv coordinates of points. Can only be used with a WebGL backend. In WebGPU, point primitives always have the size of one pixel and can thus can't be used as sprite-like objects that display textures.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PointUVNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/accessors/PointUVNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new point uv node."
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isPointUVNode": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true }
+      }
+    }
+  },
+  "$defs": {}
+}

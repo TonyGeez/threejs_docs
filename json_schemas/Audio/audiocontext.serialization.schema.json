@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Audio/AudioContext.serialization.schema.json",
+  "title": "AudioContext (Serialization)",
+  "description": "JSON serialization format produced by AudioContext.toJSON().",
+  "type": "object",
+  "required": ["type"],
+  "properties": {
+    "type": { "type": "string", "description": "The class type name." }
+  },
+  "$defs": {}
+}

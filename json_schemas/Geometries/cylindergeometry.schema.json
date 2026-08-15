@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Geometries/CylinderGeometry.schema.json",
+  "title": "CylinderGeometry",
+  "description": "A geometry class for representing a cylinder.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "CylinderGeometry" },
+    "extends": { "const": "BufferGeometry" },
+    "source": { "const": "src/geometries/CylinderGeometry.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new cylinder geometry.",
+      "properties": {
+        "radiusTop": {
+          "type": "number",
+          "description": "Radius of the cylinder at the top.",
+          "default": 1
+        },
+        "radiusBottom": {
+          "type": "number",
+          "description": "Radius of the cylinder at the bottom.",
+          "default": 1
+        },
+        "height": {
+          "type": "number",
+          "description": "Height of the cylinder.",
+          "default": 1
+        },
+        "radialSegments": {
+          "type": "number",
+          "description": "Number of segmented faces around the circumference of the cylinder.",
+          "default": 32
+        },
+        "heightSegments": {
+          "type": "number",
+          "description": "Number of rows of faces along the height of the cylinder.",
+          "default": 1
+        },
+        "openEnded": {
+          "type": "boolean",
+          "description": "Whether the base of the cylinder is open or capped.",
+          "default": false
+        },
+        "thetaStart": {
+          "type": "number",
+          "description": "Start angle for first segment, in radians.",
+          "default": 0
+        },
+        "thetaLength": {
+          "type": "number",
+          "description": "The central angle, often called theta, of the circular sector, in radians. The default value results in a complete cylinder.",
+          "default": "Math.PI*2"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "Holds the constructor parameters that have been used to generate the geometry. Any modification after instantiation does not change the geometry."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "fromJSON": {
+          "type": "object",
+          "description": "Factory method for creating an instance of this class from the given JSON object.",
+          "properties": {
+            "data": { "type": "object", "description": "A JSON object representing the serialized geometry." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

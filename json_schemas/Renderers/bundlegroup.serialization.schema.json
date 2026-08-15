@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/BundleGroup.serialization.schema.json",
+  "title": "BundleGroup (Serialization)",
+  "description": "JSON serialization format produced by BundleGroup.toJSON().",
+  "type": "object",
+  "required": ["type", "version"],
+  "properties": {
+    "type": { "type": "string", "description": "This property is only relevant for detecting types during serialization/deserialization. It should always match the class name.", "default": "BundleGroup" },
+    "version": { "type": "number", "description": "The bundle group's version.", "default": 0 }
+  },
+  "$defs": {}
+}

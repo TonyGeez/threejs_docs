@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/BuiltinNode.schema.json",
+  "title": "BuiltinNode",
+  "description": "The node allows to set values for built-in shader variables. That is required for features like hardware-accelerated vertex clipping.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "BuiltinNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/accessors/BuiltinNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new builtin node.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the built-in shader variable."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isBuiltinNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the built-in shader variable."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "generate": {
+          "type": "object",
+          "description": "Generates the code snippet of the builtin node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

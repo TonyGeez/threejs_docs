@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/BasicLightMapNode.schema.json",
+  "title": "BasicLightMapNode",
+  "description": "A specific version of IrradianceNode that is only relevant for MeshBasicNodeMaterial. Since the material is unlit, it requires a special scaling factor for the light map.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "BasicLightMapNode" },
+    "extends": { "const": "LightingNode" },
+    "source": { "const": "src/nodes/lighting/BasicLightMapNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new basic light map node.",
+      "properties": {
+        "lightMapNode": {
+          "type": "object",
+          "description": "The light map node.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "lightMapNode": {
+          "type": "object",
+          "description": "The light map node."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

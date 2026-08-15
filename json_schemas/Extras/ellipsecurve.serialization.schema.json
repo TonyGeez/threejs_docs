@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/EllipseCurve.serialization.schema.json",
+  "title": "EllipseCurve (Serialization)",
+  "description": "JSON serialization format produced by EllipseCurve.toJSON().",
+  "type": "object",
+  "required": ["type", "aX", "aY", "xRadius", "yRadius", "aStartAngle", "aEndAngle", "aClockwise", "aRotation"],
+  "properties": {
+    "type": { "type": "string", "description": "The type property is used for detecting the object type in context of serialization/deserialization." },
+    "aX": { "type": "number", "description": "The X center of the ellipse." },
+    "aY": { "type": "number", "description": "The Y center of the ellipse." },
+    "xRadius": { "type": "number", "description": "The radius of the ellipse in the x direction." },
+    "yRadius": { "type": "number", "description": "The radius of the ellipse in the y direction." },
+    "aStartAngle": { "type": "number", "description": "The start angle of the curve in radians starting from the positive X axis." },
+    "aEndAngle": { "type": "number", "description": "The end angle of the curve in radians starting from the positive X axis." },
+    "aClockwise": { "type": "boolean", "description": "Whether the ellipse is drawn clockwise or not." },
+    "aRotation": { "type": "number", "description": "The rotation angle of the ellipse in radians, counterclockwise from the positive X axis." }
+  },
+  "$defs": {}
+}

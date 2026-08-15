@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Lights/DirectionalLight.serialization.schema.json",
+  "title": "DirectionalLight (Serialization)",
+  "description": "JSON serialization format produced by DirectionalLight.toJSON().",
+  "type": "object",
+  "required": ["color", "intensity"],
+  "properties": {
+    "color": { "type": "number", "description": "The light's color.", "default": "0xffffff" },
+    "intensity": { "type": "number", "description": "The light's strength/intensity.", "default": 1 },
+    "shadow": { "$ref": "#/$defs/DirectionalLightShadow", "description": "This property holds the light's shadow configuration." }
+  },
+  "$defs": {
+    "DirectionalLightShadow": {
+      "type": "object",
+      "description": "Represents the shadow configuration of directional lights."
+    }
+  }
+}

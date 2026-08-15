@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/Info.schema.json",
+  "title": "Info",
+  "description": "This renderer module provides a series of statistical information about the GPU memory and the rendering process. Useful for debugging and monitoring.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Info" },
+    "extends": { "const": null },
+    "source": { "const": "src/renderers/common/Info.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new info component."
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "autoReset": {
+          "type": "boolean",
+          "description": "Whether frame related metrics should automatically be resetted or not. This property should be set to false by apps which manage their own animation loop. They must then call renderer.info.reset() once per frame manually.",
+          "default": true
+        },
+        "calls": {
+          "type": "number",
+          "description": "The number of render calls since the app has been started.",
+          "default": 0
+        },
+        "compute": {
+          "type": "object",
+          "description": "Compute related metrics.",
+          "properties": {
+            "calls": { "type": "number", "description": "The number of compute calls since the app has been started." },
+            "frameCalls": { "type": "number", "description": "The number of compute calls of the current frame." },
+            "timestamp": { "type": "number", "description": "The timestamp of the frame when using renderer.computeAsync()." }
+          }
+        },
+        "frame": {
+          "type": "number",
+          "description": "The current frame ID. This ID is managed by NodeFrame.",
+          "default": 0
+        },
+        "memory": {
+          "type": "object",
+          "description": "Memory related metrics.",
+          "properties": {
+            "geometries": { "type": "number", "description": "The number of active geometries." },
+            "textures": { "type": "number", "description": "The number of active textures." }
+          }
+        },
+        "render": {
+          "type": "object",
+          "description": "Render related metrics.",
+          "properties": {
+            "calls": { "type": "number", "description": "The number of render calls since the app has been started." },
+            "frameCalls": { "type": "number", "description": "The number of render calls of the current frame." },
+            "drawCalls": { "type": "number", "description": "The number of draw calls of the current frame." },
+            "triangles": { "type": "number", "description": "The number of rendered triangle primitives of the current frame." },
+            "points": { "type": "number", "description": "The number of rendered point primitives of the current frame." },
+            "lines": { "type": "number", "description": "The number of rendered line primitives of the current frame." },
+            "timestamp": { "type": "number", "description": "The timestamp of the frame." }
+          }
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "reset": {
+          "type": "object",
+          "description": "Performs a complete reset of the object."
+        },
+        "resetFrame": {
+          "type": "object",
+          "description": "Resets frame related metrics."
+        },
+        "update": {
+          "type": "object",
+          "description": "This method should be executed per draw call and updates the corresponding metrics.",
+          "properties": {
+            "object": { "type": "object", "description": "The 3D object that is going to be rendered." },
+            "count": { "type": "number", "description": "The vertex or index count." },
+            "instanceCount": { "type": "number", "description": "The instance count." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

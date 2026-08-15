@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/WebGLRenderer.serialization.schema.json",
+  "title": "WebGLRenderer (Serialization)",
+  "description": "JSON serialization format produced by WebGLRenderer.toJSON().",
+  "type": "object",
+  "required": ["isWebGLRenderer"],
+  "properties": {
+    "isWebGLRenderer": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+    "coordinateSystem": { "type": "number", "description": "Defines the coordinate system of the renderer.", "default": "WebGLCoordinateSystem" },
+    "outputColorSpace": { "type": "string", "description": "Defines the output color space of the renderer.", "default": "SRGBColorSpace" },
+    "toneMapping": { "type": "number", "description": "The tone mapping technique of the renderer.", "default": "NoToneMapping" },
+    "toneMappingExposure": { "type": "number", "description": "Exposure level of tone mapping.", "default": 1 },
+    "localClippingEnabled": { "type": "boolean", "description": "Whether the renderer respects object-level clipping planes or not.", "default": false }
+  },
+  "$defs": {}
+}

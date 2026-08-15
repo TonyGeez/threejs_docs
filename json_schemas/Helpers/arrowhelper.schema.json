@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Helpers/ArrowHelper.schema.json",
+  "title": "ArrowHelper",
+  "description": "An 3D arrow object for visualizing directions.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ArrowHelper" },
+    "extends": { "const": "Object3D" },
+    "source": { "const": "src/helpers/ArrowHelper.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new arrow helper.",
+      "properties": {
+        "dir": {
+          "type": "object",
+          "description": "The (normalized) direction vector.",
+          "default": "(0, 0, 1)"
+        },
+        "origin": {
+          "type": "object",
+          "description": "Point at which the arrow starts.",
+          "default": "(0, 0, 0)"
+        },
+        "length": {
+          "type": "number",
+          "description": "Length of the arrow in world units.",
+          "default": 1
+        },
+        "color": {
+          "type": "number",
+          "description": "Color of the arrow.",
+          "default": "0xffff00"
+        },
+        "headLength": {
+          "type": "number",
+          "description": "The length of the head of the arrow.",
+          "default": "length*0.2"
+        },
+        "headWidth": {
+          "type": "number",
+          "description": "The width of the head of the arrow.",
+          "default": "headLength*0.2"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "cone": {
+          "type": "object",
+          "description": "The cone part of the arrow helper."
+        },
+        "line": {
+          "type": "object",
+          "description": "The line part of the arrow helper."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "dispose": {
+          "type": "object",
+          "description": "Frees the GPU-related resources allocated by this instance. Call this method whenever this instance is no longer used in your app."
+        },
+        "setColor": {
+          "type": "object",
+          "description": "Sets the color of the helper.",
+          "properties": {
+            "color": { "type": "number", "description": "The color to set." }
+          }
+        },
+        "setDirection": {
+          "type": "object",
+          "description": "Sets the direction of the helper.",
+          "properties": {
+            "dir": { "type": "object", "description": "The normalized direction vector." }
+          }
+        },
+        "setLength": {
+          "type": "object",
+          "description": "Sets the length of the helper.",
+          "properties": {
+            "length": { "type": "number", "description": "Length of the arrow in world units." },
+            "headLength": { "type": "number", "description": "The length of the head of the arrow.", "default": "length*0.2" },
+            "headWidth": { "type": "number", "description": "The width of the head of the arrow.", "default": "headLength*0.2" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

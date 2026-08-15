@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/AnimationLoader.schema.json",
+  "title": "AnimationLoader",
+  "description": "Class for loading animation clips in the JSON format. The files are internally loaded via FileLoader.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "AnimationLoader" },
+    "extends": { "const": "Loader" },
+    "source": { "const": "src/loaders/AnimationLoader.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new animation loader.",
+      "properties": {
+        "manager": { "type": "object", "description": "The loading manager." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "load": {
+          "type": "object",
+          "description": "Starts loading from the given URL and pass the loaded animations as an array holding instances of AnimationClip to the onLoad() callback.",
+          "properties": {
+            "url": { "type": "string", "description": "The path/URL of the file to be loaded. This can also be a data URI." },
+            "onLoad": { "type": "object", "description": "Executed when the loading process has been finished." },
+            "onProgress": { "type": "object", "description": "Executed while the loading is in progress." },
+            "onError": { "type": "object", "description": "Executed when errors occur." }
+          }
+        },
+        "parse": {
+          "type": "object",
+          "description": "Parses the given JSON object and returns an array of animation clips.",
+          "properties": {
+            "json": { "type": "object", "description": "The serialized animation clips." },
+            "returns": { "type": "array", "items": { "$ref": "#/$defs/AnimationClip" } }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "AnimationClip": {
+      "type": "object",
+      "description": "A reusable set of keyframe tracks which represent an animation."
+    }
+  }
+}

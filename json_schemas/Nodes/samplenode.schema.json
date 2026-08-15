@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/SampleNode.schema.json",
+  "title": "SampleNode",
+  "description": "Class representing a node that samples a value using a provided callback function.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "SampleNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/utils/SampleNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Creates an instance of SampleNode.",
+      "properties": {
+        "callback": { "type": "object", "description": "The function to be called when sampling. Should accept a UV node and return a value." },
+        "uvNode": { "type": "object", "description": "The UV node to be used in the texture sampling.", "default": null }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isSampleNode": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "uvNode": { "type": "object", "description": "Represents the texture coordinates.", "default": null }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getNodeType": {
+          "type": "object",
+          "description": "Returns the type of the node."
+        },
+        "sample": {
+          "type": "object",
+          "description": "Calls the callback function with the provided UV node.",
+          "properties": {
+            "uvNode": { "type": "object", "description": "The UV node or value to be passed to the callback." }
+          }
+        },
+        "setup": {
+          "type": "object",
+          "description": "Sets up the node by sampling with the default UV accessor."
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

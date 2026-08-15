@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/RendererReferenceNode.schema.json",
+  "title": "RendererReferenceNode",
+  "description": "This node is a special type of reference node which is intended for linking renderer properties with node values. When changing renderer.toneMappingExposure, the node value of exposureNode will automatically be updated.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "RendererReferenceNode" },
+    "extends": { "const": "ReferenceBaseNode" },
+    "source": { "const": "src/nodes/accessors/RendererReferenceNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new renderer reference node.",
+      "properties": {
+        "property": { "type": "string", "description": "The name of the property the node refers to." },
+        "uniformType": { "type": "string", "description": "The uniform type that should be used to represent the property value." },
+        "renderer": { "type": "object", "description": "The renderer the property belongs to. When no renderer is set, the node refers to the renderer of the current state.", "default": null }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "renderer": { "type": "object", "description": "The renderer the property belongs to. When no renderer is set, the node refers to the renderer of the current state.", "default": null }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "updateReference": {
+          "type": "object",
+          "description": "Updates the reference based on the given state. The state is only evaluated RendererReferenceNode#renderer is not set.",
+          "properties": {
+            "state": { "type": "object", "description": "The current state." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

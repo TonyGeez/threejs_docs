@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/AnimationLoader.serialization.schema.json",
+  "title": "AnimationLoader (Serialization)",
+  "description": "JSON serialization format produced by AnimationLoader.toJSON().",
+  "type": "object",
+  "required": [],
+  "properties": {},
+  "$defs": {}
+}

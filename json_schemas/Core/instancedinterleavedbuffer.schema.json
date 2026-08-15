@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/InstancedInterleavedBuffer.schema.json",
+  "title": "InstancedInterleavedBuffer",
+  "description": "An instanced version of an interleaved buffer.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "InstancedInterleavedBuffer" },
+    "extends": { "const": "InterleavedBuffer" },
+    "source": { "const": "src/core/InstancedInterleavedBuffer.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new instanced interleaved buffer.",
+      "properties": {
+        "array": { "type": "array", "description": "A typed array with a shared buffer storing attribute data." },
+        "stride": { "type": "number", "description": "The number of typed-array elements per vertex." },
+        "meshPerAttribute": { "type": "number", "description": "Defines how often a value of this interleaved buffer should be repeated.", "default": 1 }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isInstancedInterleavedBuffer": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "meshPerAttribute": { "type": "number", "description": "Defines how often a value of this buffer attribute should be repeated, see InstancedBufferAttribute#meshPerAttribute.", "default": 1 }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

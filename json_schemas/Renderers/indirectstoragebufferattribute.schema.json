@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/IndirectStorageBufferAttribute.schema.json",
+  "title": "IndirectStorageBufferAttribute",
+  "description": "This special type of buffer attribute is intended for compute shaders. It can be used to encode draw parameters for indirect draw calls.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "IndirectStorageBufferAttribute" },
+    "extends": { "const": "StorageBufferAttribute" },
+    "source": { "const": "src/renderers/common/IndirectStorageBufferAttribute.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new storage buffer attribute.",
+      "properties": {
+        "count": { "type": "number", "description": "The item count. It is also valid to pass a Uint32Array as an argument. The subsequent parameter is then obsolete." },
+        "itemSize": { "type": "number", "description": "The item size." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isIndirectStorageBufferAttribute": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

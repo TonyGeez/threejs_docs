@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Objects/LineSegments.serialization.schema.json",
+  "title": "LineSegments (Serialization)",
+  "description": "JSON serialization format produced by LineSegments.toJSON().",
+  "type": "object",
+  "required": ["uuid", "type"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the line segments." },
+    "type": { "type": "string", "description": "The class type name." },
+    "name": { "type": "string", "description": "The name of the line segments." },
+    "geometry": { "type": "string", "description": "The UUID of the geometry." },
+    "material": { "type": "string", "description": "The UUID of the material." },
+    "matrix": { "type": "array", "items": { "type": "number" }, "description": "The local transformation matrix." }
+  },
+  "$defs": {}
+}

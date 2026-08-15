@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Textures/Data3DTexture.schema.json",
+  "title": "Data3DTexture",
+  "description": "Creates a three-dimensional texture from raw data, with parameters to divide it into width, height, and depth.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Data3DTexture" },
+    "extends": { "const": "Texture" },
+    "source": { "const": "src/textures/Data3DTexture.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new data array texture.",
+      "properties": {
+        "data": {
+          "type": "object",
+          "description": "The buffer data.",
+          "default": null
+        },
+        "width": {
+          "type": "number",
+          "description": "The width of the texture.",
+          "default": 1
+        },
+        "height": {
+          "type": "number",
+          "description": "The height of the texture.",
+          "default": 1
+        },
+        "depth": {
+          "type": "number",
+          "description": "The depth of the texture.",
+          "default": 1
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "flipY": {
+          "type": "boolean",
+          "description": "If set to true, the texture is flipped along the vertical axis when uploaded to the GPU. Overwritten and set to false by default.",
+          "default": false
+        },
+        "generateMipmaps": {
+          "type": "boolean",
+          "description": "Whether to generate mipmaps (if possible) for a texture. Overwritten and set to false by default.",
+          "default": false
+        },
+        "image": {
+          "type": "object",
+          "description": "The image definition of a data texture."
+        },
+        "isData3DTexture": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "magFilter": {
+          "type": "number",
+          "description": "How the texture is sampled when a texel covers more than one pixel. Overwritten and set to NearestFilter by default.",
+          "default": "NearestFilter"
+        },
+        "minFilter": {
+          "type": "number",
+          "description": "How the texture is sampled when a texel covers less than one pixel. Overwritten and set to NearestFilter by default.",
+          "default": "NearestFilter"
+        },
+        "unpackAlignment": {
+          "type": "number",
+          "description": "Specifies the alignment requirements for the start of each pixel row in memory. Overwritten and set to 1 by default.",
+          "default": 1
+        },
+        "wrapR": {
+          "type": "number",
+          "description": "This defines how the texture is wrapped in the depth and corresponds to W in UVW mapping.",
+          "default": "ClampToEdgeWrapping"
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

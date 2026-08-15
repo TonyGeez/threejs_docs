@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/DirectionalLightNode.schema.json",
+  "title": "DirectionalLightNode",
+  "description": "Module for representing directional lights as nodes.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "DirectionalLightNode" },
+    "extends": { "const": "AnalyticLightNode" },
+    "source": { "const": "src/nodes/lighting/DirectionalLightNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new directional light node.",
+      "properties": {
+        "light": {
+          "type": "object",
+          "description": "The directional light source.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "light": {
+          "type": "object",
+          "description": "The directional light source.",
+          "default": null
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

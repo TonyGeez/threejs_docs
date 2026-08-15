@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/RTTNode.schema.json",
+  "title": "RTTNode",
+  "description": "RTTNode takes another node and uses it with a QuadMesh to render into a texture (RTT). This module is especially relevant in context of post processing where certain nodes require texture input for their effects. With the helper function convertToTexture() which is based on this module, the node system can automatically ensure texture input if required.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "RTTNode" },
+    "extends": { "const": "TextureNode" },
+    "source": { "const": "src/nodes/utils/RTTNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new RTT node.",
+      "properties": {
+        "node": { "type": "object", "description": "The node to render a texture with." },
+        "width": { "type": "number", "description": "The width of the internal render target. If not width is applied, the render target is automatically resized.", "default": null },
+        "height": { "type": "number", "description": "The height of the internal render target.", "default": null },
+        "options": { "type": "object", "description": "The options for the internal render target.", "default": "{type:HalfFloatType}" }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "autoUpdate": { "type": "boolean", "description": "Whether the texture should automatically be updated or not.", "default": true },
+        "height": { "type": "number", "description": "The height of the internal render target.", "default": null },
+        "isRTTNode": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "node": { "type": "object", "description": "The node to render a texture with." },
+        "pixelRatio": { "type": "number", "description": "The pixel ratio", "default": 1 },
+        "renderTarget": { "type": "object", "description": "The render target" },
+        "needsUpdate": { "type": "boolean", "description": "Whether the texture requires an update or not.", "default": true },
+        "updateBeforeType": { "type": "string", "description": "The updateBeforeType is set to NodeUpdateType.RENDER since the node updates the texture once per render in its RTTNode#updateBefore method.", "default": "render" },
+        "width": { "type": "number", "description": "The width of the internal render target. If not width is applied, the render target is automatically resized.", "default": null }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "setPixelRatio": {
+          "type": "object",
+          "description": "Sets the pixel ratio. This will also resize the render target.",
+          "properties": {
+            "pixelRatio": { "type": "number", "description": "The pixel ratio to set." }
+          }
+        },
+        "setSize": {
+          "type": "object",
+          "description": "Sets the size of the internal render target",
+          "properties": {
+            "width": { "type": "number", "description": "The width to set." },
+            "height": { "type": "number", "description": "The width to set." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

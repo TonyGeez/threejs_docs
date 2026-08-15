@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Lights/RectAreaLight.schema.json",
+  "title": "RectAreaLight",
+  "description": "This class emits light uniformly across the face a rectangular plane. This light type can be used to simulate light sources such as bright windows or strip lighting.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "RectAreaLight" },
+    "extends": { "const": "Light" },
+    "source": { "const": "src/lights/RectAreaLight.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new area light.",
+      "properties": {
+        "color": {
+          "type": "number",
+          "description": "The light's color.",
+          "default": "0xffffff"
+        },
+        "intensity": {
+          "type": "number",
+          "description": "The light's strength/intensity.",
+          "default": 1
+        },
+        "width": {
+          "type": "number",
+          "description": "The width of the light.",
+          "default": 10
+        },
+        "height": {
+          "type": "number",
+          "description": "The height of the light.",
+          "default": 10
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "height": {
+          "type": "number",
+          "description": "The height of the light.",
+          "default": 10
+        },
+        "isRectAreaLight": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "power": {
+          "type": "number",
+          "description": "The light's power. Power is the luminous power of the light measured in lumens (lm). Changing the power will also change the light's intensity."
+        },
+        "width": {
+          "type": "number",
+          "description": "The width of the light.",
+          "default": 10
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

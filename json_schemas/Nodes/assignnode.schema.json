@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/AssignNode.schema.json",
+  "title": "AssignNode",
+  "description": "These node represents an assign operation. Meaning a node is assigned to another node.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "AssignNode" },
+    "extends": { "const": "TempNode" },
+    "source": { "const": "src/nodes/core/AssignNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new assign node.",
+      "properties": {
+        "targetNode": {
+          "type": "object",
+          "description": "The target node."
+        },
+        "sourceNode": {
+          "type": "object",
+          "description": "The source type."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isAssignNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "sourceNode": {
+          "type": "object",
+          "description": "The source node."
+        },
+        "targetNode": {
+          "type": "object",
+          "description": "The target node."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "hasDependencies": {
+          "type": "object",
+          "description": "Whether this node is used more than once in context of other nodes. This method is overwritten since it always returns false (assigns are unique)."
+        },
+        "needsSplitAssign": {
+          "type": "object",
+          "description": "Whether a split is required when assigning source to target. This can happen when the component length of target and source data type does not match.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

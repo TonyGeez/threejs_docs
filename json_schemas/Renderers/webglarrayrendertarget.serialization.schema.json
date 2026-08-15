@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/WebGLArrayRenderTarget.serialization.schema.json",
+  "title": "WebGLArrayRenderTarget (Serialization)",
+  "description": "JSON serialization format produced by WebGLArrayRenderTarget.toJSON().",
+  "type": "object",
+  "required": ["isWebGLArrayRenderTarget"],
+  "properties": {
+    "isWebGLArrayRenderTarget": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true }
+  },
+  "$defs": {}
+}

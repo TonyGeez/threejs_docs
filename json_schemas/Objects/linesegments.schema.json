@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Objects/LineSegments.schema.json",
+  "title": "LineSegments",
+  "description": "A series of lines drawn between pairs of vertices.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "LineSegments" },
+    "extends": { "const": "Line" },
+    "source": { "const": "src/objects/LineSegments.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new line segments.",
+      "properties": {
+        "geometry": {
+          "type": "object",
+          "description": "The line geometry."
+        },
+        "material": {
+          "type": "object",
+          "description": "The line material."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isLineSegments": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

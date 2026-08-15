@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/RenderTarget3D.schema.json",
+  "title": "RenderTarget3D",
+  "description": "Represents a 3D render target.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "RenderTarget3D" },
+    "extends": { "const": "RenderTarget" },
+    "source": { "const": "src/core/RenderTarget3D.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new 3D render target.",
+      "properties": {
+        "width": { "type": "number", "description": "The width of the render target.", "default": 1 },
+        "height": { "type": "number", "description": "The height of the render target.", "default": 1 },
+        "depth": { "type": "number", "description": "The height of the render target.", "default": 1 },
+        "options": { "type": "object", "description": "The configuration object." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isRenderTarget3D": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "texture": { "type": "object", "description": "Overwritten with a different texture type." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

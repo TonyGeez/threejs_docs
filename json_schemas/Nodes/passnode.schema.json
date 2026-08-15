@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PassNode.schema.json",
+  "title": "PassNode",
+  "description": "Represents a render pass (sometimes called beauty pass) in context of post processing. This pass produces a render for the given scene and camera and can provide multiple outputs via MRT for further processing.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PassNode" },
+    "extends": { "const": "TempNode" },
+    "source": { "const": "src/nodes/display/PassNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new pass node.",
+      "properties": {
+        "scope": { "type": "string", "description": "The scope of the pass. The scope determines whether the node outputs color or depth." },
+        "scene": { "type": "object", "description": "A reference to the scene." },
+        "camera": { "type": "object", "description": "A reference to the camera." },
+        "options": { "type": "object", "description": "Options for the internal render target." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "camera": { "type": "object", "description": "A reference to the camera." },
+        "isGlobal": { "type": "boolean", "description": "This flag is used for global cache.", "default": true },
+        "isPassNode": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "options": { "type": "object", "description": "Options for the internal render target." },
+        "renderTarget": { "type": "object", "description": "The pass's render target." },
+        "scene": { "type": "object", "description": "A reference to the scene." },
+        "scope": { "type": "string", "description": "The scope of the pass. The scope determines whether the node outputs color or depth." },
+        "updateBeforeType": { "type": "string", "description": "The updateBeforeType is set to NodeUpdateType.FRAME since the node renders the scene once per frame in its PassNode#updateBefore method.", "default": "frame" }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "precompile": {
+          "type": "object",
+          "description": "Precompiles the pass. Note that this method must be called after the pass configuration is complete. So calls like setMRT() and getTextureNode() must proceed the precompilation.",
+          "properties": {
+            "renderer": { "type": "object", "description": "The renderer." }
+          }
+        },
+        "dispose": {
+          "type": "object",
+          "description": "Frees internal resources. Should be called when the node is no longer in use."
+        },
+        "getLayers": {
+          "type": "object",
+          "description": "Gets the current layer configuration of the pass."
+        },
+        "getLinearDepthNode": {
+          "type": "object",
+          "description": "Returns a linear depth node of this pass.",
+          "properties": {
+            "outputName": { "type": "string", "description": "The output name to get the linear depth node for. In most cases the default 'depth' can be used however the parameter exists for custom depth outputs.", "default": "depth" }
+          }
+        },
+        "getMRTNode": {
+          "type": "object",
+          "description": "Returns the current MRT node."
+        },
+        "getPreviousTexture": {
+          "type": "object",
+          "description": "Returns the texture holding the data of the previous frame for the given output name.",
+          "properties": {
+            "outputName": { "type": "string", "description": "The output name to get the texture for." }
+          }
+        },
+        "getPreviousTextureNode": {
+          "type": "object",
+          "description": "Returns the previous texture node for the given output name.",
+          "properties": {
+            "outputName": { "type": "string", "description": "The output name to get the previous texture node for.", "default": "output" }
+          }
+        },
+        "getResolution": {
+          "type": "object",
+          "description": "Gets the current resolution of the pass."
+        },
+        "getResolutionScale": {
+          "type": "object",
+          "description": "Gets the current resolution scale of the pass."
+        },
+        "getTexture": {
+          "type": "object",
+          "description": "Returns the texture for the given output name.",
+          "properties": {
+            "outputName": { "type": "string", "description": "The output name to get the texture for." }
+          }
+        },
+        "getTextureNode": {
+          "type": "object",
+          "description": "Returns the texture node for the given output name.",
+          "properties": {
+            "outputName": { "type": "string", "description": "The output name to get the texture node for.", "default": "output" }
+          }
+        },
+        "getViewZNode": {
+          "type": "object",
+          "description": "Returns a viewZ node of this pass.",
+          "properties": {
+            "outputName": { "type": "string", "description": "The output name to get the viewZ node for. In most cases the default 'depth' can be used however the parameter exists for custom depth outputs.", "default": "depth" }
+          }
+        },
+        "setLayers": {
+          "type": "object",
+          "description": "Sets the layer configuration that should be used when rendering the pass.",
+          "properties": {
+            "layers": { "type": "object", "description": "The layers object to set." }
+          }
+        },
+        "setMRT": {
+          "type": "object",
+          "description": "Sets the given MRT node to setup MRT for this pass.",
+          "properties": {
+            "mrt": { "type": "object", "description": "The MRT object." }
+          }
+        },
+        "setPixelRatio": {
+          "type": "object",
+          "description": "Sets the pixel ratio the pass's render target and updates the size.",
+          "properties": {
+            "pixelRatio": { "type": "number", "description": "The pixel ratio to set." }
+          }
+        },
+        "setResolution": {
+          "type": "object",
+          "description": "Sets the resolution for the pass. The resolution is a factor that is multiplied with the renderer's width and height.",
+          "properties": {
+            "resolution": { "type": "number", "description": "The resolution to set. A value of 1 means full resolution." }
+          }
+        },
+        "setResolutionScale": {
+          "type": "object",
+          "description": "Sets the resolution scale for the pass. The resolution scale is a factor that is multiplied with the renderer's width and height.",
+          "properties": {
+            "resolutionScale": { "type": "number", "description": "The resolution scale to set. A value of 1 means full resolution." }
+          }
+        },
+        "setScissor": {
+          "type": "object",
+          "description": "This method allows to define the pass's scissor rectangle. By default, the scissor rectangle is kept in sync with the pass's dimensions. To reverse the process and use auto-sizing again, call the method with null as the single argument.",
+          "properties": {
+            "x": { "type": "number", "description": "The horizontal coordinate for the lower left corner of the box in logical pixel unit. Instead of passing four arguments, the method also works with a single four-dimensional vector." },
+            "y": { "type": "number", "description": "The vertical coordinate for the lower left corner of the box in logical pixel unit." },
+            "width": { "type": "number", "description": "The width of the scissor box in logical pixel unit." },
+            "height": { "type": "number", "description": "The height of the scissor box in logical pixel unit." }
+          }
+        },
+        "setSize": {
+          "type": "object",
+          "description": "Sets the size of the pass's render target. Honors the pixel ratio.",
+          "properties": {
+            "width": { "type": "number", "description": "The width to set." },
+            "height": { "type": "number", "description": "The height to set." }
+          }
+        },
+        "setViewport": {
+          "type": "object",
+          "description": "This method allows to define the pass's viewport. By default, the viewport is kept in sync with the pass's dimensions. To reverse the process and use auto-sizing again, call the method with null as the single argument.",
+          "properties": {
+            "x": { "type": "number", "description": "The horizontal coordinate for the lower left corner of the viewport origin in logical pixel unit." },
+            "y": { "type": "number", "description": "The vertical coordinate for the lower left corner of the viewport origin in logical pixel unit." },
+            "width": { "type": "number", "description": "The width of the viewport in logical pixel unit." },
+            "height": { "type": "number", "description": "The height of the viewport in logical pixel unit." }
+          }
+        },
+        "swapTextures": {
+          "type": "object",
+          "description": "Switches current and previous textures for the given output name.",
+          "properties": {
+            "outputName": { "type": "string", "description": "The output name." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

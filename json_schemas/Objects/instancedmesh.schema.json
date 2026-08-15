@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Objects/InstancedMesh.schema.json",
+  "title": "InstancedMesh",
+  "description": "A special version of a mesh with instanced rendering support.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "InstancedMesh" },
+    "extends": { "const": "Mesh" },
+    "source": { "const": "src/objects/InstancedMesh.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new instanced mesh.",
+      "properties": {
+        "geometry": {
+          "type": "object",
+          "description": "The mesh geometry."
+        },
+        "material": {
+          "type": "object",
+          "description": "The mesh material."
+        },
+        "count": {
+          "type": "number",
+          "description": "The number of instances."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "boundingBox": {
+          "type": "object",
+          "description": "The bounding box of the instanced mesh. Can be computed via InstancedMesh#computeBoundingBox.",
+          "default": null
+        },
+        "boundingSphere": {
+          "type": "object",
+          "description": "The bounding sphere of the instanced mesh. Can be computed via InstancedMesh#computeBoundingSphere.",
+          "default": null
+        },
+        "count": {
+          "type": "number",
+          "description": "The number of instances."
+        },
+        "instanceColor": {
+          "type": "object",
+          "description": "Represents the color of all instances. You have to set its BufferAttribute#needsUpdate flag to true if you modify instanced data via InstancedMesh#setColorAt.",
+          "default": null
+        },
+        "instanceMatrix": {
+          "type": "object",
+          "description": "Represents the local transformation of all instances. You have to set its BufferAttribute#needsUpdate flag to true if you modify instanced data via InstancedMesh#setMatrixAt."
+        },
+        "isInstancedMesh": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "morphTexture": {
+          "type": "object",
+          "description": "Represents the morph target weights of all instances. You have to set its Texture#needsUpdate flag to true if you modify instanced data via InstancedMesh#setMorphAt.",
+          "default": null
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "computeBoundingBox": {
+          "type": "object",
+          "description": "Computes the bounding box of the instanced mesh, and updates InstancedMesh#boundingBox. The bounding box is not automatically computed by the engine; this method must be called by your app. You may need to recompute the bounding box if an instance is transformed via InstancedMesh#setMatrixAt."
+        },
+        "computeBoundingSphere": {
+          "type": "object",
+          "description": "Computes the bounding sphere of the instanced mesh, and updates InstancedMesh#boundingSphere The engine automatically computes the bounding sphere when it is needed, e.g., for ray casting or view frustum culling. You may need to recompute the bounding sphere if an instance is transformed via InstancedMesh#setMatrixAt."
+        },
+        "dispose": {
+          "type": "object",
+          "description": "Frees the GPU-related resources allocated by this instance. Call this method whenever this instance is no longer used in your app."
+        },
+        "getColorAt": {
+          "type": "object",
+          "description": "Gets the color of the defined instance.",
+          "properties": {
+            "index": { "type": "number", "description": "The instance index." },
+            "target": { "type": "object", "description": "The target object that is used to store the method's result." },
+            "returns": { "type": "object" }
+          }
+        },
+        "getMatrixAt": {
+          "type": "object",
+          "description": "Gets the local transformation matrix of the defined instance.",
+          "properties": {
+            "index": { "type": "number", "description": "The instance index." },
+            "target": { "type": "object", "description": "The target object that is used to store the method's result." },
+            "returns": { "type": "object" }
+          }
+        },
+        "getMorphAt": {
+          "type": "object",
+          "description": "Gets the morph target weights of the defined instance.",
+          "properties": {
+            "index": { "type": "number", "description": "The instance index." },
+            "target": { "type": "object", "description": "The target object that is used to store the method's result." },
+            "returns": { "type": "object" }
+          }
+        },
+        "setColorAt": {
+          "type": "object",
+          "description": "Sets the given color to the defined instance. Make sure you set the needsUpdate flag of InstancedMesh#instanceColor to true after updating all the colors.",
+          "properties": {
+            "index": { "type": "number", "description": "The instance index." },
+            "color": { "type": "object", "description": "The instance color." }
+          }
+        },
+        "setMatrixAt": {
+          "type": "object",
+          "description": "Sets the given local transformation matrix to the defined instance. Make sure you set the needsUpdate flag of InstancedMesh#instanceMatrix to true after updating all the colors.",
+          "properties": {
+            "index": { "type": "number", "description": "The instance index." },
+            "matrix": { "type": "object", "description": "The local transformation." }
+          }
+        },
+        "setMorphAt": {
+          "type": "object",
+          "description": "Sets the morph target weights to the defined instance. Make sure you set the needsUpdate flag of InstancedMesh#morphTexture to true after updating all the influences.",
+          "properties": {
+            "index": { "type": "number", "description": "The instance index." },
+            "mesh": { "type": "object", "description": "A mesh which morphTargetInfluences property containing the morph target weights of a single instance." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

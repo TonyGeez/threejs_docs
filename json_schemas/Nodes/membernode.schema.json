@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/MemberNode.schema.json",
+  "title": "MemberNode",
+  "description": "Base class for representing member access on an object-like node data structures.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "MemberNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/utils/MemberNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a member node.",
+      "properties": {
+        "node": {
+          "type": "object",
+          "description": "The struct node."
+        },
+        "property": {
+          "type": "string",
+          "description": "The property name."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isMemberNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "property": {
+          "type": "string",
+          "description": "The property name."
+        },
+        "node": {
+          "type": "object",
+          "description": "The struct node."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

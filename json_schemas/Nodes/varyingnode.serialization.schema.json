@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/VaryingNode.serialization.schema.json",
+  "title": "VaryingNode (Serialization)",
+  "description": "JSON serialization format produced by VaryingNode.toJSON().",
+  "type": "object",
+  "required": ["node"],
+  "properties": {
+    "node": { "type": "object", "description": "The node for which a varying should be created." },
+    "name": { "type": "string", "description": "The name of the varying in the shader. If no name is defined, the node system auto-generates one.", "default": null },
+    "interpolation": { "type": "string", "description": "The interpolation sampling type of varying data.", "default": null },
+    "interpolationType": { "type": "string", "description": "The interpolation type of the varying data.", "default": null }
+  },
+  "$defs": {}
+}

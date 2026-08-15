@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/BufferAttribute.serialization.schema.json",
+  "title": "BufferAttribute (Serialization)",
+  "description": "JSON serialization format produced by BufferAttribute.toJSON().",
+  "type": "object",
+  "required": ["itemSize", "type", "array", "normalized"],
+  "properties": {
+    "itemSize": { "type": "number", "description": "The number of values of the array that should be associated with a particular vertex." },
+    "type": { "type": "string", "description": "The value type name." },
+    "array": { "type": "array", "description": "The array holding the attribute data." },
+    "normalized": { "type": "boolean", "description": "Whether the data are normalized or not." },
+    "name": { "type": "string", "description": "The name of the buffer attribute." },
+    "usage": { "type": "number", "description": "Defines the intended usage pattern of the data store for optimization purposes." }
+  }
+}

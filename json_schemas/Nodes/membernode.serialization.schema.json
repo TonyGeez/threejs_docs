@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/MemberNode.serialization.schema.json",
+  "title": "MemberNode (Serialization)",
+  "description": "JSON serialization format produced by MemberNode.toJSON().",
+  "type": "object",
+  "required": ["node", "property"],
+  "properties": {
+    "node": { "type": "object", "description": "The struct node." },
+    "property": { "type": "string", "description": "The property name." }
+  },
+  "$defs": {}
+}

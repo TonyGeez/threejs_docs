@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Lights/PointLightShadow.schema.json",
+  "title": "PointLightShadow",
+  "description": "Represents the shadow configuration of point lights.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PointLightShadow" },
+    "extends": { "const": "LightShadow" },
+    "source": { "const": "src/lights/PointLightShadow.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new point light shadow.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isPointLightShadow": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "updateMatrices": {
+          "type": "object",
+          "description": "Update the matrices for the camera and shadow, used internally by the renderer.",
+          "properties": {
+            "light": { "$ref": "#/$defs/Light", "description": "The light for which the shadow is being rendered." },
+            "viewportIndex": { "type": "number", "description": "The viewport index.", "default": 0 }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Light": {
+      "type": "object",
+      "description": "Abstract base class for lights."
+    }
+  }
+}

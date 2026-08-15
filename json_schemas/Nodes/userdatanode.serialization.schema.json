@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/UserDataNode.serialization.schema.json",
+  "title": "UserDataNode (Serialization)",
+  "description": "JSON serialization format produced by UserDataNode.toJSON().",
+  "type": "object",
+  "required": ["property", "inputType"],
+  "properties": {
+    "property": { "type": "string", "description": "The property name that should be referenced by the node." },
+    "inputType": { "type": "string", "description": "The node data type of the reference." },
+    "userData": { "type": "object", "description": "A reference to the userData object. If not provided, the userData property of the 3D object that uses the node material is evaluated.", "default": null }
+  },
+  "$defs": {}
+}

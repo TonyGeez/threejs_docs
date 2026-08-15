@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/NodeFunction.schema.json",
+  "title": "NodeFunction",
+  "description": "Base class for node functions. A derived module must be implemented for each supported native shader language. Similar to other Node* modules, this class is only relevant during the building process and not used in user-level code.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "NodeFunction" },
+    "extends": { "const": null },
+    "source": { "const": "src/nodes/core/NodeFunction.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new node function.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The node type. This type is the return type of the node function."
+        },
+        "inputs": {
+          "type": "array",
+          "description": "The function's inputs.",
+          "items": { "$ref": "#/$defs/NodeFunctionInput" }
+        },
+        "name": {
+          "type": "string",
+          "description": "The function's name.",
+          "default": ""
+        },
+        "precision": {
+          "type": "string",
+          "description": "The precision qualifier.",
+          "default": ""
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "type": "array",
+          "description": "The function's inputs.",
+          "items": { "$ref": "#/$defs/NodeFunctionInput" }
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the uniform.",
+          "default": ""
+        },
+        "precision": {
+          "type": "string",
+          "description": "The precision qualifier.",
+          "default": ""
+        },
+        "type": {
+          "type": "string",
+          "description": "The node type. This type is the return type of the node function."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getCode": {
+          "type": "object",
+          "description": "This method returns the native code of the node function.",
+          "properties": {
+            "name": { "type": "string", "description": "The function's name." },
+            "returns": { "type": "string" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "NodeFunctionInput": {
+      "type": "object",
+      "description": "Describes the input of a NodeFunction."
+    }
+  }
+}

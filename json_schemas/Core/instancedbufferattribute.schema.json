@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/InstancedBufferAttribute.schema.json",
+  "title": "InstancedBufferAttribute",
+  "description": "An instanced version of a buffer attribute.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "InstancedBufferAttribute" },
+    "extends": { "const": "BufferAttribute" },
+    "source": { "const": "src/core/InstancedBufferAttribute.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new instanced buffer attribute.",
+      "properties": {
+        "array": { "type": "array", "description": "The array holding the attribute data." },
+        "itemSize": { "type": "number", "description": "The item size." },
+        "normalized": { "type": "boolean", "description": "Whether the data are normalized or not.", "default": false },
+        "meshPerAttribute": { "type": "number", "description": "How often a value of this buffer attribute should be repeated.", "default": 1 }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isInstancedBufferAttribute": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "meshPerAttribute": { "type": "number", "description": "Defines how often a value of this buffer attribute should be repeated. A value of one means that each value of the instanced attribute is used for a single instance. A value of two means that each value is used for two consecutive instances (and so on).", "default": 1 }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

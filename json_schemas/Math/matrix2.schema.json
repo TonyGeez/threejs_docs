@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Matrix2.schema.json",
+  "title": "Matrix2",
+  "description": "Represents a 2x2 matrix.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Matrix2" },
+    "extends": { "const": null },
+    "source": { "const": "src/math/Matrix2.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new 2x2 matrix. The arguments are supposed to be in row-major order. If no arguments are provided, the constructor initializes the matrix as an identity matrix.",
+      "properties": {
+        "n11": { "type": "number", "description": "1-1 matrix element." },
+        "n12": { "type": "number", "description": "1-2 matrix element." },
+        "n21": { "type": "number", "description": "2-1 matrix element." },
+        "n22": { "type": "number", "description": "2-2 matrix element." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "elements": {
+          "type": "array",
+          "items": { "type": "number" },
+          "description": "A column-major list of matrix values."
+        },
+        "isMatrix2": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "fromArray": {
+          "type": "object",
+          "description": "Sets the elements of the matrix from the given array.",
+          "properties": {
+            "array": { "type": "array", "description": "The matrix elements in column-major order." },
+            "offset": { "type": "number", "description": "Index of the first element in the array.", "default": 0 },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "identity": {
+          "type": "object",
+          "description": "Sets this matrix to the 2x2 identity matrix.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "set": {
+          "type": "object",
+          "description": "Sets the elements of the matrix.The arguments are supposed to be in row-major order.",
+          "properties": {
+            "n11": { "type": "number", "description": "1-1 matrix element." },
+            "n12": { "type": "number", "description": "1-2 matrix element." },
+            "n21": { "type": "number", "description": "2-1 matrix element." },
+            "n22": { "type": "number", "description": "2-2 matrix element." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

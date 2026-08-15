@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/SceneNode.serialization.schema.json",
+  "title": "SceneNode (Serialization)",
+  "description": "JSON serialization format produced by SceneNode.toJSON().",
+  "type": "object",
+  "required": ["scope"],
+  "properties": {
+    "scope": { "type": "string", "description": "The scope defines the type of scene property that is accessed." },
+    "scene": { "type": "object", "description": "A reference to the scene that is going to be accessed." }
+  },
+  "$defs": {}
+}

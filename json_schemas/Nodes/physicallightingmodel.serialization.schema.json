@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PhysicalLightingModel.serialization.schema.json",
+  "title": "PhysicalLightingModel (Serialization)",
+  "description": "JSON serialization format produced by PhysicalLightingModel.toJSON().",
+  "type": "object",
+  "required": ["clearcoat", "sheen", "iridescence", "anisotropy", "transmission", "dispersion"],
+  "properties": {
+    "clearcoat": { "type": "boolean", "description": "Whether clearcoat is supported or not.", "default": false },
+    "sheen": { "type": "boolean", "description": "Whether sheen is supported or not.", "default": false },
+    "iridescence": { "type": "boolean", "description": "Whether iridescence is supported or not.", "default": false },
+    "anisotropy": { "type": "boolean", "description": "Whether anisotropy is supported or not.", "default": false },
+    "transmission": { "type": "boolean", "description": "Whether transmission is supported or not.", "default": false },
+    "dispersion": { "type": "boolean", "description": "Whether dispersion is supported or not.", "default": false }
+  },
+  "$defs": {}
+}

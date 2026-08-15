@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/MathUtils.serialization.schema.json",
+  "title": "MathUtils (Serialization)",
+  "description": "JSON serialization format produced by MathUtils.toJSON().",
+  "type": "object",
+  "properties": {},
+  "$defs": {}
+}

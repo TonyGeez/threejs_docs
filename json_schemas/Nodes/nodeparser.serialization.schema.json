@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/NodeParser.serialization.schema.json",
+  "title": "NodeParser (Serialization)",
+  "description": "JSON serialization format produced by NodeParser.toJSON().",
+  "type": "object",
+  "required": [],
+  "properties": {},
+  "$defs": {}
+}

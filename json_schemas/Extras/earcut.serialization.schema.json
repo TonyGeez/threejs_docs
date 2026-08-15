@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/Earcut.serialization.schema.json",
+  "title": "Earcut (Serialization)",
+  "description": "JSON serialization format produced by Earcut.toJSON().",
+  "type": "object",
+  "required": [],
+  "properties": {},
+  "$defs": {}
+}

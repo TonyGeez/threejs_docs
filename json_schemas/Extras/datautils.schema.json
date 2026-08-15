@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/DataUtils.schema.json",
+  "title": "DataUtils",
+  "description": "A class containing utility functions for data.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "DataUtils" },
+    "extends": { "const": null },
+    "source": { "const": "src/extras/DataUtils.js" },
+    "constructor": {
+      "type": "object",
+      "description": "A class containing utility functions for data.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "fromHalfFloat": {
+          "type": "object",
+          "description": "Returns a single precision floating point value (FP32) from the given half precision floating point value (FP16).",
+          "properties": {
+            "val": { "type": "number", "description": "A half precision floating point value." },
+            "returns": { "type": "number" }
+          }
+        },
+        "toHalfFloat": {
+          "type": "object",
+          "description": "Returns a half precision floating point value (FP16) from the given single precision floating point value (FP32).",
+          "properties": {
+            "val": { "type": "number", "description": "A single precision floating point value." },
+            "returns": { "type": "number" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

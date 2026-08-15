@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ToneMappingNode.schema.json",
+  "title": "ToneMappingNode",
+  "description": "This node represents a tone mapping operation.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ToneMappingNode" },
+    "extends": { "const": "TempNode" },
+    "source": { "const": "src/nodes/display/ToneMappingNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new tone mapping node.",
+      "properties": {
+        "toneMapping": {
+          "type": "number",
+          "description": "The tone mapping type."
+        },
+        "exposureNode": {
+          "type": "object",
+          "description": "The tone mapping exposure."
+        },
+        "colorNode": {
+          "type": "object",
+          "description": "The color node to process.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "colorNode": {
+          "type": "object",
+          "description": "Represents the color to process.",
+          "default": null
+        },
+        "exposureNode": {
+          "type": "object",
+          "description": "The tone mapping exposure.",
+          "default": null
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "customCacheKey": {
+          "type": "object",
+          "description": "Overwrites the default customCacheKey() implementation by including the tone mapping type into the cache key."
+        },
+        "getToneMapping": {
+          "type": "object",
+          "description": "Gets the tone mapping type."
+        },
+        "setToneMapping": {
+          "type": "object",
+          "description": "Sets the tone mapping type.",
+          "properties": {
+            "toneMapping": { "type": "number", "description": "The tone mapping type." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

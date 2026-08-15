@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/SpotLightNode.serialization.schema.json",
+  "title": "SpotLightNode (Serialization)",
+  "description": "JSON serialization format produced by SpotLightNode.toJSON().",
+  "type": "object",
+  "required": ["light"],
+  "properties": {
+    "light": { "type": "object", "description": "The spot light source." }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Lights/ProjectorLight.schema.json",
+  "title": "ProjectorLight",
+  "description": "A projector light version of SpotLight. Can only be used with WebGPURenderer.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ProjectorLight" },
+    "extends": { "const": "SpotLight" },
+    "source": { "const": "src/lights/webgpu/ProjectorLight.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new projector light.",
+      "properties": {
+        "color": {
+          "type": "number",
+          "description": "The light's color.",
+          "default": "0xffffff"
+        },
+        "intensity": {
+          "type": "number",
+          "description": "The light's strength/intensity measured in candela (cd).",
+          "default": 1
+        },
+        "distance": {
+          "type": "number",
+          "description": "Maximum range of the light. 0 means no limit.",
+          "default": 0
+        },
+        "angle": {
+          "type": "number",
+          "description": "Maximum angle of light dispersion from its direction whose upper bound is Math.PI/2.",
+          "default": "Math.PI/3"
+        },
+        "penumbra": {
+          "type": "number",
+          "description": "Percent of the spotlight cone that is attenuated due to penumbra. Value range is [0,1].",
+          "default": 0
+        },
+        "decay": {
+          "type": "number",
+          "description": "The amount the light dims along the distance of the light.",
+          "default": 2
+        },
+        "aspect": {
+          "type": "number",
+          "description": "Aspect ratio of the light. Set to null to use the texture aspect ratio.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

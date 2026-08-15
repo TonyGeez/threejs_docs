@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/Path.schema.json",
+  "title": "Path",
+  "description": "A 2D path representation. The class provides methods for creating paths and contours of 2D shapes similar to the 2D Canvas API.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Path" },
+    "extends": { "const": "CurvePath" },
+    "source": { "const": "src/extras/core/Path.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new path.",
+      "properties": {
+        "points": { "type": "array", "description": "An array of 2D points defining the path.", "items": { "$ref": "#/$defs/Vector2" } }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "currentPoint": { "$ref": "#/$defs/Vector2", "description": "The current offset of the path. Any new curve added will start here." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "absarc": {
+          "type": "object",
+          "description": "Adds an absolutely positioned arc as an instance of EllipseCurve to the path.",
+          "properties": {
+            "aX": { "type": "number", "description": "The x coordinate of the center of the arc.", "default": 0 },
+            "aY": { "type": "number", "description": "The y coordinate of the center of the arc.", "default": 0 },
+            "aRadius": { "type": "number", "description": "The radius of the arc.", "default": 1 },
+            "aStartAngle": { "type": "number", "description": "The start angle in radians.", "default": 0 },
+            "aEndAngle": { "type": "number", "description": "The end angle in radians.", "default": "Math.PI*2" },
+            "aClockwise": { "type": "boolean", "description": "Whether to sweep the arc clockwise or not.", "default": false }
+          }
+        },
+        "absellipse": {
+          "type": "object",
+          "description": "Adds an absolutely positioned ellipse as an instance of EllipseCurve to the path.",
+          "properties": {
+            "aX": { "type": "number", "description": "The x coordinate of the absolute center of the ellipse.", "default": 0 },
+            "aY": { "type": "number", "description": "The y coordinate of the absolute center of the ellipse.", "default": 0 },
+            "xRadius": { "type": "number", "description": "The radius of the ellipse in the x axis.", "default": 1 },
+            "yRadius": { "type": "number", "description": "The radius of the ellipse in the y axis.", "default": 1 },
+            "aStartAngle": { "type": "number", "description": "The start angle in radians.", "default": 0 },
+            "aEndAngle": { "type": "number", "description": "The end angle in radians.", "default": "Math.PI*2" },
+            "aClockwise": { "type": "boolean", "description": "Whether to sweep the ellipse clockwise or not.", "default": false },
+            "aRotation": { "type": "number", "description": "The rotation angle of the ellipse in radians, counterclockwise from the positive X axis.", "default": 0 }
+          }
+        },
+        "arc": {
+          "type": "object",
+          "description": "Adds an arc as an instance of EllipseCurve to the path, positioned relative to the current point.",
+          "properties": {
+            "aX": { "type": "number", "description": "The x coordinate of the center of the arc offsetted from the previous curve.", "default": 0 },
+            "aY": { "type": "number", "description": "The y coordinate of the center of the arc offsetted from the previous curve.", "default": 0 },
+            "aRadius": { "type": "number", "description": "The radius of the arc.", "default": 1 },
+            "aStartAngle": { "type": "number", "description": "The start angle in radians.", "default": 0 },
+            "aEndAngle": { "type": "number", "description": "The end angle in radians.", "default": "Math.PI*2" },
+            "aClockwise": { "type": "boolean", "description": "Whether to sweep the arc clockwise or not.", "default": false }
+          }
+        },
+        "bezierCurveTo": {
+          "type": "object",
+          "description": "Adds an instance of CubicBezierCurve to the path by connecting the current point with the given one.",
+          "properties": {
+            "aCP1x": { "type": "number", "description": "The x coordinate of the first control point." },
+            "aCP1y": { "type": "number", "description": "The y coordinate of the first control point." },
+            "aCP2x": { "type": "number", "description": "The x coordinate of the second control point." },
+            "aCP2y": { "type": "number", "description": "The y coordinate of the second control point." },
+            "aX": { "type": "number", "description": "The x coordinate of the end point." },
+            "aY": { "type": "number", "description": "The y coordinate of the end point." }
+          }
+        },
+        "ellipse": {
+          "type": "object",
+          "description": "Adds an ellipse as an instance of EllipseCurve to the path, positioned relative to the current point",
+          "properties": {
+            "aX": { "type": "number", "description": "The x coordinate of the center of the ellipse offsetted from the previous curve.", "default": 0 },
+            "aY": { "type": "number", "description": "The y coordinate of the center of the ellipse offsetted from the previous curve.", "default": 0 },
+            "xRadius": { "type": "number", "description": "The radius of the ellipse in the x axis.", "default": 1 },
+            "yRadius": { "type": "number", "description": "The radius of the ellipse in the y axis.", "default": 1 },
+            "aStartAngle": { "type": "number", "description": "The start angle in radians.", "default": 0 },
+            "aEndAngle": { "type": "number", "description": "The end angle in radians.", "default": "Math.PI*2" },
+            "aClockwise": { "type": "boolean", "description": "Whether to sweep the ellipse clockwise or not.", "default": false },
+            "aRotation": { "type": "number", "description": "The rotation angle of the ellipse in radians, counterclockwise from the positive X axis.", "default": 0 }
+          }
+        },
+        "lineTo": {
+          "type": "object",
+          "description": "Adds an instance of LineCurve to the path by connecting the current point with the given one.",
+          "properties": {
+            "x": { "type": "number", "description": "The x coordinate of the end point." },
+            "y": { "type": "number", "description": "The y coordinate of the end point." }
+          }
+        },
+        "moveTo": {
+          "type": "object",
+          "description": "Moves Path#currentPoint to the given point.",
+          "properties": {
+            "x": { "type": "number", "description": "The x coordinate." },
+            "y": { "type": "number", "description": "The y coordinate." }
+          }
+        },
+        "quadraticCurveTo": {
+          "type": "object",
+          "description": "Adds an instance of QuadraticBezierCurve to the path by connecting the current point with the given one.",
+          "properties": {
+            "aCPx": { "type": "number", "description": "The x coordinate of the control point." },
+            "aCPy": { "type": "number", "description": "The y coordinate of the control point." },
+            "aX": { "type": "number", "description": "The x coordinate of the end point." },
+            "aY": { "type": "number", "description": "The y coordinate of the end point." }
+          }
+        },
+        "setFromPoints": {
+          "type": "object",
+          "description": "Creates a path from the given list of points. The points are added to the path as instances of LineCurve.",
+          "properties": {
+            "points": { "type": "array", "description": "An array of 2D points.", "items": { "$ref": "#/$defs/Vector2" } }
+          }
+        },
+        "splineThru": {
+          "type": "object",
+          "description": "Adds an instance of SplineCurve to the path by connecting the current point with the given list of points.",
+          "properties": {
+            "pts": { "type": "array", "description": "An array of points in 2D space.", "items": { "$ref": "#/$defs/Vector2" } }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "Vector2": {
+      "type": "object",
+      "description": "A 2D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    }
+  }
+}

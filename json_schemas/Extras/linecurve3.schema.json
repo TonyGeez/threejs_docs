@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/LineCurve3.schema.json",
+  "title": "LineCurve3",
+  "description": "A curve representing a 3D line segment.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "LineCurve3" },
+    "extends": { "const": "Curve" },
+    "source": { "const": "src/extras/curves/LineCurve3.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new line curve.",
+      "properties": {
+        "v1": { "$ref": "#/$defs/Vector3", "description": "The start point." },
+        "v2": { "$ref": "#/$defs/Vector3", "description": "The end point." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isLineCurve3": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "v1": { "$ref": "#/$defs/Vector3", "description": "The start point." },
+        "v2": { "$ref": "#/$defs/Vector3", "description": "The end point." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getPoint": {
+          "type": "object",
+          "description": "Returns a point on the line.",
+          "properties": {
+            "t": { "type": "number", "description": "A interpolation factor representing a position on the line. Must be in the range [0,1]." },
+            "optionalTarget": { "$ref": "#/$defs/Vector3", "description": "The optional target vector the result is written to." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "description": "A 3D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    }
+  }
+}

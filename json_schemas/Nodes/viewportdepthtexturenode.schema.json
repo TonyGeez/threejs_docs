@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ViewportDepthTextureNode.schema.json",
+  "title": "ViewportDepthTextureNode",
+  "description": "Represents the depth of the current viewport as a texture. This module can be used in combination with viewport texture to achieve effects that require depth evaluation.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ViewportDepthTextureNode" },
+    "extends": { "const": "ViewportTextureNode" },
+    "source": { "const": "src/nodes/display/ViewportDepthTextureNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new viewport depth texture node.",
+      "properties": {
+        "uvNode": {
+          "type": "object",
+          "description": "The uv node.",
+          "default": "screenUV"
+        },
+        "levelNode": {
+          "type": "object",
+          "description": "The level node.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getTexture": {
+          "type": "object",
+          "description": "Overwritten so the method always returns the unique shared depth texture."
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

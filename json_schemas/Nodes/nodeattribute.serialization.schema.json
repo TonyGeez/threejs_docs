@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/NodeAttribute.serialization.schema.json",
+  "title": "NodeAttribute (Serialization)",
+  "description": "JSON serialization format produced by NodeAttribute.toJSON().",
+  "type": "object",
+  "required": ["name", "type"],
+  "properties": {
+    "name": { "type": "string", "description": "The name of the attribute." },
+    "type": { "type": "string", "description": "The type of the attribute." },
+    "node": { "type": "object", "description": "An optional reference to the node." }
+  },
+  "$defs": {}
+}

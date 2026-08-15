@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Animation/KeyframeTrack.schema.json",
+  "title": "KeyframeTrack",
+  "description": "Represents a timed sequence of keyframes, which are composed of lists of times and related values, and which are used to animate a specific property of an object.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "KeyframeTrack" },
+    "extends": { "const": null },
+    "source": { "const": "src/animation/KeyframeTrack.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new keyframe track.",
+      "properties": {
+        "name": { "type": "string", "description": "The keyframe track's name." },
+        "times": { "type": "array", "description": "A list of keyframe times.", "items": { "type": "number" } },
+        "values": { "type": "array", "description": "A list of keyframe values." },
+        "interpolation": { "type": "string", "description": "The interpolation type." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "DefaultInterpolation": {
+          "type": "string",
+          "description": "The default interpolation type of this keyframe track.",
+          "default": "InterpolateLinear"
+        },
+        "TimeBufferType": {
+          "type": "object",
+          "description": "The time buffer type of this keyframe track.",
+          "default": "Float32Array.constructor"
+        },
+        "ValueBufferType": {
+          "type": "object",
+          "description": "The value buffer type of this keyframe track.",
+          "default": "Float32Array.constructor"
+        },
+        "ValueTypeName": {
+          "type": "string",
+          "description": "The value type name.",
+          "default": ""
+        },
+        "name": {
+          "type": "string",
+          "description": "The track's name can refer to morph targets or bones or possibly other values within an animated object. See PropertyBinding#parseTrackName for the forms of strings that can be parsed for property binding."
+        },
+        "times": {
+          "type": "array",
+          "description": "The keyframe times.",
+          "items": { "type": "number" }
+        },
+        "values": {
+          "type": "array",
+          "description": "The keyframe values."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "createInterpolant": {
+          "type": "object",
+          "description": "Factory method for creating a new interpolant.",
+          "properties": {
+            "result": { "type": "object", "description": "The result buffer." },
+            "returns": { "type": "object" }
+          }
+        },
+        "getInterpolation": {
+          "type": "object",
+          "description": "Returns the current interpolation type.",
+          "properties": { "returns": { "type": "string" } }
+        },
+        "getValueSize": {
+          "type": "object",
+          "description": "Returns the value size.",
+          "properties": { "returns": { "type": "number" } }
+        },
+        "optimize": {
+          "type": "object",
+          "description": "Optimizes this keyframe track by removing equivalent sequential keys (which are common in morph target sequences).",
+          "properties": { "returns": { "$ref": "#" } }
+        },
+        "scale": {
+          "type": "object",
+          "description": "Scale all keyframe times by a factor (useful for frame - seconds conversions).",
+          "properties": {
+            "timeScale": { "type": "number", "description": "The time scale." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setInterpolation": {
+          "type": "object",
+          "description": "Defines the interpolation factor method for this keyframe track.",
+          "properties": {
+            "interpolation": { "type": "string", "description": "The interpolation type." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "shift": {
+          "type": "object",
+          "description": "Moves all keyframes either forward or backward in time.",
+          "properties": {
+            "timeOffsetInSeconds": { "type": "number", "description": "The offset to move the time values." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "trim": {
+          "type": "object",
+          "description": "Removes keyframes before and after animation without changing any values within the defined time range. Note: The method does not shift around keys to the start of the track time, because for interpolated keys this will change their values.",
+          "properties": {
+            "startTimeInSeconds": { "type": "number", "description": "The start time." },
+            "endTimeInSeconds": { "type": "number", "description": "The end time." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "validate": {
+          "type": "object",
+          "description": "Performs minimal validation on the keyframe track. Returns true if the values are valid.",
+          "properties": { "returns": { "type": "boolean" } }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "toJSON": {
+          "type": "object",
+          "description": "Converts the keyframe track to JSON.",
+          "properties": {
+            "track": { "$ref": "#", "description": "The keyframe track to serialize." },
+            "returns": { "type": "object" }
+          }
+        }
+      }
+    }
+  }
+}

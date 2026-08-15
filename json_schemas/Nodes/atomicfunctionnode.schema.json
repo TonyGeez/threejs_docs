@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/AtomicFunctionNode.schema.json",
+  "title": "AtomicFunctionNode",
+  "description": "AtomicFunctionNode represents any function that can operate on atomic variable types within a shader. In an atomic function, any modification to an atomic variable will occur as an indivisible step with a defined order relative to other modifications. Accordingly, even if multiple atomic functions are modifying an atomic variable at once atomic operations will not interfere with each other.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "AtomicFunctionNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/gpgpu/AtomicFunctionNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new atomic function node.",
+      "properties": {
+        "method": {
+          "type": "string",
+          "description": "The signature of the atomic function to construct."
+        },
+        "pointerNode": {
+          "type": "object",
+          "description": "An atomic variable or element of an atomic buffer."
+        },
+        "valueNode": {
+          "type": "object",
+          "description": "The value that mutates the atomic variable."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isAtomicFunctionNode": {
+          "type": "boolean",
+          "description": "Creates a list of the parents for this node for detecting if the node needs to return a value.",
+          "default": true
+        },
+        "method": {
+          "type": "string",
+          "description": "The signature of the atomic function to construct."
+        },
+        "pointerNode": {
+          "type": "object",
+          "description": "An atomic variable or element of an atomic buffer."
+        },
+        "valueNode": {
+          "type": "object",
+          "description": "A value that modifies the atomic variable."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getNodeType": {
+          "type": "object",
+          "description": "Overwrites the default implementation to return the type of the pointer node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getOutputType": {
+          "type": "object",
+          "description": "Overwritten since the node type is inferred from the input type.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

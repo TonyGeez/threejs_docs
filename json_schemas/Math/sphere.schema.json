@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Sphere.schema.json",
+  "title": "Sphere",
+  "description": "An analytical 3D sphere defined by a center and radius. This class is mainly used as a Bounding Sphere for 3D objects.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Sphere" },
+    "extends": { "const": null },
+    "source": { "const": "src/math/Sphere.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new sphere.",
+      "properties": {
+        "center": { "$ref": "#/$defs/Vector3", "description": "The center of the sphere", "default": "(0,0,0)" },
+        "radius": { "type": "number", "description": "The radius of the sphere.", "default": -1 }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "center": {
+          "$ref": "#/$defs/Vector3",
+          "description": "The center of the sphere"
+        },
+        "isSphere": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "radius": {
+          "type": "number",
+          "description": "The radius of the sphere."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "applyMatrix4": {
+          "type": "object",
+          "description": "Transforms this sphere with the given 4x4 transformation matrix.",
+          "properties": {
+            "matrix": { "$ref": "#/$defs/Matrix4", "description": "The transformation matrix." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "clampPoint": {
+          "type": "object",
+          "description": "Clamps a point within the sphere. If the point is outside the sphere, it will clamp it to the closest point on the edge of the sphere. Points already inside the sphere will not be affected.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "The plane to clamp." },
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "clone": {
+          "type": "object",
+          "description": "Returns a new sphere with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "containsPoint": {
+          "type": "object",
+          "description": "Returns true if this sphere contains the given point inclusive of the surface of the sphere.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "The point to check." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the values of the given sphere to this instance.",
+          "properties": {
+            "sphere": { "$ref": "#", "description": "The sphere to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "distanceToPoint": {
+          "type": "object",
+          "description": "Returns the closest distance from the boundary of the sphere to the given point. If the sphere contains the point, the distance will be negative.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "The point to compute the distance to." },
+            "returns": { "type": "number" }
+          }
+        },
+        "equals": {
+          "type": "object",
+          "description": "Returns true if this sphere is equal with the given one.",
+          "properties": {
+            "sphere": { "$ref": "#", "description": "The sphere to test for equality." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "expandByPoint": {
+          "type": "object",
+          "description": "Expands the boundaries of this sphere to include the given point.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "The point to include." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "fromArray": {
+          "type": "object",
+          "description": "Returns a serialized structure of the bounding sphere.",
+          "properties": {
+            "array": { "type": "array", "description": "The serialized json to set the sphere from." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "getBoundingBox": {
+          "type": "object",
+          "description": "Returns a bounding box that encloses this sphere.",
+          "properties": {
+            "target": { "$ref": "#/$defs/Box3", "description": "The target box that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Box3" }
+          }
+        },
+        "intersectsBox": {
+          "type": "object",
+          "description": "Returns true if this sphere intersects with the given box.",
+          "properties": {
+            "box": { "$ref": "#/$defs/Box3", "description": "The box to test." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "intersectsPlane": {
+          "type": "object",
+          "description": "Returns true if this sphere intersects with the given plane.",
+          "properties": {
+            "plane": { "$ref": "#/$defs/Plane", "description": "The plane to test." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "intersectsSphere": {
+          "type": "object",
+          "description": "Returns true if this sphere intersects with the given one.",
+          "properties": {
+            "sphere": { "$ref": "#", "description": "The sphere to test." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "isEmpty": {
+          "type": "object",
+          "description": "Returns true if the sphere is empty (the radius set to a negative number). Spheres with a radius of 0 contain only their center point and are not considered to be empty.",
+          "properties": {
+            "returns": { "type": "boolean" }
+          }
+        },
+        "makeEmpty": {
+          "type": "object",
+          "description": "Makes this sphere empty which means in encloses a zero space in 3D.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "set": {
+          "type": "object",
+          "description": "Sets the sphere's components by copying the given values.",
+          "properties": {
+            "center": { "$ref": "#/$defs/Vector3", "description": "The center." },
+            "radius": { "type": "number", "description": "The radius." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromPoints": {
+          "type": "object",
+          "description": "Computes the minimum bounding sphere for list of points. If the optional center point is given, it is used as the sphere's center. Otherwise, the center of the axis-aligned bounding box encompassing the points is calculated.",
+          "properties": {
+            "points": { "type": "array", "items": { "$ref": "#/$defs/Vector3" }, "description": "A list of points in 3D space." },
+            "optionalCenter": { "$ref": "#/$defs/Vector3", "description": "The center of the sphere." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "toArray": {
+          "type": "object",
+          "description": "Returns a serialized structure of the bounding sphere.",
+          "properties": {
+            "returns": { "type": "array" }
+          }
+        },
+        "translate": {
+          "type": "object",
+          "description": "Translates the sphere's center by the given offset.",
+          "properties": {
+            "offset": { "$ref": "#/$defs/Vector3", "description": "The offset." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "union": {
+          "type": "object",
+          "description": "Expands this sphere to enclose both the original sphere and the given sphere.",
+          "properties": {
+            "sphere": { "$ref": "#", "description": "The sphere to include." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "description": "A 3D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
+    "Matrix4": {
+      "type": "object",
+      "description": "A 4x4 matrix."
+    },
+    "Box3": {
+      "type": "object",
+      "description": "An axis-aligned bounding box in 3D space."
+    },
+    "Plane": {
+      "type": "object",
+      "description": "A two dimensional surface that extends infinitely in 3D space."
+    }
+  }
+}

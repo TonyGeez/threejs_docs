@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/TempNode.schema.json",
+  "title": "TempNode",
+  "description": "This module uses cache management to create temporary variables if the node is used more than once to prevent duplicate calculations.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "TempNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/core/TempNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a temp node.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The node type.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isTempNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "usedTimes": {
+          "type": "number",
+          "description": "Whether this node is used more than once in context of other nodes."
+        },
+        "builder": {
+          "type": "object",
+          "description": "The node builder."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

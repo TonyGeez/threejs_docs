@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ReferenceElementNode.serialization.schema.json",
+  "title": "ReferenceElementNode (Serialization)",
+  "description": "JSON serialization format produced by ReferenceElementNode.toJSON().",
+  "type": "object",
+  "required": ["referenceNode", "indexNode"],
+  "properties": {
+    "referenceNode": { "type": "object", "description": "The reference node." },
+    "indexNode": { "type": "object", "description": "The index node that defines the element access." }
+  },
+  "$defs": {}
+}

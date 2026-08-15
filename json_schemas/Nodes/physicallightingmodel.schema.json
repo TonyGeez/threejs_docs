@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PhysicalLightingModel.schema.json",
+  "title": "PhysicalLightingModel",
+  "description": "Represents the lighting model for a PBR material.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PhysicalLightingModel" },
+    "extends": { "const": "LightingModel" },
+    "source": { "const": "src/nodes/functions/PhysicalLightingModel.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new physical lighting model.",
+      "properties": {
+        "clearcoat": { "type": "boolean", "description": "Whether clearcoat is supported or not.", "default": false },
+        "sheen": { "type": "boolean", "description": "Whether sheen is supported or not.", "default": false },
+        "iridescence": { "type": "boolean", "description": "Whether iridescence is supported or not.", "default": false },
+        "anisotropy": { "type": "boolean", "description": "Whether anisotropy is supported or not.", "default": false },
+        "transmission": { "type": "boolean", "description": "Whether transmission is supported or not.", "default": false },
+        "dispersion": { "type": "boolean", "description": "Whether dispersion is supported or not.", "default": false }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "anisotropy": { "type": "boolean", "description": "Whether anisotropy is supported or not.", "default": false },
+        "clearcoat": { "type": "boolean", "description": "Whether clearcoat is supported or not.", "default": false },
+        "clearcoatRadiance": { "type": "object", "description": "The clear coat radiance.", "default": null },
+        "clearcoatSpecularDirect": { "type": "object", "description": "The clear coat specular direct.", "default": null },
+        "clearcoatSpecularIndirect": { "type": "object", "description": "The clear coat specular indirect.", "default": null },
+        "dispersion": { "type": "boolean", "description": "Whether dispersion is supported or not.", "default": false },
+        "iridescence": { "type": "boolean", "description": "Whether iridescence is supported or not.", "default": false },
+        "iridescenceF0": { "type": "object", "description": "The iridescence F0.", "default": null },
+        "iridescenceFresnel": { "type": "object", "description": "The iridescence Fresnel.", "default": null },
+        "sheen": { "type": "boolean", "description": "Whether sheen is supported or not.", "default": false },
+        "sheenSpecularDirect": { "type": "object", "description": "The sheen specular direct.", "default": null },
+        "sheenSpecularIndirect": { "type": "object", "description": "The sheen specular indirect.", "default": null },
+        "transmission": { "type": "boolean", "description": "Whether transmission is supported or not.", "default": false }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "ambientOcclusion": {
+          "type": "object",
+          "description": "Implements the ambient occlusion term.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "direct": {
+          "type": "object",
+          "description": "Implements the direct light.",
+          "properties": {
+            "lightData": { "type": "object", "description": "The light data." },
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "directRectAreaLight": {
+          "type": "object",
+          "description": "This method is intended for implementing the direct light term for rect area light nodes.",
+          "properties": {
+            "inputData": { "type": "object", "description": "The input data." },
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "finish": {
+          "type": "object",
+          "description": "Used for final lighting accumulations depending on the requested features.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "indirect": {
+          "type": "object",
+          "description": "Implements the indirect lighting.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "indirectDiffuse": {
+          "type": "object",
+          "description": "Implements the indirect diffuse term.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "indirectSpecular": {
+          "type": "object",
+          "description": "Implements the indirect specular term.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "setup": {
+          "type": "object",
+          "description": "Depending on what features are requested, the method prepares certain node variables which are later used for lighting computations.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

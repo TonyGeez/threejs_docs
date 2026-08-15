@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/FunctionNode.schema.json",
+  "title": "FunctionNode",
+  "description": "This class represents a native shader function. It can be used to implement certain aspects of a node material with native shader code. There are two predefined TSL functions for easier usage.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "FunctionNode" },
+    "extends": { "const": "CodeNode" },
+    "source": { "const": "src/nodes/code/FunctionNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new function node.",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "The native code.",
+          "default": ""
+        },
+        "includes": {
+          "type": "array",
+          "description": "An array of includes.",
+          "default": []
+        },
+        "language": {
+          "type": "string",
+          "description": "The used language.",
+          "default": ""
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getInputs": {
+          "type": "object",
+          "description": "Returns the inputs of this function node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getMemberType": {
+          "type": "object",
+          "description": "Returns the type of a member of this function node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "name": { "type": "string", "description": "The name of the member." }
+          }
+        },
+        "getNodeFunction": {
+          "type": "object",
+          "description": "Returns the node function for this function node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getNodeType": {
+          "type": "object",
+          "description": "Returns the type of this function node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

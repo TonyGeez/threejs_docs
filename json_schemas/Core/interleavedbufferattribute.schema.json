@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/InterleavedBufferAttribute.schema.json",
+  "title": "InterleavedBufferAttribute",
+  "description": "An alternative version of a buffer attribute with interleaved data. Interleaved attributes share a common interleaved data storage (InterleavedBuffer) and refer with different offsets into the buffer.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "InterleavedBufferAttribute" },
+    "extends": { "const": null },
+    "source": { "const": "src/core/InterleavedBufferAttribute.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new interleaved buffer attribute.",
+      "properties": {
+        "interleavedBuffer": { "$ref": "#/$defs/InterleavedBuffer", "description": "The buffer holding the interleaved data." },
+        "itemSize": { "type": "number", "description": "The item size." },
+        "offset": { "type": "number", "description": "The attribute offset into the buffer." },
+        "normalized": { "type": "boolean", "description": "Whether the data are normalized or not.", "default": false }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "data": { "type": "array", "description": "The array holding the interleaved buffer attribute data." },
+        "count": { "type": "number", "description": "The item count of this buffer attribute." },
+        "interleavedBuffer": { "$ref": "#/$defs/InterleavedBuffer", "description": "The buffer holding the interleaved data." },
+        "isInterleavedBufferAttribute": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "itemSize": { "type": "number", "description": "The item size, see BufferAttribute#itemSize." },
+        "name": { "type": "string", "description": "The name of the buffer attribute." },
+        "needsUpdate": { "type": "boolean", "description": "Flag to indicate that this attribute has changed and should be re-sent to the GPU. Set this to true when you modify the value of the array.", "default": false },
+        "normalized": { "type": "boolean", "description": "Whether the data are normalized or not, see BufferAttribute#normalized" },
+        "offset": { "type": "number", "description": "The attribute offset into the buffer." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "applyMatrix4": {
+          "type": "object",
+          "description": "Applies the given 4x4 matrix to the given attribute. Only works with item size 3.",
+          "properties": {
+            "m": { "$ref": "#/$defs/Matrix4", "description": "The matrix to apply." }
+          }
+        },
+        "applyNormalMatrix": {
+          "type": "object",
+          "description": "Applies the given 3x3 normal matrix to the given attribute. Only works with item size 3.",
+          "properties": {
+            "m": { "$ref": "#/$defs/Matrix3", "description": "The normal matrix to apply." }
+          }
+        },
+        "clone": {
+          "type": "object",
+          "description": "Returns a new buffer attribute with copied values from this instance. If no parameter is provided, cloning an interleaved buffer attribute will de-interleave buffer data.",
+          "properties": {
+            "data": { "type": "object", "description": "An object with interleaved buffers that allows to retain the interleaved property." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "getComponent": {
+          "type": "object",
+          "description": "Returns the given component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "component": { "type": "number", "description": "The component index." },
+            "returns": { "type": "number" }
+          }
+        },
+        "getW": {
+          "type": "object",
+          "description": "Returns the w component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "returns": { "type": "number" }
+          }
+        },
+        "getX": {
+          "type": "object",
+          "description": "Returns the x component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "returns": { "type": "number" }
+          }
+        },
+        "getY": {
+          "type": "object",
+          "description": "Returns the y component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "returns": { "type": "number" }
+          }
+        },
+        "getZ": {
+          "type": "object",
+          "description": "Returns the z component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "returns": { "type": "number" }
+          }
+        },
+        "setComponent": {
+          "type": "object",
+          "description": "Sets the given value to the given component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "component": { "type": "number", "description": "The component index." },
+            "value": { "type": "number", "description": "The value to set." }
+          }
+        },
+        "setW": {
+          "type": "object",
+          "description": "Sets the w component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "value": { "type": "number", "description": "The value to set." }
+          }
+        },
+        "setX": {
+          "type": "object",
+          "description": "Sets the x component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "value": { "type": "number", "description": "The value to set." }
+          }
+        },
+        "setXY": {
+          "type": "object",
+          "description": "Sets the x and y component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "x": { "type": "number", "description": "The value for the x component to set." },
+            "y": { "type": "number", "description": "The value for the y component to set." }
+          }
+        },
+        "setXYZ": {
+          "type": "object",
+          "description": "Sets the x, y and z component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "x": { "type": "number", "description": "The value for the x component to set." },
+            "y": { "type": "number", "description": "The value for the y component to set." },
+            "z": { "type": "number", "description": "The value for the z component to set." }
+          }
+        },
+        "setXYZW": {
+          "type": "object",
+          "description": "Sets the x, y, z and w component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "x": { "type": "number", "description": "The value for the x component to set." },
+            "y": { "type": "number", "description": "The value for the y component to set." },
+            "z": { "type": "number", "description": "The value for the z component to set." },
+            "w": { "type": "number", "description": "The value for the w component to set." }
+          }
+        },
+        "setY": {
+          "type": "object",
+          "description": "Sets the y component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "value": { "type": "number", "description": "The value to set." }
+          }
+        },
+        "setZ": {
+          "type": "object",
+          "description": "Sets the z component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "value": { "type": "number", "description": "The value to set." }
+          }
+        },
+        "toJSON": {
+          "type": "object",
+          "description": "Serializes the buffer attribute into JSON. If no parameter is provided, cloning an interleaved buffer attribute will de-interleave buffer data.",
+          "properties": {
+            "data": { "type": "object", "description": "An optional value holding meta information about the serialization." },
+            "returns": { "type": "object" }
+          }
+        },
+        "transformDirection": {
+          "type": "object",
+          "description": "Applies the given 4x4 matrix to the given attribute. Only works with item size 3 and with direction vectors.",
+          "properties": {
+            "m": { "$ref": "#/$defs/Matrix4", "description": "The matrix to apply." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "InterleavedBuffer": { "type": "object", "description": "A buffer with interleaved data." },
+    "Matrix3": { "type": "object", "description": "A 3x3 matrix." },
+    "Matrix4": { "type": "object", "description": "A 4x4 matrix." }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/CanvasTarget.schema.json",
+  "title": "CanvasTarget",
+  "description": "CanvasTarget is a class that represents the final output destination of the renderer.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "CanvasTarget" },
+    "extends": { "const": "EventDispatcher" },
+    "source": { "const": "src/renderers/common/CanvasTarget.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new CanvasTarget.",
+      "properties": {
+        "canvas": { "type": "object", "description": "The canvas element to render to." },
+        "colorTexture": { "type": "object", "description": "The color texture of the default framebuffer." },
+        "depthTexture": { "type": "object", "description": "The depth texture of the default framebuffer." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "canvas": {
+          "type": "object",
+          "description": "A reference to the canvas element the renderer is drawing to. This value of this property will automatically be created by the renderer."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "dispose": {
+          "type": "object",
+          "description": "Frees the GPU-related resources allocated by this instance. Call this method whenever this instance is no longer used in your app."
+        },
+        "getDrawingBufferSize": {
+          "type": "object",
+          "description": "Returns the drawing buffer size in physical pixels. This method honors the pixel ratio. The method writes the result in this target object.",
+          "properties": {
+            "target": { "type": "object", "description": "The target object to write the result into." }
+          }
+        },
+        "getPixelRatio": {
+          "type": "object",
+          "description": "Returns the pixel ratio.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "getScissor": {
+          "type": "object",
+          "description": "Returns the scissor rectangle. The method writes the result in this target object.",
+          "properties": {
+            "target": { "type": "object", "description": "The target object to write the result into." }
+          }
+        },
+        "getScissorTest": {
+          "type": "object",
+          "description": "Returns the scissor test value.",
+          "properties": {
+            "returns": { "type": "boolean" }
+          }
+        },
+        "getSize": {
+          "type": "object",
+          "description": "Returns the renderer's size in logical pixels. This method does not honor the pixel ratio. The method writes the result in this target object.",
+          "properties": {
+            "target": { "type": "object", "description": "The target object to write the result into." }
+          }
+        },
+        "getViewport": {
+          "type": "object",
+          "description": "Returns the viewport definition. The method writes the result in this target object.",
+          "properties": {
+            "target": { "type": "object", "description": "The target object to write the result into." }
+          }
+        },
+        "setDrawingBufferSize": {
+          "type": "object",
+          "description": "This method allows to define the drawing buffer size by specifying width, height and pixel ratio all at once. The size of the drawing buffer is computed with this formula: size.x = width * pixelRatio; size.y = height * pixelRatio.",
+          "properties": {
+            "width": { "type": "number", "description": "The width in logical pixels." },
+            "height": { "type": "number", "description": "The height in logical pixels." },
+            "pixelRatio": { "type": "number", "description": "The pixel ratio." }
+          }
+        },
+        "setPixelRatio": {
+          "type": "object",
+          "description": "Sets the given pixel ratio and resizes the canvas if necessary.",
+          "properties": {
+            "pixelRatio": { "type": "number", "description": "The pixel ratio.", "default": 1 }
+          }
+        },
+        "setScissor": {
+          "type": "object",
+          "description": "Defines the scissor rectangle.",
+          "properties": {
+            "x": { "type": "number", "description": "The horizontal coordinate for the lower left corner of the box in logical pixel unit. Instead of passing four arguments, the method also works with a single four-dimensional vector." },
+            "y": { "type": "number", "description": "The vertical coordinate for the lower left corner of the box in logical pixel unit." },
+            "width": { "type": "number", "description": "The width of the scissor box in logical pixel unit." },
+            "height": { "type": "number", "description": "The height of the scissor box in logical pixel unit." }
+          }
+        },
+        "setScissorTest": {
+          "type": "object",
+          "description": "Defines the scissor test.",
+          "properties": {
+            "boolean": { "type": "boolean", "description": "Whether the scissor test should be enabled or not." }
+          }
+        },
+        "setSize": {
+          "type": "object",
+          "description": "Sets the size of the renderer.",
+          "properties": {
+            "width": { "type": "number", "description": "The width in logical pixels." },
+            "height": { "type": "number", "description": "The height in logical pixels." },
+            "updateStyle": { "type": "boolean", "description": "Whether to update the style attribute of the canvas or not.", "default": true }
+          }
+        },
+        "setViewport": {
+          "type": "object",
+          "description": "Defines the viewport.",
+          "properties": {
+            "x": { "type": "number", "description": "The horizontal coordinate for the lower left corner of the viewport origin in logical pixel unit." },
+            "y": { "type": "number", "description": "The vertical coordinate for the lower left corner of the viewport origin in logical pixel unit." },
+            "width": { "type": "number", "description": "The width of the viewport in logical pixel unit." },
+            "height": { "type": "number", "description": "The height of the viewport in logical pixel unit." },
+            "minDepth": { "type": "number", "description": "The minimum depth value of the viewport. WebGPU only.", "default": 0 },
+            "maxDepth": { "type": "number", "description": "The maximum depth value of the viewport. WebGPU only.", "default": 1 }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

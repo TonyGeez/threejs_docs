@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/NodeFrame.serialization.schema.json",
+  "title": "NodeFrame (Serialization)",
+  "description": "JSON serialization format produced by NodeFrame.toJSON().",
+  "type": "object",
+  "required": [],
+  "properties": {
+    "deltaTime": { "type": "number", "description": "The delta time in seconds." },
+    "frameId": { "type": "number", "description": "The frame ID." },
+    "renderId": { "type": "number", "description": "The render ID." },
+    "time": { "type": "number", "description": "The elapsed time in seconds." }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/Raycaster.serialization.schema.json",
+  "title": "Raycaster (Serialization)",
+  "description": "JSON serialization format produced by Raycaster.toJSON().",
+  "type": "object",
+  "required": ["origin", "direction", "near", "far"],
+  "properties": {
+    "origin": { "type": "array", "items": { "type": "number" }, "description": "The origin vector where the ray casts from." },
+    "direction": { "type": "array", "items": { "type": "number" }, "description": "The (normalized) direction vector that gives direction to the ray." },
+    "near": { "type": "number", "description": "All results returned are further away than near. Near can't be negative." },
+    "far": { "type": "number", "description": "All results returned are closer than far. Far can't be lower than near." }
+  }
+}

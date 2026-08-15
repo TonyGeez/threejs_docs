@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/SceneNode.schema.json",
+  "title": "SceneNode",
+  "description": "This module allows access to a collection of scene properties.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "SceneNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/accessors/SceneNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new scene node.",
+      "properties": {
+        "scope": { "type": "string", "description": "The scope defines the type of scene property that is accessed." },
+        "scene": { "type": "object", "description": "A reference to the scene.", "default": null }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "scene": { "type": "object", "description": "A reference to the scene that is going to be accessed.", "default": null },
+        "scope": { "type": "string", "description": "The scope defines the type of scene property that is accessed." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "setup": {
+          "type": "object",
+          "description": "Depending on the scope, the method returns a different type of node that represents the respective scene property.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

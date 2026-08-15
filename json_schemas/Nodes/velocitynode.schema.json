@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/VelocityNode.schema.json",
+  "title": "VelocityNode",
+  "description": "A node for representing motion or velocity vectors. Foundation for advanced post processing effects like motion blur or TRAA.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "VelocityNode" },
+    "extends": { "const": "TempNode" },
+    "source": { "const": "src/nodes/accessors/VelocityNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new vertex color node.",
+      "properties": {
+        "previousViewMatrix": {
+          "type": "object",
+          "description": "Uniform node representing the previous view matrix.",
+          "default": null
+        },
+        "previousModelWorldMatrix": {
+          "type": "object",
+          "description": "Uniform node representing the previous model matrix in world space.",
+          "default": null
+        },
+        "previousProjectionMatrix": {
+          "type": "object",
+          "description": "Uniform node representing the previous projection matrix.",
+          "default": null
+        },
+        "projectionMatrix": {
+          "type": "object",
+          "description": "The current projection matrix.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "updateBeforeType": {
+          "type": "string",
+          "description": "Overwritten since velocity nodes save data after the update.",
+          "default": "object"
+        },
+        "updateType": {
+          "type": "string",
+          "description": "Overwritten since velocity nodes are updated per object.",
+          "default": "object"
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "setProjectionMatrix": {
+          "type": "object",
+          "description": "Sets the given projection matrix.",
+          "properties": {
+            "projectionMatrix": { "type": "object", "description": "The projection matrix to set." }
+          }
+        },
+        "generate": {
+          "type": "object",
+          "description": "Implements the velocity computation based on the previous and current vertex data.",
+          "properties": {
+            "builder": { "type": "object", "description": "A reference to the current node builder." }
+          }
+        },
+        "update": {
+          "type": "object",
+          "description": "Updates velocity specific uniforms.",
+          "properties": {
+            "frame": { "type": "object", "description": "A reference to the current node frame." }
+          }
+        },
+        "updateBefore": {
+          "type": "object",
+          "description": "Overwritten to updated velocity specific uniforms.",
+          "properties": {
+            "frame": { "type": "object", "description": "A reference to the current node frame." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

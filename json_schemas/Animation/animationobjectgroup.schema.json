@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Animation/AnimationObjectGroup.schema.json",
+  "title": "AnimationObjectGroup",
+  "description": "A group of objects that receives a shared animation state.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "AnimationObjectGroup" },
+    "extends": { "const": null },
+    "source": { "const": "src/animation/AnimationObjectGroup.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new animation group.",
+      "properties": {
+        "objects": {
+          "type": "array",
+          "description": "An arbitrary number of 3D objects that share the same animation state.",
+          "items": { "type": "object" }
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isAnimationObjectGroup": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "uuid": {
+          "type": "string",
+          "description": "The UUID of the 3D object."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "add": {
+          "type": "object",
+          "description": "Adds an arbitrary number of objects to this animation group.",
+          "properties": {
+            "objects": { "type": "array", "description": "The 3D objects to add.", "items": { "type": "object" } }
+          }
+        },
+        "remove": {
+          "type": "object",
+          "description": "Removes an arbitrary number of objects to this animation group.",
+          "properties": {
+            "objects": { "type": "array", "description": "The 3D objects to remove.", "items": { "type": "object" } }
+          }
+        },
+        "uncache": {
+          "type": "object",
+          "description": "Deallocates all memory resources for the passed 3D objects of this animation group.",
+          "properties": {
+            "objects": { "type": "array", "description": "The 3D objects to uncache.", "items": { "type": "object" } }
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "description": "Limitations and usage notes.",
+      "items": { "type": "string" },
+      "default": [
+        "Add objects you would otherwise pass as 'root' to the constructor or the .clipAction method of AnimationMixer.",
+        "Instead pass this object as 'root'.",
+        "You can also add and remove objects later when the mixer is running.",
+        "Objects of this class appear as one object to the mixer, so cache control of the individual objects must be done on the group.",
+        "The animated properties must be compatible among the all objects in the group.",
+        "A single property can either be controlled through a target group or directly, but not both."
+      ]
+    }
+  }
+}

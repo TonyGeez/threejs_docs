@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Textures/CubeTexture.schema.json",
+  "title": "CubeTexture",
+  "description": "Creates a cube texture made up of six images.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "CubeTexture" },
+    "extends": { "const": "Texture" },
+    "source": { "const": "src/textures/CubeTexture.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new cube texture.",
+      "properties": {
+        "images": {
+          "type": "array",
+          "description": "An array holding a image for each side of a cube.",
+          "default": []
+        },
+        "mapping": {
+          "type": "number",
+          "description": "The texture mapping.",
+          "default": "CubeReflectionMapping"
+        },
+        "wrapS": {
+          "type": "number",
+          "description": "The wrapS value.",
+          "default": "ClampToEdgeWrapping"
+        },
+        "wrapT": {
+          "type": "number",
+          "description": "The wrapT value.",
+          "default": "ClampToEdgeWrapping"
+        },
+        "magFilter": {
+          "type": "number",
+          "description": "The mag filter value.",
+          "default": "LinearFilter"
+        },
+        "minFilter": {
+          "type": "number",
+          "description": "The min filter value.",
+          "default": "LinearMipmapLinearFilter"
+        },
+        "format": {
+          "type": "number",
+          "description": "The texture format.",
+          "default": "RGBAFormat"
+        },
+        "type": {
+          "type": "number",
+          "description": "The texture type.",
+          "default": "UnsignedByteType"
+        },
+        "anisotropy": {
+          "type": "number",
+          "description": "The anisotropy value.",
+          "default": "Texture.DEFAULT_ANISOTROPY"
+        },
+        "colorSpace": {
+          "type": "string",
+          "description": "The color space value.",
+          "default": "NoColorSpace"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "flipY": {
+          "type": "boolean",
+          "description": "If set to true, the texture is flipped along the vertical axis when uploaded to the GPU. Overwritten and set to false by default.",
+          "default": false
+        },
+        "images": {
+          "type": "array",
+          "description": "Alias for CubeTexture#image."
+        },
+        "isCubeTexture": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

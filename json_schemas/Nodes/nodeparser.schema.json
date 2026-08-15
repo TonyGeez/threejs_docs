@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/NodeParser.schema.json",
+  "title": "NodeParser",
+  "description": "Base class for node parsers. A derived parser must be implemented for each supported native shader language.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "NodeParser" },
+    "extends": { "const": null },
+    "source": { "const": "src/nodes/core/NodeParser.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new node parser.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "parseFunction": {
+          "type": "object",
+          "description": "The method parses the given native code an returns a node function.",
+          "properties": {
+            "source": { "type": "string", "description": "The native shader code." },
+            "returns": { "$ref": "#/$defs/NodeFunction" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "NodeFunction": {
+      "type": "object",
+      "description": "Base class for node functions."
+    }
+  }
+}

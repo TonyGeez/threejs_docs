@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/ArcCurve.schema.json",
+  "title": "ArcCurve",
+  "description": "A curve representing an arc.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ArcCurve" },
+    "extends": { "const": "EllipseCurve" },
+    "source": { "const": "src/extras/curves/ArcCurve.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new arc curve.",
+      "properties": {
+        "aX": { "type": "number", "description": "The X center of the ellipse.", "default": 0 },
+        "aY": { "type": "number", "description": "The Y center of the ellipse.", "default": 0 },
+        "aRadius": { "type": "number", "description": "The radius of the ellipse in the x direction.", "default": 1 },
+        "aStartAngle": { "type": "number", "description": "The start angle of the curve in radians starting from the positive X axis.", "default": 0 },
+        "aEndAngle": { "type": "number", "description": "The end angle of the curve in radians starting from the positive X axis.", "default": "Math.PI*2" },
+        "aClockwise": { "type": "boolean", "description": "Whether the ellipse is drawn clockwise or not.", "default": false }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isArcCurve": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

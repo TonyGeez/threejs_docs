@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/LightingContextNode.schema.json",
+  "title": "LightingContextNode",
+  "description": "LightingContextNode represents an extension of the ContextNode module by adding lighting specific context data. It represents the runtime context of LightsNode.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "LightingContextNode" },
+    "extends": { "const": "ContextNode" },
+    "source": { "const": "src/nodes/lighting/LightingContextNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new lighting context node.",
+      "properties": {
+        "node": {
+          "type": "object",
+          "description": "The lights node."
+        },
+        "lightingModel": {
+          "type": "object",
+          "description": "The current lighting model.",
+          "default": null
+        },
+        "backdropNode": {
+          "type": "object",
+          "description": "A backdrop node.",
+          "default": null
+        },
+        "backdropAlphaNode": {
+          "type": "object",
+          "description": "A backdrop alpha node.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "backdropAlphaNode": {
+          "type": "object",
+          "description": "A backdrop alpha node.",
+          "default": null
+        },
+        "backdropNode": {
+          "type": "object",
+          "description": "A backdrop node.",
+          "default": null
+        },
+        "lightingModel": {
+          "type": "object",
+          "description": "The current lighting model.",
+          "default": null
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getContext": {
+          "type": "object",
+          "description": "Returns a lighting context object.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/RectAreaLightNode.schema.json",
+  "title": "RectAreaLightNode",
+  "description": "Module for representing rect area lights as nodes.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "RectAreaLightNode" },
+    "extends": { "const": "AnalyticLightNode" },
+    "source": { "const": "src/nodes/lighting/RectAreaLightNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new rect area light node.",
+      "properties": {
+        "light": { "type": "object", "description": "The rect area light source.", "default": null }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "halfHeight": { "type": "object", "description": "Uniform node representing the half height of the are light." },
+        "halfWidth": { "type": "object", "description": "Uniform node representing the half width of the are light." },
+        "updateType": { "type": "string", "description": "The updateType is set to NodeUpdateType.RENDER since the light relies on viewMatrix which might vary per render call.", "default": "render" }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "update": {
+          "type": "object",
+          "description": "Overwritten to updated rect area light specific uniforms.",
+          "properties": {
+            "frame": { "type": "object", "description": "A reference to the current node frame." }
+          }
+        },
+        "setBRDFApproximationTextureData": {
+          "type": "object",
+          "description": "Used to configure the internal BRDF approximation texture data.",
+          "properties": {
+            "data": { "type": "object", "description": "The BRDF approximation texture data." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/AudioLoader.serialization.schema.json",
+  "title": "AudioLoader (Serialization)",
+  "description": "JSON serialization format produced by AudioLoader.toJSON().",
+  "type": "object",
+  "required": [],
+  "properties": {},
+  "$defs": {}
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/SampleNode.serialization.schema.json",
+  "title": "SampleNode (Serialization)",
+  "description": "JSON serialization format produced by SampleNode.toJSON().",
+  "type": "object",
+  "required": ["callback"],
+  "properties": {
+    "callback": { "type": "object", "description": "The function to be called when sampling." },
+    "uvNode": { "type": "object", "description": "Represents the texture coordinates." }
+  },
+  "$defs": {}
+}

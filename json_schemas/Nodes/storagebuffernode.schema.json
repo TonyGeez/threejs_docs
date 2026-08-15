@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/StorageBufferNode.schema.json",
+  "title": "StorageBufferNode",
+  "description": "This node is used in context of compute shaders and allows to define a storage buffer for data. A typical workflow is to create instances of this node with the convenience functions attributeArray() or instancedArray(), setup up a compute shader that writes into the buffers and then convert the storage buffers to attribute nodes for rendering.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "StorageBufferNode" },
+    "extends": { "const": "BufferNode" },
+    "source": { "const": "src/nodes/accessors/StorageBufferNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new storage buffer node.",
+      "properties": {
+        "value": { "type": "object", "description": "The buffer data." },
+        "bufferType": { "type": "string", "description": "The buffer type (e.g. 'vec3').", "default": null },
+        "bufferCount": { "type": "number", "description": "The buffer count.", "default": 0 }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "attributeNode": { "type": "object", "description": "A reference to the internal buffer attribute node.", "default": null },
+        "varyingNode": { "type": "object", "description": "A reference to the internal varying node.", "default": null },
+        "access": { "type": "string", "description": "The access type of the texture node.", "default": "readWrite" },
+        "isStorageBufferNode": { "type": "boolean", "description": "StorageBufferNode sets this property to true by default.", "default": true },
+        "atomic": { "type": "boolean", "description": "Whether the node is atomic or not.", "default": false },
+        "isPBO": { "type": "boolean", "description": "Whether the node represents a PBO or not. Only relevant for WebGL.", "default": false },
+        "isStorageBufferNode": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "structTypeNode": { "type": "object", "description": "The buffer struct type.", "default": null }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "element": {
+          "type": "object",
+          "description": "Enables element access with the given index node.",
+          "properties": {
+            "indexNode": { "type": "object", "description": "The index node." }
+          }
+        },
+        "generate": {
+          "type": "object",
+          "description": "Generates the code snippet of the storage buffer node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getAttributeData": {
+          "type": "object",
+          "description": "Returns attribute data for this storage buffer node."
+        },
+        "getHash": {
+          "type": "object",
+          "description": "This method is overwritten since the buffer data might be shared and thus the hash should be shared as well.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getInputType": {
+          "type": "object",
+          "description": "Overwrites the default implementation to return a fixed value 'indirectStorageBuffer' or 'storageBuffer'.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getMemberType": {
+          "type": "object",
+          "description": "Returns the type of a member of the struct.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "name": { "type": "string", "description": "The name of the member." }
+          }
+        },
+        "getNodeType": {
+          "type": "object",
+          "description": "This method is overwritten since the node type from the availability of storage buffers and the attribute data.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getPBO": {
+          "type": "object",
+          "description": "Returns the isPBO value."
+        },
+        "setAccess": {
+          "type": "object",
+          "description": "Defines the node access.",
+          "properties": {
+            "access": { "type": "string", "description": "The node access." }
+          }
+        },
+        "setAtomic": {
+          "type": "object",
+          "description": "Defines whether the node is atomic or not.",
+          "properties": {
+            "value": { "type": "boolean", "description": "The atomic flag." }
+          }
+        },
+        "setPBO": {
+          "type": "object",
+          "description": "Defines whether this node is a PBO or not. Only relevant for WebGL.",
+          "properties": {
+            "value": { "type": "boolean", "description": "The value so set." }
+          }
+        },
+        "toAtomic": {
+          "type": "object",
+          "description": "Convenience method for making this node atomic."
+        },
+        "toReadOnly": {
+          "type": "object",
+          "description": "Convenience method for configuring a read-only node access."
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

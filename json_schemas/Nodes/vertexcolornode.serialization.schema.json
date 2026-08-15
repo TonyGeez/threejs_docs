@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/VertexColorNode.serialization.schema.json",
+  "title": "VertexColorNode (Serialization)",
+  "description": "JSON serialization format produced by VertexColorNode.toJSON().",
+  "type": "object",
+  "required": ["index"],
+  "properties": {
+    "index": { "type": "number", "description": "The attribute index to enable more than one sets of vertex colors.", "default": 0 }
+  },
+  "$defs": {}
+}

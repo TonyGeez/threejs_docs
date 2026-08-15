@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/RemapNode.serialization.schema.json",
+  "title": "RemapNode (Serialization)",
+  "description": "JSON serialization format produced by RemapNode.toJSON().",
+  "type": "object",
+  "required": ["node", "inputLowNode", "inputHighNode"],
+  "properties": {
+    "node": { "type": "object", "description": "The node that should be remapped." },
+    "inputLowNode": { "type": "object", "description": "The source or current lower bound of the range." },
+    "inputHighNode": { "type": "object", "description": "The source or current upper bound of the range." },
+    "outputLowNode": { "type": "object", "description": "The target lower bound of the range." },
+    "outputHighNode": { "type": "object", "description": "The target upper bound of the range." }
+  },
+  "$defs": {}
+}

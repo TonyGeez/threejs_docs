@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/StructTypeNode.schema.json",
+  "title": "StructTypeNode",
+  "description": "Represents a struct type node in the node-based system. This class is used to define and manage the layout and types of struct members. It extends the base Node class and provides methods to get the length of the struct, retrieve member types, and generate the struct type for a builder.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "StructTypeNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/core/StructTypeNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Creates an instance of StructTypeNode.",
+      "properties": {
+        "membersLayout": { "type": "object", "description": "The layout of the members for the struct." },
+        "name": { "type": "string", "description": "The optional name of the struct.", "default": null }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isStructTypeNode": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "membersLayout": { "type": "object", "description": "The layout of the members for the struct" },
+        "name": { "type": "string", "description": "The name of the struct.", "default": null }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getLength": {
+          "type": "object",
+          "description": "Returns the length of the struct. The length is calculated by summing the lengths of the struct's members."
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

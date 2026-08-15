@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/ShapePath.schema.json",
+  "title": "ShapePath",
+  "description": "This class is used to convert a series of paths to an array of shapes. It is specifically used in context of fonts and SVG.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ShapePath" },
+    "extends": { "const": null },
+    "source": { "const": "src/extras/core/ShapePath.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new shape path.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "color": { "type": "object", "description": "The color of the shape." },
+        "currentPath": { "type": "object", "description": "The current path that is being generated.", "default": null },
+        "subPaths": { "type": "array", "description": "The paths that have been generated for this shape.", "default": null }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "bezierCurveTo": {
+          "type": "object",
+          "description": "Adds an instance of CubicBezierCurve to the path by connecting the current point with the given one.",
+          "properties": {
+            "aCP1x": { "type": "number", "description": "The x coordinate of the first control point." },
+            "aCP1y": { "type": "number", "description": "The y coordinate of the first control point." },
+            "aCP2x": { "type": "number", "description": "The x coordinate of the second control point." },
+            "aCP2y": { "type": "number", "description": "The y coordinate of the second control point." },
+            "aX": { "type": "number", "description": "The x coordinate of the end point." },
+            "aY": { "type": "number", "description": "The y coordinate of the end point." }
+          }
+        },
+        "lineTo": {
+          "type": "object",
+          "description": "Adds an instance of LineCurve to the path by connecting the current point with the given one.",
+          "properties": {
+            "x": { "type": "number", "description": "The x coordinate of the end point." },
+            "y": { "type": "number", "description": "The y coordinate of the end point." }
+          }
+        },
+        "moveTo": {
+          "type": "object",
+          "description": "Creates a new path and moves it current point to the given one.",
+          "properties": {
+            "x": { "type": "number", "description": "The x coordinate." },
+            "y": { "type": "number", "description": "The y coordinate." }
+          }
+        },
+        "quadraticCurveTo": {
+          "type": "object",
+          "description": "Adds an instance of QuadraticBezierCurve to the path by connecting the current point with the given one.",
+          "properties": {
+            "aCPx": { "type": "number", "description": "The x coordinate of the control point." },
+            "aCPy": { "type": "number", "description": "The y coordinate of the control point." },
+            "aX": { "type": "number", "description": "The x coordinate of the end point." },
+            "aY": { "type": "number", "description": "The y coordinate of the end point." }
+          }
+        },
+        "splineThru": {
+          "type": "object",
+          "description": "Adds an instance of SplineCurve to the path by connecting the current point with the given list of points.",
+          "properties": {
+            "pts": { "type": "array", "description": "An array of points in 2D space.", "items": { "$ref": "#/$defs/Vector2" } }
+          }
+        },
+        "toShapes": {
+          "type": "object",
+          "description": "Converts the paths into an array of shapes.",
+          "properties": {
+            "isCCW": { "type": "boolean", "description": "By default solid shapes are defined clockwise (CW) and holes are defined counterclockwise (CCW). If this flag is set to true, then those are flipped." },
+            "returns": { "type": "array", "items": { "$ref": "#/$defs/Shape" } }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "Vector2": {
+      "type": "object",
+      "description": "A 2D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    },
+    "Shape": {
+      "type": "object",
+      "description": "Defines an arbitrary 2d shape plane using paths with optional holes."
+    }
+  }
+}

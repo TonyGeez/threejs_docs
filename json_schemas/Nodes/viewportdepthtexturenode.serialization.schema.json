@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ViewportDepthTextureNode.serialization.schema.json",
+  "title": "ViewportDepthTextureNode (Serialization)",
+  "description": "JSON serialization format produced by ViewportDepthTextureNode.toJSON().",
+  "type": "object",
+  "required": [],
+  "properties": {
+    "uvNode": { "type": "object", "description": "The uv node.", "default": "screenUV" },
+    "levelNode": { "type": "object", "description": "The level node.", "default": null }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Objects/BatchedMesh.schema.json",
+  "title": "BatchedMesh",
+  "description": "A special version of a mesh with multi draw batch rendering support.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "BatchedMesh" },
+    "extends": { "const": "Mesh" },
+    "source": { "const": "src/objects/BatchedMesh.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new batched mesh.",
+      "properties": {
+        "maxInstanceCount": {
+          "type": "number",
+          "description": "The maximum number of individual instances planned to be added and rendered."
+        },
+        "maxVertexCount": {
+          "type": "number",
+          "description": "The maximum number of vertices to be used by all unique geometries."
+        },
+        "maxIndexCount": {
+          "type": "number",
+          "description": "The maximum number of indices to be used by all unique geometries",
+          "default": "maxVertexCount*2"
+        },
+        "material": {
+          "type": "object",
+          "description": "The mesh material."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "boundingBox": {
+          "type": "object",
+          "description": "The bounding box of the batched mesh. Can be computed via BatchedMesh#computeBoundingBox.",
+          "default": null
+        },
+        "boundingSphere": {
+          "type": "object",
+          "description": "The bounding sphere of the batched mesh. Can be computed via BatchedMesh#computeBoundingSphere.",
+          "default": null
+        },
+        "customSort": {
+          "type": "object",
+          "description": "Takes a sort a function that is run before render. The function takes a list of instances to sort and a camera. The objects in the list include a \"z\" field to perform a depth-ordered sort with.",
+          "default": null
+        },
+        "instanceCount": {
+          "type": "number",
+          "description": "The instance count."
+        },
+        "isBatchedMesh": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "maxInstanceCount": {
+          "type": "number",
+          "description": "The maximum number of individual instances that can be stored in the batch."
+        },
+        "perObjectFrustumCulled": {
+          "type": "boolean",
+          "description": "When set ot true, the individual objects of a batch are frustum culled.",
+          "default": true
+        },
+        "sortObjects": {
+          "type": "boolean",
+          "description": "When set to true, the individual objects of a batch are sorted to improve overdraw-related artifacts. If the material is marked as \"transparent\" objects are rendered back to front and if not then they are rendered front to back.",
+          "default": true
+        },
+        "unusedIndexCount": {
+          "type": "number",
+          "description": "The number of unused indices."
+        },
+        "unusedVertexCount": {
+          "type": "number",
+          "description": "The number of unused vertices."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "addGeometry": {
+          "type": "object",
+          "description": "Adds the given geometry to the batch and returns the associated geometry id referring to it to be used in other functions.",
+          "properties": {
+            "geometry": { "type": "object", "description": "The geometry to add." },
+            "reservedVertexRange": {
+              "type": "number",
+              "description": "Optional parameter specifying the amount of vertex buffer space to reserve for the added geometry. This is necessary if it is planned to set a new geometry at this index at a later time that is larger than the original geometry. Defaults to the length of the given geometry vertex buffer.",
+              "default": -1
+            },
+            "reservedIndexRange": {
+              "type": "number",
+              "description": "Optional parameter specifying the amount of index buffer space to reserve for the added geometry. This is necessary if it is planned to set a new geometry at this index at a later time that is larger than the original geometry. Defaults to the length of the given geometry index buffer.",
+              "default": -1
+            },
+            "returns": { "type": "number" }
+          }
+        },
+        "addInstance": {
+          "type": "object",
+          "description": "Adds a new instance to the batch using the geometry of the given ID and returns a new id referring to the new instance to be used by other functions.",
+          "properties": {
+            "geometryId": { "type": "number", "description": "The ID of a previously added geometry via BatchedMesh#addGeometry." },
+            "returns": { "type": "number" }
+          }
+        },
+        "computeBoundingBox": {
+          "type": "object",
+          "description": "Computes the bounding box, updating BatchedMesh#boundingBox. Bounding boxes aren't computed by default. They need to be explicitly computed, otherwise they are null."
+        },
+        "computeBoundingSphere": {
+          "type": "object",
+          "description": "Computes the bounding sphere, updating BatchedMesh#boundingSphere. Bounding spheres aren't computed by default. They need to be explicitly computed, otherwise they are null."
+        },
+        "deleteGeometry": {
+          "type": "object",
+          "description": "Deletes the geometry defined by the given ID from this batch. Any instances referencing this geometry will also be removed as a side effect.",
+          "properties": {
+            "geometryId": { "type": "number", "description": "The ID of the geometry to remove from the batch." }
+          }
+        },
+        "deleteInstance": {
+          "type": "object",
+          "description": "Deletes an existing instance from the batch using the given ID.",
+          "properties": {
+            "instanceId": { "type": "number", "description": "The ID of the instance to remove from the batch." }
+          }
+        },
+        "dispose": {
+          "type": "object",
+          "description": "Frees the GPU-related resources allocated by this instance. Call this method whenever this instance is no longer used in your app."
+        },
+        "getBoundingBoxAt": {
+          "type": "object",
+          "description": "Returns the bounding box for the given geometry.",
+          "properties": {
+            "geometryId": { "type": "number", "description": "The ID of the geometry to return the bounding box for." },
+            "target": { "type": "object", "description": "The target object that is used to store the method's result." },
+            "returns": { "type": "object" }
+          }
+        },
+        "getBoundingSphereAt": {
+          "type": "object",
+          "description": "Returns the bounding sphere for the given geometry.",
+          "properties": {
+            "geometryId": { "type": "number", "description": "The ID of the geometry to return the bounding sphere for." },
+            "target": { "type": "object", "description": "The target object that is used to store the method's result." },
+            "returns": { "type": "object" }
+          }
+        },
+        "getColorAt": {
+          "type": "object",
+          "description": "Returns the color of the defined instance.",
+          "properties": {
+            "instanceId": { "type": "number", "description": "The ID of an instance to get the color of." },
+            "target": { "type": "object", "description": "The target object that is used to store the method's result." },
+            "returns": { "type": "object" }
+          }
+        },
+        "getGeometryIdAt": {
+          "type": "object",
+          "description": "Returns the geometry ID of the defined instance.",
+          "properties": {
+            "instanceId": { "type": "number", "description": "The ID of an instance to get the geometry ID of." },
+            "returns": { "type": "number" }
+          }
+        },
+        "getGeometryRangeAt": {
+          "type": "object",
+          "description": "Get the range representing the subset of triangles related to the attached geometry, indicating the starting offset and count, or null if invalid.",
+          "properties": {
+            "geometryId": { "type": "number", "description": "The id of the geometry to get the range of." },
+            "target": { "type": "object", "description": "The target object that is used to store the method's result." },
+            "returns": { "type": "object" }
+          }
+        },
+        "getMatrixAt": {
+          "type": "object",
+          "description": "Returns the local transformation matrix of the defined instance.",
+          "properties": {
+            "instanceId": { "type": "number", "description": "The ID of an instance to get the matrix of." },
+            "target": { "type": "object", "description": "The target object that is used to store the method's result." },
+            "returns": { "type": "object" }
+          }
+        },
+        "getVisibleAt": {
+          "type": "object",
+          "description": "Returns the visibility state of the defined instance.",
+          "properties": {
+            "instanceId": { "type": "number", "description": "The ID of an instance to get the visibility state of." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "optimize": {
+          "type": "object",
+          "description": "Repacks the sub geometries in [name] to remove any unused space remaining from previously deleted geometry, freeing up space to add new geometry."
+        },
+        "setColorAt": {
+          "type": "object",
+          "description": "Sets the given color to the defined instance.",
+          "properties": {
+            "instanceId": { "type": "number", "description": "The ID of an instance to set the color of." },
+            "color": { "type": "object", "description": "The color to set the instance to." }
+          }
+        },
+        "setCustomSort": {
+          "type": "object",
+          "description": "Takes a sort a function that is run before render. The function takes a list of instances to sort and a camera. The objects in the list include a \"z\" field to perform a depth-ordered sort with.",
+          "properties": {
+            "func": { "type": "object", "description": "The custom sort function." }
+          }
+        },
+        "setGeometryAt": {
+          "type": "object",
+          "description": "Replaces the geometry at the given ID with the provided geometry. Throws an error if there is not enough space reserved for geometry. Calling this will change all instances that are rendering that geometry.",
+          "properties": {
+            "geometryId": { "type": "number", "description": "The ID of the geometry that should be replaced with the given geometry." },
+            "geometry": { "type": "object", "description": "The new geometry." }
+          }
+        },
+        "setGeometryIdAt": {
+          "type": "object",
+          "description": "Sets the geometry ID of the instance at the given index.",
+          "properties": {
+            "instanceId": { "type": "number", "description": "The ID of the instance to set the geometry ID of." },
+            "geometryId": { "type": "number", "description": "The geometry ID to be use by the instance." }
+          }
+        },
+        "setGeometrySize": {
+          "type": "object",
+          "description": "Resizes the available space in the batch's vertex and index buffer attributes to the provided sizes. If the provided arguments shrink the geometry buffers but there is not enough unused space at the end of the geometry attributes then an error is thrown.",
+          "properties": {
+            "maxVertexCount": { "type": "number", "description": "The maximum number of vertices to be used by all unique geometries to resize to." },
+            "maxIndexCount": { "type": "number", "description": "The maximum number of indices to be used by all unique geometries to resize to." }
+          }
+        },
+        "setInstanceCount": {
+          "type": "object",
+          "description": "Resizes the necessary buffers to support the provided number of instances. If the provided arguments shrink the number of instances but there are not enough unused Ids at the end of the list then an error is thrown.",
+          "properties": {
+            "maxInstanceCount": { "type": "number", "description": "The max number of individual instances that can be added and rendered by the batch." }
+          }
+        },
+        "setMatrixAt": {
+          "type": "object",
+          "description": "Sets the given local transformation matrix to the defined instance. Negatively scaled matrices are not supported.",
+          "properties": {
+            "instanceId": { "type": "number", "description": "The ID of an instance to set the matrix of." },
+            "matrix": { "type": "object", "description": "A 4x4 matrix representing the local transformation of a single instance." }
+          }
+        },
+        "setVisibleAt": {
+          "type": "object",
+          "description": "Sets the visibility of the instance.",
+          "properties": {
+            "instanceId": { "type": "number", "description": "The id of the instance to set the visibility of." },
+            "visible": { "type": "boolean", "description": "Whether the instance is visible or not." }
+          }
+        },
+        "validateGeometry": {
+          "type": "object",
+          "description": "Validates the geometry defined by the given ID.",
+          "properties": {
+            "geometry": { "type": "object", "description": "The geometry to validate." }
+          }
+        },
+        "validateInstance": {
+          "type": "object",
+          "description": "Validates the instance defined by the given ID.",
+          "properties": {
+            "instance": { "type": "object", "description": "The instance to validate." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

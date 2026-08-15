@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/BatchNode.schema.json",
+  "title": "BatchNode",
+  "description": "This node implements the vertex shader logic which is required when rendering 3D objects via batching. BatchNode must be used with instances of BatchedMesh.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "BatchNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/accessors/BatchNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new batch node.",
+      "properties": {
+        "batchMesh": {
+          "type": "object",
+          "description": "A reference to batched mesh."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "batchMesh": {
+          "type": "object",
+          "description": "A reference to batched mesh."
+        },
+        "batchingIdNode": {
+          "type": "object",
+          "description": "The batching index node.",
+          "default": null
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "setup": {
+          "type": "object",
+          "description": "Setups the internal buffers and nodes and assigns the transformed vertex data to predefined node variables for accumulation. That follows the same patterns like with morph and skinning nodes.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

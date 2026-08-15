@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ToonLightingModel.schema.json",
+  "title": "ToonLightingModel",
+  "description": "Represents the lighting model for a toon material. Used in MeshToonNodeMaterial.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ToonLightingModel" },
+    "extends": { "const": "LightingModel" },
+    "source": { "const": "src/nodes/functions/ToonLightingModel.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Represents the lighting model for a toon material.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "direct": {
+          "type": "object",
+          "description": "Implements the direct lighting. Instead of using a conventional smooth irradiance, the irradiance is reduced to a small number of discrete shades to create a comic-like, flat look.",
+          "properties": {
+            "lightData": { "type": "object", "description": "The light data." },
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "indirect": {
+          "type": "object",
+          "description": "Implements the indirect lighting.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

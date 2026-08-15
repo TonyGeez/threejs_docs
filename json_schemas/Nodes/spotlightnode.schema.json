@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/SpotLightNode.schema.json",
+  "title": "SpotLightNode",
+  "description": "Module for representing spot lights as nodes.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "SpotLightNode" },
+    "extends": { "const": "AnalyticLightNode" },
+    "source": { "const": "src/nodes/lighting/SpotLightNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new spot light node.",
+      "properties": {
+        "light": { "type": "object", "description": "The spot light source.", "default": null }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "colorNode": { "type": "object", "description": "Uniform node representing the light color." },
+        "coneCosNode": { "type": "object", "description": "Uniform node representing the cone cosine." },
+        "cutoffDistanceNode": { "type": "object", "description": "Uniform node representing the cutoff distance." },
+        "decayExponentNode": { "type": "object", "description": "Uniform node representing the decay exponent." },
+        "penumbraCosNode": { "type": "object", "description": "Uniform node representing the penumbra cosine." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "computeSpotAttenuation": {
+          "type": "object",
+          "description": "Computes the spot attenuation for the given angle.",
+          "properties": {
+            "builder": { "type": "object", "description": "The node builder." },
+            "angle": { "type": "number", "description": "The angle to compute the spot attenuation for." }
+          }
+        },
+        "update": {
+          "type": "object",
+          "description": "Overwritten to updated spot light specific uniforms.",
+          "properties": {
+            "frame": { "type": "object", "description": "A reference to the current node frame." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

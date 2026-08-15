@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/Uniform.serialization.schema.json",
+  "title": "Uniform (Serialization)",
+  "description": "JSON serialization format produced by Uniform.toJSON().",
+  "type": "object",
+  "required": ["value"],
+  "properties": {
+    "value": { "type": "object", "description": "The uniform value." },
+    "name": { "type": "string", "description": "The uniform's name." }
+  }
+}

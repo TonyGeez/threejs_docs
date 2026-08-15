@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Cameras/Camera.schema.json",
+  "title": "Camera",
+  "description": "Abstract base class for cameras. This class should always be inherited when you build a new camera.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Camera" },
+    "extends": { "const": "Object3D" },
+    "source": { "const": "src/cameras/Camera.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new camera.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "coordinateSystem": {
+          "type": "string",
+          "description": "The coordinate system in which the camera is used."
+        },
+        "isCamera": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "matrixWorldInverse": {
+          "type": "object",
+          "description": "The inverse of the camera's world matrix."
+        },
+        "projectionMatrix": {
+          "type": "object",
+          "description": "The camera's projection matrix."
+        },
+        "projectionMatrixInverse": {
+          "type": "object",
+          "description": "The inverse of the camera's projection matrix."
+        },
+        "useReverseDepthBuffer": {
+          "type": "boolean",
+          "description": "The flag that indicates whether the camera uses a reversed depth buffer.",
+          "default": false
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getWorldDirection": {
+          "type": "object",
+          "description": "Returns a vector representing the (\"look\") direction of the 3D object in world space. This method is overwritten since cameras have a different forward vector compared to other 3D objects. A camera looks down its local, negative z-axis by default.",
+          "properties": {
+            "target": { "type": "object", "description": "The target vector the result is stored to." },
+            "returns": { "type": "object" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

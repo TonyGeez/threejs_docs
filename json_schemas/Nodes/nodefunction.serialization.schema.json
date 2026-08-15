@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/NodeFunction.serialization.schema.json",
+  "title": "NodeFunction (Serialization)",
+  "description": "JSON serialization format produced by NodeFunction.toJSON().",
+  "type": "object",
+  "required": ["type", "inputs"],
+  "properties": {
+    "type": { "type": "string", "description": "The node type. This type is the return type of the node function." },
+    "inputs": { "type": "array", "description": "The function's inputs.", "items": { "$ref": "#/$defs/NodeFunctionInput" } },
+    "name": { "type": "string", "description": "The function's name." },
+    "precision": { "type": "string", "description": "The precision qualifier." }
+  },
+  "$defs": {
+    "NodeFunctionInput": {
+      "type": "object",
+      "description": "Describes the input of a NodeFunction."
+    }
+  }
+}

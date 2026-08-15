@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Triangle.serialization.schema.json",
+  "title": "Triangle (Serialization)",
+  "description": "JSON serialization format produced by Triangle.toJSON().",
+  "type": "object",
+  "required": ["a", "b", "c"],
+  "properties": {
+    "a": { "$ref": "#/$defs/Vector3", "description": "The first corner of the triangle." },
+    "b": { "$ref": "#/$defs/Vector3", "description": "The second corner of the triangle." },
+    "c": { "$ref": "#/$defs/Vector3", "description": "The third corner of the triangle." }
+  },
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    }
+  }
+}

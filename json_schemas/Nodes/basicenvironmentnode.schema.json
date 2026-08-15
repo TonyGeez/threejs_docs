@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/BasicEnvironmentNode.schema.json",
+  "title": "BasicEnvironmentNode",
+  "description": "Represents a basic model for Image-based lighting (IBL). The environment is defined via environment maps in the equirectangular or cube map format. BasicEnvironmentNode is intended for non-PBR materials like MeshBasicNodeMaterial or MeshPhongNodeMaterial.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "BasicEnvironmentNode" },
+    "extends": { "const": "LightingNode" },
+    "source": { "const": "src/nodes/lighting/BasicEnvironmentNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new basic environment node.",
+      "properties": {
+        "envNode": {
+          "type": "object",
+          "description": "A node representing the environment.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "envNode": {
+          "type": "object",
+          "description": "A node representing the environment.",
+          "default": null
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

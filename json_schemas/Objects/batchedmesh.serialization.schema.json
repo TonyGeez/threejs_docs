@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Objects/BatchedMesh.serialization.schema.json",
+  "title": "BatchedMesh (Serialization)",
+  "description": "JSON serialization format produced by BatchedMesh.toJSON().",
+  "type": "object",
+  "required": ["uuid", "type"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the batched mesh." },
+    "type": { "type": "string", "description": "The class type name." },
+    "name": { "type": "string", "description": "The name of the batched mesh." },
+    "geometry": { "type": "string", "description": "The UUID of the geometry." },
+    "material": { "type": "string", "description": "The UUID of the material." },
+    "instanceCount": { "type": "number", "description": "The instance count." },
+    "maxInstanceCount": { "type": "number", "description": "The maximum number of individual instances that can be stored in the batch." }
+  },
+  "$defs": {}
+}

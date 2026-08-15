@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ConvertNode.schema.json",
+  "title": "ConvertNode",
+  "description": "This module is part of the TSL core and usually not used in app level code. It represents a convert operation during the shader generation process meaning it converts the data type of a node to a target data type.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ConvertNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/utils/ConvertNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new convert node.",
+      "properties": {
+        "node": {
+          "type": "object",
+          "description": "The node which type should be converted."
+        },
+        "convertTo": {
+          "type": "string",
+          "description": "The target node type. Multiple types can be defined by separating them with a | sign."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "convertTo": {
+          "type": "string",
+          "description": "The target node type. Multiple types can be defined by separating them with a | sign."
+        },
+        "node": {
+          "type": "object",
+          "description": "The node which type should be converted."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getNodeType": {
+          "type": "object",
+          "description": "This method is overwritten since the implementation tries to infer the best matching type from the ConvertNode#convertTo property.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

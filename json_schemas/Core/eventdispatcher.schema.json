@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/EventDispatcher.schema.json",
+  "title": "EventDispatcher",
+  "description": "This modules allows to dispatch event objects on custom JavaScript objects.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "EventDispatcher" },
+    "extends": { "const": null },
+    "source": { "const": "src/core/EventDispatcher.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new event dispatcher.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "addEventListener": {
+          "type": "object",
+          "description": "Adds the given event listener to the given event type.",
+          "properties": {
+            "type": { "type": "string", "description": "The type of event to listen to." },
+            "listener": { "type": "object", "description": "The function that gets called when the event is fired." }
+          }
+        },
+        "dispatchEvent": {
+          "type": "object",
+          "description": "Dispatches an event object.",
+          "properties": {
+            "event": { "type": "object", "description": "The event that gets fired." }
+          }
+        },
+        "hasEventListener": {
+          "type": "object",
+          "description": "Returns true if the given event listener has been added to the given event type.",
+          "properties": {
+            "type": { "type": "string", "description": "The type of event." },
+            "listener": { "type": "object", "description": "The listener to check." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "removeEventListener": {
+          "type": "object",
+          "description": "Removes the given event listener from the given event type.",
+          "properties": {
+            "type": { "type": "string", "description": "The type of event." },
+            "listener": { "type": "object", "description": "The listener to remove." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

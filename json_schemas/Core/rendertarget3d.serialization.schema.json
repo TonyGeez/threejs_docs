@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/RenderTarget3D.serialization.schema.json",
+  "title": "RenderTarget3D (Serialization)",
+  "description": "JSON serialization format produced by RenderTarget3D.toJSON().",
+  "type": "object",
+  "required": ["width", "height", "depth"],
+  "properties": {
+    "width": { "type": "number", "description": "The width of the render target." },
+    "height": { "type": "number", "description": "The height of the render target." },
+    "depth": { "type": "number", "description": "The depth of the render target." }
+  }
+}

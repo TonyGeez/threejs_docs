@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Lights/HemisphereLight.schema.json",
+  "title": "HemisphereLight",
+  "description": "A light source positioned directly above the scene, with color fading from the sky color to the ground color.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "HemisphereLight" },
+    "extends": { "const": "Light" },
+    "source": { "const": "src/lights/HemisphereLight.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new hemisphere light.",
+      "properties": {
+        "skyColor": {
+          "type": "number",
+          "description": "The light's sky color.",
+          "default": "0xffffff"
+        },
+        "groundColor": {
+          "type": "number",
+          "description": "The light's ground color.",
+          "default": "0xffffff"
+        },
+        "intensity": {
+          "type": "number",
+          "description": "The light's strength/intensity.",
+          "default": 1
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "groundColor": {
+          "type": "number",
+          "description": "The light's ground color."
+        },
+        "isHemisphereLight": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

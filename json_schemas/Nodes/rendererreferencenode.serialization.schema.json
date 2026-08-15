@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/RendererReferenceNode.serialization.schema.json",
+  "title": "RendererReferenceNode (Serialization)",
+  "description": "JSON serialization format produced by RendererReferenceNode.toJSON().",
+  "type": "object",
+  "required": ["property", "uniformType"],
+  "properties": {
+    "property": { "type": "string", "description": "The name of the property the node refers to." },
+    "uniformType": { "type": "string", "description": "The uniform type that should be used to represent the property value." },
+    "renderer": { "type": "object", "description": "The renderer the property belongs to." }
+  },
+  "$defs": {}
+}

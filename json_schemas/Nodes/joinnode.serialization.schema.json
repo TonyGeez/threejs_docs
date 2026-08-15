@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/JoinNode.serialization.schema.json",
+  "title": "JoinNode (Serialization)",
+  "description": "JSON serialization format produced by JoinNode.toJSON().",
+  "type": "object",
+  "required": ["nodes"],
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "description": "An array of nodes that should be joined.",
+      "items": { "$ref": "#/$defs/Node" }
+    },
+    "nodeType": { "type": "string", "description": "The node type." }
+  },
+  "$defs": {
+    "Node": {
+      "type": "object",
+      "description": "Base class for all nodes."
+    }
+  }
+}

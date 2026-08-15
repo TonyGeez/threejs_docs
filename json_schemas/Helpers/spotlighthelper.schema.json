@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Helpers/SpotLightHelper.schema.json",
+  "title": "SpotLightHelper",
+  "description": "This displays a cone shaped helper object for a SpotLight.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "SpotLightHelper" },
+    "extends": { "const": "Object3D" },
+    "source": { "const": "src/helpers/SpotLightHelper.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new spot light helper.",
+      "properties": {
+        "light": {
+          "$ref": "#/$defs/SpotLight",
+          "description": "The light to be visualized."
+        },
+        "color": {
+          "type": "number",
+          "description": "The helper's color. If not set, the helper will take the color of the light."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "number",
+          "description": "The color parameter passed in the constructor. If not set, the helper will take the color of the light."
+        },
+        "light": {
+          "$ref": "#/$defs/SpotLight",
+          "description": "The light being visualized."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "dispose": {
+          "type": "object",
+          "description": "Frees the GPU-related resources allocated by this instance. Call this method whenever this instance is no longer used in your app."
+        },
+        "update": {
+          "type": "object",
+          "description": "Updates the helper to match the position and direction of the light being visualized."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "SpotLight": {
+      "type": "object",
+      "description": "This light gets emitted from a single point in one direction, along a cone that increases in size the further from the light it gets."
+    }
+  }
+}

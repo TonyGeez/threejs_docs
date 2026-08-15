@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Geometries/TorusGeometry.schema.json",
+  "title": "TorusGeometry",
+  "description": "A geometry class for representing an torus.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "TorusGeometry" },
+    "extends": { "const": "BufferGeometry" },
+    "source": { "const": "src/geometries/TorusGeometry.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new torus geometry.",
+      "properties": {
+        "radius": {
+          "type": "number",
+          "description": "Radius of the torus, from the center of the torus to the center of the tube.",
+          "default": 1
+        },
+        "tube": {
+          "type": "number",
+          "description": "Radius of the tube. Must be smaller than radius.",
+          "default": 0.4
+        },
+        "radialSegments": {
+          "type": "number",
+          "description": "The number of radial segments.",
+          "default": 12
+        },
+        "tubularSegments": {
+          "type": "number",
+          "description": "The number of tubular segments.",
+          "default": 48
+        },
+        "arc": {
+          "type": "number",
+          "description": "Central angle in radians.",
+          "default": "Math.PI*2"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "Holds the constructor parameters that have been used to generate the geometry. Any modification after instantiation does not change the geometry."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "fromJSON": {
+          "type": "object",
+          "description": "Factory method for creating an instance of this class from the given JSON object.",
+          "properties": {
+            "data": { "type": "object", "description": "A JSON object representing the serialized geometry." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

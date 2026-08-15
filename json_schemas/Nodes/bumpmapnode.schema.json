@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/BumpMapNode.schema.json",
+  "title": "BumpMapNode",
+  "description": "This class can be used for applying bump maps to materials.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "BumpMapNode" },
+    "extends": { "const": "TempNode" },
+    "source": { "const": "src/nodes/display/BumpMapNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new bump map node.",
+      "properties": {
+        "textureNode": {
+          "type": "object",
+          "description": "Represents the bump map data."
+        },
+        "scaleNode": {
+          "type": "object",
+          "description": "Controls the intensity of the bump effect.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "scaleNode": {
+          "type": "object",
+          "description": "Controls the intensity of the bump effect.",
+          "default": null
+        },
+        "textureNode": {
+          "type": "object",
+          "description": "Represents the bump map data."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

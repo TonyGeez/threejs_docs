@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/DiscreteInterpolant.schema.json",
+  "title": "DiscreteInterpolant",
+  "description": "Interpolant that evaluates to the sample value at the position preceding the parameter.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "DiscreteInterpolant" },
+    "extends": { "const": "Interpolant" },
+    "source": { "const": "src/math/interpolants/DiscreteInterpolant.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new discrete interpolant.",
+      "properties": {
+        "parameterPositions": { "type": "array", "description": "The parameter positions hold the interpolation factors." },
+        "sampleValues": { "type": "array", "description": "The sample values." },
+        "sampleSize": { "type": "number", "description": "The sample size" },
+        "resultBuffer": { "type": "array", "description": "The result buffer." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

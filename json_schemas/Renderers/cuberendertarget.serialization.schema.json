@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/CubeRenderTarget.serialization.schema.json",
+  "title": "CubeRenderTarget (Serialization)",
+  "description": "JSON serialization format produced by CubeRenderTarget.toJSON().",
+  "type": "object",
+  "required": ["isCubeRenderTarget"],
+  "properties": {
+    "isCubeRenderTarget": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true }
+  },
+  "$defs": {}
+}

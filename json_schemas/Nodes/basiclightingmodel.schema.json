@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/BasicLightingModel.schema.json",
+  "title": "BasicLightingModel",
+  "description": "Represents the lighting model for unlit materials. The only light contribution is baked indirect lighting modulated with ambient occlusion and the material's diffuse color. Environment mapping is supported. Used in MeshBasicNodeMaterial.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "BasicLightingModel" },
+    "extends": { "const": "LightingModel" },
+    "source": { "const": "src/nodes/functions/BasicLightingModel.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new basic lighting model.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "indirect": {
+          "type": "object",
+          "description": "Implements the environment mapping.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "indirectDiffuse": {
+          "type": "object",
+          "description": "Implements the baked indirect lighting with its modulation.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

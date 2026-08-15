@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/NodeFunctionInput.serialization.schema.json",
+  "title": "NodeFunctionInput (Serialization)",
+  "description": "JSON serialization format produced by NodeFunctionInput.toJSON().",
+  "type": "object",
+  "required": ["type", "name"],
+  "properties": {
+    "type": { "type": "string", "description": "The input type." },
+    "name": { "type": "string", "description": "The input name." },
+    "count": { "type": "number", "description": "If the input is an Array, count will be the length." },
+    "qualifier": { "type": "string", "description": "The parameter qualifier (only relevant for GLSL)." },
+    "isConst": { "type": "boolean", "description": "Whether the input uses a const qualifier or not (only relevant for GLSL)." }
+  },
+  "$defs": {}
+}

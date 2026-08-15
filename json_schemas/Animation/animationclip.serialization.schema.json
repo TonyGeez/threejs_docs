@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Animation/AnimationClip.serialization.schema.json",
+  "title": "AnimationClip (Serialization)",
+  "description": "JSON serialization format produced by AnimationClip.toJSON().",
+  "type": "object",
+  "required": ["name", "duration", "tracks", "uuid"],
+  "properties": {
+    "name": { "type": "string", "description": "The clip's name." },
+    "duration": { "type": "number", "description": "The clip's duration in seconds." },
+    "tracks": {
+      "type": "array",
+      "description": "An array of serialized keyframe tracks.",
+      "items": { "$ref": "#/$defs/KeyframeTrack" }
+    },
+    "uuid": { "type": "string", "description": "The UUID of the animation clip." },
+    "blendMode": {
+      "type": "number",
+      "description": "Defines how the animation is blended/combined when two or more animations are simultaneously played.",
+      "default": "NormalAnimationBlendMode"
+    }
+  },
+  "$defs": {
+    "KeyframeTrack": {
+      "type": "object",
+      "required": ["name", "times", "values", "type"],
+      "properties": {
+        "name": { "type": "string", "description": "The keyframe track's name." },
+        "times": { "type": "array", "items": { "type": "number" }, "description": "A list of keyframe times." },
+        "values": { "type": "array", "description": "A list of keyframe values." },
+        "type": { "type": "string", "description": "The value type name." },
+        "interpolation": { "type": "string", "description": "The interpolation type." }
+      }
+    }
+  }
+}

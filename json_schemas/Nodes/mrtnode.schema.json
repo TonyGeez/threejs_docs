@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/MRTNode.schema.json",
+  "title": "MRTNode",
+  "description": "This node can be used setup a MRT context for rendering. A typical MRT setup for post-processing is shown below:",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "MRTNode" },
+    "extends": { "const": "OutputStructNode" },
+    "source": { "const": "src/nodes/core/MRTNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new output struct node.",
+      "properties": {
+        "outputNodes": {
+          "type": "object",
+          "description": "The MRT outputs."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isMRTNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "outputNodes": {
+          "type": "object",
+          "description": "A dictionary representing the MRT outputs. The key is the name of the output, the value the node which produces the output result."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getOutputNode": {
+          "type": "object",
+          "description": "Returns the output node for the given name.",
+          "properties": {
+            "name": { "type": "string", "description": "The name of the output." },
+            "returns": { "type": "object" }
+          }
+        },
+        "hasOutput": {
+          "type": "object",
+          "description": "Returns true if the MRT node has an output with the given name.",
+          "properties": {
+            "name": { "type": "string", "description": "The name of the output." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "merge": {
+          "type": "object",
+          "description": "Merges the outputs of the given MRT node with the outputs of this node.",
+          "properties": {
+            "mrtNode": { "type": "object", "description": "The MRT to merge." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

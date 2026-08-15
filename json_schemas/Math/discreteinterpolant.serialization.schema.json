@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/DiscreteInterpolant.serialization.schema.json",
+  "title": "DiscreteInterpolant (Serialization)",
+  "description": "JSON serialization format produced by DiscreteInterpolant.toJSON().",
+  "type": "object",
+  "required": ["parameterPositions", "sampleValues", "sampleSize", "resultBuffer"],
+  "properties": {
+    "parameterPositions": { "type": "array", "description": "The parameter positions hold the interpolation factors." },
+    "sampleValues": { "type": "array", "description": "The sample values." },
+    "sampleSize": { "type": "number", "description": "The sample size" },
+    "resultBuffer": { "type": "array", "description": "The result buffer." }
+  },
+  "$defs": {}
+}

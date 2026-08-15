@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/SkinningNode.schema.json",
+  "title": "SkinningNode",
+  "description": "This node implements the vertex transformation shader logic which is required for skinning/skeletal animation.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "SkinningNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/accessors/SkinningNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new skinning node.",
+      "properties": {
+        "skinnedMesh": { "type": "object", "description": "The skinned mesh." },
+        "bindMatrixInverseNode": { "type": "object", "description": "The bind matrix inverse node." },
+        "bindMatrixNode": { "type": "object", "description": "The bind matrix node." },
+        "boneMatricesNode": { "type": "object", "description": "The bind matrices as a uniform buffer node." },
+        "positionNode": { "type": "object", "description": "The current vertex position in local space." },
+        "previousBoneMatricesNode": { "type": "object", "description": "The previous bind matrices as a uniform buffer node. Required for computing motion vectors.", "default": null },
+        "skinIndexNode": { "type": "object", "description": "The skin index attribute." },
+        "skinWeightNode": { "type": "object", "description": "The skin weight attribute." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "skinnedMesh": { "type": "object", "description": "The skinned mesh." },
+        "positionNode": { "type": "object", "description": "The result of vertex position in local space." },
+        "updateType": { "type": "string", "description": "The update type overwritten since skinning nodes are updated per object." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "generate": {
+          "type": "object",
+          "description": "Generates the code snippet of the skinning node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "output": { "type": "object", "description": "The current output." }
+          }
+        },
+        "getPreviousPosition": {
+          "type": "object",
+          "description": "Computes the transformed/skinned vertex position of the previous frame.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "transformNormal": {
+          "type": "object",
+          "description": "Transforms the given vertex normal via skinning.",
+          "properties": {
+            "boneMatrices": { "type": "object", "description": "The bone matrices", "default": "this.boneMatricesNode" },
+            "vertexNormal": { "type": "object", "description": "The vertex normal in local space.", "default": "normalLocal" }
+          }
+        },
+        "transformPosition": {
+          "type": "object",
+          "description": "Transforms the given vertex position via skinning.",
+          "properties": {
+            "boneMatrices": { "type": "object", "description": "The bone matrices", "default": "this.boneMatricesNode" },
+            "vertexPosition": { "type": "object", "description": "The vertex position in local space.", "default": "this.positionNode" }
+          }
+        },
+        "needsPreviousBoneMatrices": {
+          "type": "object",
+          "description": "Returns true if bone matrices from the previous frame are required. Relevant when computing motion vectors with VelocityNode.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "setup": {
+          "type": "object",
+          "description": "Setups the skinning node by assigning the transformed vertex data to predefined node variables.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "update": {
+          "type": "object",
+          "description": "Updates the state of the skinned mesh by updating the skeleton once per frame.",
+          "properties": {
+            "frame": { "type": "object", "description": "The current node frame." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

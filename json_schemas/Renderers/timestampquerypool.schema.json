@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/TimestampQueryPool.schema.json",
+  "title": "TimestampQueryPool",
+  "description": "Abstract base class of a timestamp query pool.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "TimestampQueryPool" },
+    "extends": { "const": null },
+    "source": { "const": "src/renderers/common/TimestampQueryPool.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Creates a new timestamp query pool.",
+      "properties": {
+        "maxQueries": { "type": "number", "description": "Maximum number of queries this pool can hold.", "default": 256 }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "queryCount": { "type": "number", "description": "How many queries allocated so far.", "default": 0 },
+        "frames": { "type": "array", "description": "Stores all timestamp frames." },
+        "disposed": { "type": "boolean", "description": "Whether the pool has been disposed or not.", "default": false },
+        "maxQueries": { "type": "number", "description": "Maximum number of queries this pool can hold.", "default": 256 },
+        "trackTimestamp": { "type": "boolean", "description": "Whether to track timestamps or not.", "default": true },
+        "offsets": { "type": "object", "description": "Tracks offsets for different contexts." },
+        "lastTimestamp": { "type": "object", "description": "Stores the latest timestamp for each render context." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "allocateQueriesForContext": {
+          "type": "object",
+          "description": "Allocate queries for a specific uid.",
+          "properties": {
+            "renderContext": { "type": "string", "description": "A unique identifier for the render context." },
+            "frameIndex": { "type": "number", "description": "The current frame identifier." }
+          }
+        },
+        "dispose": {
+          "type": "object",
+          "description": "Dispose of the query pool."
+        },
+        "getTimestamp": {
+          "type": "object",
+          "description": "Returns the timestamp for a given render context.",
+          "properties": {
+            "renderContext": { "type": "string", "description": "A unique identifier for the render context." },
+            "returns": { "type": "number" }
+          }
+        },
+        "getAllFrames": {
+          "type": "object",
+          "description": "Returns all timestamp frames.",
+          "properties": {
+            "returns": { "type": "array" }
+          }
+        },
+        "hasTimestamp": {
+          "type": "object",
+          "description": "Returns whether a timestamp is available for a given render context.",
+          "properties": {
+            "renderContext": { "type": "string", "description": "A unique identifier for the render context." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "resolveTimestampsAsync": {
+          "type": "object",
+          "description": "Resolve all timestamps and return data (or process them)."
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

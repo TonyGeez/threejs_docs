@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Materials/MeshPhongNodeMaterial.schema.json",
+  "title": "MeshPhongNodeMaterial",
+  "description": "Node material version of MeshPhongMaterial.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "MeshPhongNodeMaterial" },
+    "extends": { "const": "NodeMaterial" },
+    "source": { "const": "src/materials/nodes/MeshPhongNodeMaterial.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new mesh lambert node material.",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "The configuration parameter."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isMeshPhongNodeMaterial": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "lights": {
+          "type": "boolean",
+          "description": "Set to true because phong materials react on lights.",
+          "default": true
+        },
+        "shininessNode": {
+          "type": "object",
+          "description": "The shininess of phong materials is by default inferred from the shininess property. This node property allows to overwrite the default and define the shininess with a node instead. If you don't want to overwrite the shininess but modify the existing value instead, use materialShininess.",
+          "default": null
+        },
+        "specularNode": {
+          "type": "object",
+          "description": "The specular color of phong materials is by default inferred from the specular property. This node property allows to overwrite the default and define the specular color with a node instead. If you don't want to overwrite the specular color but modify the existing value instead, use materialSpecular.",
+          "default": null
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "setupEnvironment": {
+          "type": "object",
+          "description": "Overwritten since this type of material uses BasicEnvironmentNode to implement the default environment mapping.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "setupLightingModel": {
+          "type": "object",
+          "description": "Setups the lighting model."
+        },
+        "setup": {
+          "type": "object",
+          "description": "Setups the phong specific node variables.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

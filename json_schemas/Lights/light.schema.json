@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Lights/Light.schema.json",
+  "title": "Light",
+  "description": "Abstract base class for lights - all other light types inherit the properties and methods described here.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Light" },
+    "extends": { "const": "Object3D" },
+    "source": { "const": "src/lights/Light.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new light.",
+      "properties": {
+        "color": {
+          "type": "number",
+          "description": "The light's color.",
+          "default": "0xffffff"
+        },
+        "intensity": {
+          "type": "number",
+          "description": "The light's strength/intensity.",
+          "default": 1
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "number",
+          "description": "The light's color."
+        },
+        "intensity": {
+          "type": "number",
+          "description": "The light's intensity.",
+          "default": 1
+        },
+        "isLight": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "dispose": {
+          "type": "object",
+          "description": "Frees the GPU-related resources allocated by this instance. Call this method whenever this instance is no longer used in your app."
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

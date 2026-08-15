@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PhongLightingModel.serialization.schema.json",
+  "title": "PhongLightingModel (Serialization)",
+  "description": "JSON serialization format produced by PhongLightingModel.toJSON().",
+  "type": "object",
+  "required": ["specular"],
+  "properties": {
+    "specular": { "type": "boolean", "description": "Whether specular is supported or not.", "default": true }
+  },
+  "$defs": {}
+}

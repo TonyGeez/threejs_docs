@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/QuadraticBezierCurve.serialization.schema.json",
+  "title": "QuadraticBezierCurve (Serialization)",
+  "description": "JSON serialization format produced by QuadraticBezierCurve.toJSON().",
+  "type": "object",
+  "required": ["type", "v0", "v1", "v2"],
+  "properties": {
+    "type": { "type": "string", "description": "The type property is used for detecting the object type in context of serialization/deserialization." },
+    "v0": { "$ref": "#/$defs/Vector2", "description": "The start point." },
+    "v1": { "$ref": "#/$defs/Vector2", "description": "The control point." },
+    "v2": { "$ref": "#/$defs/Vector2", "description": "The end point." }
+  },
+  "$defs": {
+    "Vector2": {
+      "type": "object",
+      "description": "A 2D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    }
+  }
+}

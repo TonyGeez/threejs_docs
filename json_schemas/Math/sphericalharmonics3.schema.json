@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/SphericalHarmonics3.schema.json",
+  "title": "SphericalHarmonics3",
+  "description": "Represents a third-order spherical harmonics (SH). Light probes use this class to encode lighting information.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "SphericalHarmonics3" },
+    "extends": { "const": null },
+    "source": { "const": "src/math/SphericalHarmonics3.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new spherical harmonics.",
+      "properties": {
+        "coefficients": { "type": "array", "description": "An array holding the (9) SH coefficients." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isSphericalHarmonics3": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "add": {
+          "type": "object",
+          "description": "Adds the given SH to this instance.",
+          "properties": {
+            "sh": { "$ref": "#", "description": "The SH to add." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "addScaledSH": {
+          "type": "object",
+          "description": "A convenience method for performing SphericalHarmonics3#add and SphericalHarmonics3#scale at once.",
+          "properties": {
+            "sh": { "$ref": "#", "description": "The SH to add." },
+            "s": { "type": "number", "description": "The scale factor." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "clone": {
+          "type": "object",
+          "description": "Returns a new spherical harmonics with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the values of the given spherical harmonics to this instance.",
+          "properties": {
+            "sh": { "$ref": "#", "description": "The spherical harmonics to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "equals": {
+          "type": "object",
+          "description": "Returns true if this spherical harmonics is equal with the given one.",
+          "properties": {
+            "sh": { "$ref": "#", "description": "The spherical harmonics to test for equality." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "fromArray": {
+          "type": "object",
+          "description": "Sets the SH coefficients of this instance from the given array.",
+          "properties": {
+            "array": { "type": "array", "description": "An array holding the SH coefficients." },
+            "offset": { "type": "number", "description": "The array offset where to start copying.", "default": 0 },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "getAt": {
+          "type": "object",
+          "description": "Returns the radiance in the direction of the given normal.",
+          "properties": {
+            "normal": { "$ref": "#/$defs/Vector3", "description": "The normal vector (assumed to be unit length)" },
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "getIrradianceAt": {
+          "type": "object",
+          "description": "Returns the irradiance (radiance convolved with cosine lobe) in the direction of the given normal.",
+          "properties": {
+            "normal": { "$ref": "#/$defs/Vector3", "description": "The normal vector (assumed to be unit length)" },
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "lerp": {
+          "type": "object",
+          "description": "Linear interpolates between the given SH and this instance by the given alpha factor.",
+          "properties": {
+            "sh": { "$ref": "#", "description": "The SH to interpolate with." },
+            "alpha": { "type": "number", "description": "The alpha factor." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "scale": {
+          "type": "object",
+          "description": "Scales this SH by the given scale factor.",
+          "properties": {
+            "s": { "type": "number", "description": "The scale factor." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "set": {
+          "type": "object",
+          "description": "Sets the given SH coefficients to this instance by copying the values.",
+          "properties": {
+            "coefficients": { "type": "array", "description": "The SH coefficients." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "toArray": {
+          "type": "object",
+          "description": "Returns an array with the SH coefficients, or copies them into the provided array. The coefficients are represented as numbers.",
+          "properties": {
+            "array": { "type": "array", "description": "The target array.", "default": [] },
+            "offset": { "type": "number", "description": "The array offset where to start copying.", "default": 0 },
+            "returns": { "type": "array" }
+          }
+        },
+        "zero": {
+          "type": "object",
+          "description": "Sets all SH coefficients to 0.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "getBasisAt": {
+          "type": "object",
+          "description": "Computes the SH basis for the given normal vector.",
+          "properties": {
+            "normal": { "$ref": "#/$defs/Vector3", "description": "The normal." },
+            "shBasis": { "type": "array", "description": "The target array holding the SH basis." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "description": "A 3D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    }
+  }
+}

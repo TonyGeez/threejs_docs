@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/LightProbeNode.schema.json",
+  "title": "LightProbeNode",
+  "description": "Module for representing light probes as nodes.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "LightProbeNode" },
+    "extends": { "const": "AnalyticLightNode" },
+    "source": { "const": "src/nodes/lighting/LightProbeNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new light probe node.",
+      "properties": {
+        "light": {
+          "type": "object",
+          "description": "The light probe.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "lightProbe": {
+          "type": "object",
+          "description": "Light probe represented as a uniform of spherical harmonics."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "update": {
+          "type": "object",
+          "description": "Overwritten to updated light probe specific uniforms.",
+          "properties": {
+            "frame": { "type": "object", "description": "A reference to the current node frame." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

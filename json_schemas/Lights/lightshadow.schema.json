@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Lights/LightShadow.schema.json",
+  "title": "LightShadow",
+  "description": "Abstract base class for light shadow classes. These classes represent the shadow configuration for different light types.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "LightShadow" },
+    "extends": { "const": null },
+    "source": { "const": "src/lights/LightShadow.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new light shadow.",
+      "properties": {
+        "camera": {
+          "type": "object",
+          "description": "The light's view of the world."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "autoUpdate": {
+          "type": "boolean",
+          "description": "Enables automatic updates of the light's shadow. If you do not require dynamic lighting / shadows, you may set this to false.",
+          "default": true
+        },
+        "bias": {
+          "type": "number",
+          "description": "Shadow map bias, how much to add or subtract from the normalized depth when deciding whether a surface is in shadow. The default is 0. Very tiny adjustments here (in the order of 0.0001) may help reduce artifacts in shadows.",
+          "default": 0
+        },
+        "blurSamples": {
+          "type": "number",
+          "description": "The amount of samples to use when blurring a VSM shadow map.",
+          "default": 8
+        },
+        "camera": {
+          "type": "object",
+          "description": "The light's view of the world."
+        },
+        "intensity": {
+          "type": "number",
+          "description": "The intensity of the shadow. The default is 1. Valid values are in the range [0, 1].",
+          "default": 1
+        },
+        "map": {
+          "type": "object",
+          "description": "The depth map generated using the internal camera; a location beyond a pixel's depth is in shadow. Computed internally during rendering.",
+          "default": null
+        },
+        "mapPass": {
+          "type": "object",
+          "description": "The distribution map generated using the internal camera; an occlusion is calculated based on the distribution of depths. Computed internally during rendering.",
+          "default": null
+        },
+        "mapSize": {
+          "type": "object",
+          "description": "Defines the width and height of the shadow map. Higher values give better quality shadows at the cost of computation time. Values must be powers of two.",
+          "default": "(512,512)"
+        },
+        "mapType": {
+          "type": "string",
+          "description": "The type of shadow texture. The default is UnsignedByteType.",
+          "default": "UnsignedByteType"
+        },
+        "matrix": {
+          "type": "object",
+          "description": "Model to shadow camera space, to compute location and depth in shadow map. This is computed internally during rendering."
+        },
+        "needsUpdate": {
+          "type": "boolean",
+          "description": "When set to true, shadow maps will be updated in the next render call. If you have set LightShadow#autoUpdate to false, you will need to set this property to true and then make a render call to update the light's shadow.",
+          "default": false
+        },
+        "normalBias": {
+          "type": "number",
+          "description": "Defines how much the position used to query the shadow map is offset along the object normal. The default is 0. Increasing this value can be used to reduce shadow acne especially in large scenes where light shines onto geometry at a shallow angle. The cost is that shadows may appear distorted.",
+          "default": 0
+        },
+        "radius": {
+          "type": "number",
+          "description": "Setting this to values greater than 1 will blur the edges of the shadow. High values will cause unwanted banding effects in the shadows - a greater map size will allow for a higher value to be used here before these effects become visible. The property has no effect when the shadow map type is PCFSoftShadowMap and and it is recommended to increase softness by decreasing the shadow map size instead. The property has no effect when the shadow map type is BasicShadowMap.",
+          "default": 1
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "clone": {
+          "type": "object",
+          "description": "Returns a new light shadow instance with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the values of the given light shadow instance to this instance.",
+          "properties": {
+            "source": { "$ref": "#", "description": "The light shadow to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "dispose": {
+          "type": "object",
+          "description": "Frees the GPU-related resources allocated by this instance. Call this method whenever this instance is no longer used in your app."
+        },
+        "getFrameExtents": {
+          "type": "object",
+          "description": "Returns the frame extends.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "getFrustum": {
+          "type": "object",
+          "description": "Gets the shadow cameras frustum. Used internally by the renderer to cull objects.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "getViewport": {
+          "type": "object",
+          "description": "Returns a viewport definition for the given viewport index.",
+          "properties": {
+            "viewportIndex": { "type": "number", "description": "The viewport index." },
+            "returns": { "type": "object" }
+          }
+        },
+        "getViewportCount": {
+          "type": "object",
+          "description": "Used internally by the renderer to get the number of viewports that need to be rendered for this shadow.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "toJSON": {
+          "type": "object",
+          "description": "Serializes the light shadow into JSON.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "updateMatrices": {
+          "type": "object",
+          "description": "Update the matrices for the camera and shadow, used internally by the renderer.",
+          "properties": {
+            "light": { "$ref": "#/$defs/Light", "description": "The light for which the shadow is being rendered." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Light": {
+      "type": "object",
+      "description": "Abstract base class for lights."
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/Resources.schema.json",
+  "title": "Resources",
+  "description": "A Map-like data structure for managing resources of scriptable nodes.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Resources" },
+    "extends": { "const": null },
+    "source": { "const": "src/nodes/code/ScriptableNode.js" }
+  },
+  "$defs": {}
+}

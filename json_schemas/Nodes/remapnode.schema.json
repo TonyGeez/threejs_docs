@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/RemapNode.schema.json",
+  "title": "RemapNode",
+  "description": "This node allows to remap a node value from one range into another. E.g a value of 0.4 in the range [ 0.3, 0.5 ] should be remapped into the normalized range [ 0, 1 ]. RemapNode takes care of that and converts the original value of 0.4 to 0.5.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "RemapNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/utils/RemapNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new remap node.",
+      "properties": {
+        "node": { "type": "object", "description": "The node that should be remapped." },
+        "inputLowNode": { "type": "object", "description": "The source or current lower bound of the range." },
+        "inputHighNode": { "type": "object", "description": "The source or current upper bound of the range." },
+        "outputLowNode": { "type": "object", "description": "The target lower bound of the range.", "default": "float(0)" },
+        "outputHighNode": { "type": "object", "description": "The target upper bound of the range.", "default": "float(1)" },
+        "doClamp": { "type": "boolean", "description": "Whether the node value should be clamped before remapping it to the target range.", "default": true }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "inputHighNode": { "type": "object", "description": "The source or current upper bound of the range." },
+        "inputLowNode": { "type": "object", "description": "The source or current lower bound of the range." },
+        "node": { "type": "object", "description": "The node that should be remapped." },
+        "outputHighNode": { "type": "object", "description": "The target upper bound of the range.", "default": "float(1)" },
+        "outputLowNode": { "type": "object", "description": "The target lower bound of the range.", "default": "float(0)" }
+      }
+    }
+  },
+  "$defs": {}
+}

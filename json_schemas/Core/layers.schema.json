@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/Layers.schema.json",
+  "title": "Layers",
+  "description": "A layers object assigns an 3D object to 1 or more of 32 layers numbered 0 to 31 - internally the layers are stored as a bit mask], and by default all 3D objects are a member of layer 0.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Layers" },
+    "extends": { "const": null },
+    "source": { "const": "src/core/Layers.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new layers instance, with membership initially set to layer 0.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "mask": { "type": "number", "description": "A bit mask storing which of the 32 layers this layers object is currently a member of." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "disable": {
+          "type": "object",
+          "description": "Removes membership of the given layer.",
+          "properties": {
+            "layer": { "type": "number", "description": "The layer to enable." }
+          }
+        },
+        "disableAll": {
+          "type": "object",
+          "description": "Removes the membership from all layers."
+        },
+        "enable": {
+          "type": "object",
+          "description": "Adds membership of the given layer.",
+          "properties": {
+            "layer": { "type": "number", "description": "The layer to enable." }
+          }
+        },
+        "enableAll": {
+          "type": "object",
+          "description": "Adds membership to all layers."
+        },
+        "isEnabled": {
+          "type": "object",
+          "description": "Returns true if the given layer is enabled.",
+          "properties": {
+            "layer": { "type": "number", "description": "The layer to test." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "set": {
+          "type": "object",
+          "description": "Sets membership to the given layer, and remove membership all other layers.",
+          "properties": {
+            "layer": { "type": "number", "description": "The layer to set." }
+          }
+        },
+        "test": {
+          "type": "object",
+          "description": "Returns true if this and the given layers object have at least one layer in common.",
+          "properties": {
+            "layers": { "$ref": "#", "description": "The layers to test." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "toggle": {
+          "type": "object",
+          "description": "Toggles the membership of the given layer.",
+          "properties": {
+            "layer": { "type": "number", "description": "The layer to toggle." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

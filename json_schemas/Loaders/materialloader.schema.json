@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/MaterialLoader.schema.json",
+  "title": "MaterialLoader",
+  "description": "Class for loading geometries. The files are internally loaded via FileLoader.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "MaterialLoader" },
+    "extends": { "const": "Loader" },
+    "source": { "const": "src/loaders/MaterialLoader.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new material loader.",
+      "properties": {
+        "manager": { "type": "object", "description": "The loading manager." },
+        "textures": { "type": "object", "description": "A dictionary holding textures used by the material." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "textures": {
+          "type": "object",
+          "description": "A dictionary holding textures for material properties."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "createMaterialFromType": {
+          "type": "object",
+          "description": "Creates a material for the given type.",
+          "properties": {
+            "type": { "type": "string", "description": "The material type." },
+            "returns": { "type": "object" }
+          }
+        },
+        "load": {
+          "type": "object",
+          "description": "Starts loading from the given URL and pass the loaded material to the onLoad() callback.",
+          "properties": {
+            "url": { "type": "string", "description": "The path/URL of the file to be loaded. This can also be a data URI." },
+            "onLoad": { "type": "object", "description": "Executed when the loading process has been finished." },
+            "onProgress": { "type": "object", "description": "Executed while the loading is in progress." },
+            "onError": { "type": "object", "description": "Executed when errors occur." }
+          }
+        },
+        "parse": {
+          "type": "object",
+          "description": "Parses the given JSON object and returns a material.",
+          "properties": {
+            "json": { "type": "object", "description": "The serialized material." },
+            "returns": { "type": "object" }
+          }
+        },
+        "setTextures": {
+          "type": "object",
+          "description": "Textures are not embedded in the material JSON so they have to be injected before the loading process starts.",
+          "properties": {
+            "textures": { "type": "object", "description": "A dictionary holding textures for material properties." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

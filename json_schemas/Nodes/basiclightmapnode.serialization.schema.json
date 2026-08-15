@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/BasicLightMapNode.serialization.schema.json",
+  "title": "BasicLightMapNode (Serialization)",
+  "description": "JSON serialization format produced by BasicLightMapNode.toJSON().",
+  "type": "object",
+  "required": ["uuid"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the node." },
+    "lightMapNode": { "type": "object", "description": "The light map node." }
+  },
+  "$defs": {}
+}

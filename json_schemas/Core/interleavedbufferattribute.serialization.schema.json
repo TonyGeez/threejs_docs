@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/InterleavedBufferAttribute.serialization.schema.json",
+  "title": "InterleavedBufferAttribute (Serialization)",
+  "description": "JSON serialization format produced by InterleavedBufferAttribute.toJSON().",
+  "type": "object",
+  "required": ["itemSize", "type", "array", "normalized"],
+  "properties": {
+    "itemSize": { "type": "number", "description": "The item size." },
+    "type": { "type": "string", "description": "The value type name." },
+    "array": { "type": "array", "description": "The array holding the interleaved buffer attribute data." },
+    "normalized": { "type": "boolean", "description": "Whether the data are normalized or not." },
+    "offset": { "type": "number", "description": "The attribute offset into the buffer." }
+  }
+}

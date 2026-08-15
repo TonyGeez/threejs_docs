@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Materials/MeshDistanceMaterial.serialization.schema.json",
+  "title": "MeshDistanceMaterial (Serialization)",
+  "description": "JSON serialization format produced by MeshDistanceMaterial.toJSON().",
+  "type": "object",
+  "required": ["uuid", "type"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the material." },
+    "type": { "type": "string", "description": "The type property is used for detecting the object type in context of serialization/deserialization." },
+    "name": { "type": "string", "description": "The name of the material." },
+    "alphaMap": { "type": "object", "description": "The alpha map is a grayscale texture that controls the opacity across the surface.", "default": null },
+    "displacementBias": { "type": "number", "description": "The offset of the displacement map's values on the mesh's vertices.", "default": 0 },
+    "displacementMap": { "type": "object", "description": "The displacement map affects the position of the mesh's vertices.", "default": null },
+    "displacementScale": { "type": "number", "description": "How much the displacement map affects the mesh.", "default": 0 },
+    "map": { "type": "object", "description": "The color map.", "default": null }
+  },
+  "$defs": {}
+}

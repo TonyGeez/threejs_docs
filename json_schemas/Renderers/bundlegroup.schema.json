@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/BundleGroup.schema.json",
+  "title": "BundleGroup",
+  "description": "A specialized group which enables applications access to the Render Bundle API of WebGPU.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "BundleGroup" },
+    "extends": { "const": "Group" },
+    "source": { "const": "src/renderers/common/BundleGroup.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new bundle group."
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isBundleGroup": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "needsUpdate": {
+          "type": "boolean",
+          "description": "Set this property to true when the bundle group has changed.",
+          "default": false
+        },
+        "static": {
+          "type": "boolean",
+          "description": "Whether the bundle is static or not. When set to true, the structure is assumed to be static and does not change. E.g. no new objects are added to the group. If a change is required, an update can still be forced by setting the needsUpdate flag to true.",
+          "default": true
+        },
+        "type": {
+          "type": "string",
+          "description": "This property is only relevant for detecting types during serialization/deserialization. It should always match the class name.",
+          "default": "BundleGroup"
+        },
+        "version": {
+          "type": "number",
+          "description": "The bundle group's version.",
+          "default": 0
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/NodeFunctionInput.schema.json",
+  "title": "NodeFunctionInput",
+  "description": "Describes the input of a NodeFunction.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "NodeFunctionInput" },
+    "extends": { "const": null },
+    "source": { "const": "src/nodes/core/NodeFunctionInput.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new node function input.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The input type."
+        },
+        "name": {
+          "type": "string",
+          "description": "The input name."
+        },
+        "count": {
+          "type": "number",
+          "description": "If the input is an Array, count will be the length.",
+          "default": null
+        },
+        "qualifier": {
+          "type": "string",
+          "description": "The parameter qualifier (only relevant for GLSL).",
+          "default": ""
+        },
+        "isConst": {
+          "type": "boolean",
+          "description": "Whether the input uses a const qualifier or not (only relevant for GLSL).",
+          "default": false
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "number",
+          "description": "If the input is an Array, count will be the length.",
+          "default": null
+        },
+        "isConst": {
+          "type": "boolean",
+          "description": "Whether the input uses a const qualifier or not (only relevant for GLSL).",
+          "default": false
+        },
+        "name": {
+          "type": "string",
+          "description": "The input name."
+        },
+        "qualifier": {
+          "type": "string",
+          "description": "The parameter qualifier (only relevant for GLSL).",
+          "default": ""
+        },
+        "type": {
+          "type": "string",
+          "description": "The input type."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

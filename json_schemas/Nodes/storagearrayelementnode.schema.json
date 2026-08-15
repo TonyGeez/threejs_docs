@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/StorageArrayElementNode.schema.json",
+  "title": "StorageArrayElementNode",
+  "description": "This class enables element access on instances of StorageBufferNode. In most cases, it is indirectly used when accessing elements with the StorageBufferNode#element method.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "StorageArrayElementNode" },
+    "extends": { "const": "ArrayElementNode" },
+    "source": { "const": "src/nodes/utils/StorageArrayElementNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs storage buffer element node.",
+      "properties": {
+        "storageBufferNode": { "type": "object", "description": "The storage buffer node." },
+        "indexNode": { "type": "object", "description": "The index node that defines the element access." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isStorageArrayElementNode": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "storageBufferNode": { "type": "object", "description": "The storage buffer node." }
+      }
+    }
+  },
+  "$defs": {}
+}

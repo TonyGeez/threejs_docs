@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Geometries/LatheGeometry.serialization.schema.json",
+  "title": "LatheGeometry (Serialization)",
+  "description": "JSON serialization format produced by LatheGeometry.toJSON().",
+  "type": "object",
+  "required": ["type", "uuid"],
+  "properties": {
+    "type": { "type": "string", "description": "The class name." },
+    "uuid": { "type": "string", "description": "The UUID of the geometry." },
+    "name": { "type": "string", "description": "The name of the geometry." },
+    "data": {
+      "type": "object",
+      "description": "The serialized geometry data.",
+      "properties": {
+        "points": { "type": "array", "description": "An array of points in 2D space. The x-coordinate of each point must be greater than zero." },
+        "segments": { "type": "number", "description": "The number of circumference segments to generate." },
+        "phiStart": { "type": "number", "description": "The starting angle in radians." },
+        "phiLength": { "type": "number", "description": "The radian (0 to 2PI) range of the lathed section 2PI is a closed lathe, less than 2PI is a portion." }
+      }
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/NodeVar.serialization.schema.json",
+  "title": "NodeVar (Serialization)",
+  "description": "JSON serialization format produced by NodeVar.toJSON().",
+  "type": "object",
+  "required": ["name", "type"],
+  "properties": {
+    "name": { "type": "string", "description": "The name of the variable." },
+    "type": { "type": "string", "description": "The type of the variable." },
+    "readOnly": { "type": "boolean", "description": "The read-only flag." }
+  },
+  "$defs": {}
+}

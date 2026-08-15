@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/WebGLRenderTarget.schema.json",
+  "title": "WebGLRenderTarget",
+  "description": "A render target used in context of WebGLRenderer.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "WebGLRenderTarget" },
+    "extends": { "const": "RenderTarget" },
+    "source": { "const": "src/renderers/WebGLRenderTarget.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new 3D render target.",
+      "properties": {
+        "width": { "type": "number", "description": "The width of the render target.", "default": 1 },
+        "height": { "type": "number", "description": "The height of the render target.", "default": 1 },
+        "options": { "type": "object", "description": "The configuration object." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isWebGLRenderTarget": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

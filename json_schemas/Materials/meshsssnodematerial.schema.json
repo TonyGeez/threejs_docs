@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Materials/MeshSSSNodeMaterial.schema.json",
+  "title": "MeshSSSNodeMaterial",
+  "description": "This node material is an experimental extension of MeshPhysicalNodeMaterial that implements a Subsurface scattering (SSS) term.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "MeshSSSNodeMaterial" },
+    "extends": { "const": "MeshPhysicalNodeMaterial" },
+    "source": { "const": "src/materials/nodes/MeshSSSNodeMaterial.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new mesh SSS node material.",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "The configuration parameter."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "thicknessAmbientFactor": {
+          "type": "number",
+          "description": "Represents the thickness ambient factor."
+        },
+        "thicknessAttenuation": {
+          "type": "number",
+          "description": "Represents the thickness attenuation."
+        },
+        "thicknessColorNode": {
+          "type": "object",
+          "description": "Represents the thickness color.",
+          "default": null
+        },
+        "thicknessDistortionFactor": {
+          "type": "number",
+          "description": "Represents the distortion factor."
+        },
+        "thicknessPowerFactor": {
+          "type": "number",
+          "description": "Represents the thickness power."
+        },
+        "thicknessScaleFactor": {
+          "type": "number",
+          "description": "Represents the thickness scale."
+        },
+        "useSSS": {
+          "type": "boolean",
+          "description": "Whether the lighting model should use SSS or not.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "setupLightingModel": {
+          "type": "object",
+          "description": "Setups the lighting model."
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

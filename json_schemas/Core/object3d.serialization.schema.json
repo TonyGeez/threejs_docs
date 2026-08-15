@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/Object3D.serialization.schema.json",
+  "title": "Object3D (Serialization)",
+  "description": "JSON serialization format produced by Object3D.toJSON().",
+  "type": "object",
+  "required": ["uuid", "type"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the 3D object." },
+    "type": { "type": "string", "description": "The type property is used for detecting the object type in context of serialization/deserialization." },
+    "name": { "type": "string", "description": "The name of the 3D object." },
+    "matrix": { "type": "array", "items": { "type": "number" }, "description": "Represents the object's transformation matrix in local space." },
+    "position": { "type": "array", "items": { "type": "number" }, "description": "Represents the object's local position." },
+    "rotation": { "type": "array", "items": { "type": "number" }, "description": "Represents the object's local rotation as Euler angles, in radians." },
+    "quaternion": { "type": "array", "items": { "type": "number" }, "description": "Represents the object's local rotation as Quaternions." },
+    "scale": { "type": "array", "items": { "type": "number" }, "description": "Represents the object's local scale." },
+    "visible": { "type": "boolean", "description": "When set to true, the 3D object gets rendered." },
+    "castShadow": { "type": "boolean", "description": "When set to true, the 3D object gets rendered into shadow maps." },
+    "receiveShadow": { "type": "boolean", "description": "When set to true, the 3D object is affected by shadows in the scene." },
+    "userData": { "type": "object", "description": "An object that can be used to store custom data about the 3D object." },
+    "children": { "type": "array", "description": "An array holding the child 3D objects of this instance." }
+  }
+}

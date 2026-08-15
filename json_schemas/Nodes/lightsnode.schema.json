@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/LightsNode.schema.json",
+  "title": "LightsNode",
+  "description": "This node represents the scene's lighting and manages the lighting model's life cycle for the current build 3D object. It is responsible for computing the total outgoing light in a given lighting context.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "LightsNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/lighting/LightsNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new lights node.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "hasLights": {
+          "type": "boolean",
+          "description": "Whether the scene has lights or not. LightsNode sets this property to true by default.",
+          "default": true
+        },
+        "outgoingLightNode": {
+          "type": "object",
+          "description": "A node representing the outgoing light."
+        },
+        "totalDiffuseNode": {
+          "type": "object",
+          "description": "A node representing the total diffuse light."
+        },
+        "totalSpecularNode": {
+          "type": "object",
+          "description": "A node representing the total specular light."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "customCacheKey": {
+          "type": "object",
+          "description": "Overwrites the default Node#customCacheKey implementation by including light data into the cache key."
+        },
+        "getHash": {
+          "type": "object",
+          "description": "Computes a hash value for identifying the current light nodes setup.",
+          "properties": {
+            "builder": { "type": "object", "description": "A reference to the current node builder." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getLights": {
+          "type": "object",
+          "description": "Returns an array of the scene's lights.",
+          "properties": {
+            "returns": { "type": "array" }
+          }
+        },
+        "setLights": {
+          "type": "object",
+          "description": "Configures this node with an array of lights.",
+          "properties": {
+            "lights": { "type": "array", "description": "An array of lights." }
+          }
+        },
+        "setup": {
+          "type": "object",
+          "description": "The implementation makes sure that for each light in the scene there is a corresponding light node. By building the light nodes and evaluating the lighting model the outgoing light is computed.",
+          "properties": {
+            "builder": { "type": "object", "description": "A reference to the current node builder." }
+          }
+        },
+        "setupDirectLight": {
+          "type": "object",
+          "description": "Sets up a direct light in the lighting model.",
+          "properties": {
+            "builder": { "type": "object", "description": "The builder object containing the context and stack." },
+            "lightNode": { "type": "object", "description": "The light node." },
+            "lightData": { "type": "object", "description": "The light object containing color and direction properties." }
+          }
+        },
+        "setupLights": {
+          "type": "object",
+          "description": "Setups the internal lights by building all respective light nodes.",
+          "properties": {
+            "builder": { "type": "object", "description": "A reference to the current node builder." },
+            "lightNodes": { "type": "array", "description": "An array of lighting nodes." }
+          }
+        },
+        "setupLightsNode": {
+          "type": "object",
+          "description": "Creates lighting nodes for each scene light. This makes it possible to further process lights in the node system.",
+          "properties": {
+            "builder": { "type": "object", "description": "A reference to the current node builder." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

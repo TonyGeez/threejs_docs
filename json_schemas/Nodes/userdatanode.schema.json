@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/UserDataNode.schema.json",
+  "title": "UserDataNode",
+  "description": "A special type of reference node that allows to link values in userData fields to node objects.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "UserDataNode" },
+    "extends": { "const": "ReferenceNode" },
+    "source": { "const": "src/nodes/accessors/UserDataNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new user data node.",
+      "properties": {
+        "property": {
+          "type": "string",
+          "description": "The property name that should be referenced by the node."
+        },
+        "inputType": {
+          "type": "string",
+          "description": "The node data type of the reference."
+        },
+        "userData": {
+          "type": "object",
+          "description": "A reference to the userData object. If not provided, the userData property of the 3D object that uses the node material is evaluated.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "userData": {
+          "type": "object",
+          "description": "A reference to the userData object. If not provided, the userData property of the 3D object that uses the node material is evaluated.",
+          "default": null
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "updateReference": {
+          "type": "object",
+          "description": "Overwritten to make sure ReferenceNode#reference points to the correct userData field.",
+          "properties": {
+            "state": { "type": "object", "description": "The current state to evaluate." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

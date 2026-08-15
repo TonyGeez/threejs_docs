@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/UniformsGroup.serialization.schema.json",
+  "title": "UniformsGroup (Serialization)",
+  "description": "JSON serialization format produced by UniformsGroup.toJSON().",
+  "type": "object",
+  "required": ["name", "uniforms"],
+  "properties": {
+    "name": { "type": "string", "description": "The name of the uniforms group." },
+    "uniforms": { "type": "array", "description": "An array holding the uniforms." },
+    "usage": { "type": "number", "description": "The buffer usage." }
+  }
+}

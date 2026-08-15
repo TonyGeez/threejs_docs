@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Animation/AnimationUtils.serialization.schema.json",
+  "title": "AnimationUtils (Serialization)",
+  "description": "AnimationUtils is a utility class with static methods and has no serialization format.",
+  "type": "object",
+  "properties": {}
+}

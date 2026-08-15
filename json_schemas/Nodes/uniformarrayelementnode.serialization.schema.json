@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/UniformArrayElementNode.serialization.schema.json",
+  "title": "UniformArrayElementNode (Serialization)",
+  "description": "JSON serialization format produced by UniformArrayElementNode.toJSON().",
+  "type": "object",
+  "required": ["uniformArrayNode", "indexNode"],
+  "properties": {
+    "uniformArrayNode": { "type": "object", "description": "The uniform array node to access." },
+    "indexNode": { "type": "object", "description": "The index data that define the position of the accessed element in the array." }
+  },
+  "$defs": {}
+}

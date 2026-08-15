@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ToneMappingNode.serialization.schema.json",
+  "title": "ToneMappingNode (Serialization)",
+  "description": "JSON serialization format produced by ToneMappingNode.toJSON().",
+  "type": "object",
+  "required": ["toneMapping"],
+  "properties": {
+    "toneMapping": { "type": "number", "description": "The tone mapping type." },
+    "exposureNode": { "type": "object", "description": "The tone mapping exposure.", "default": null },
+    "colorNode": { "type": "object", "description": "Represents the color to process.", "default": null }
+  },
+  "$defs": {}
+}

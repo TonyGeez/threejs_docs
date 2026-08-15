@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/NormalMapNode.schema.json",
+  "title": "NormalMapNode",
+  "description": "This class can be used for applying normals maps to materials.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "NormalMapNode" },
+    "extends": { "const": "TempNode" },
+    "source": { "const": "src/nodes/display/NormalMapNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new normal map node.",
+      "properties": {
+        "node": {
+          "type": "object",
+          "description": "Represents the normal map data."
+        },
+        "scaleNode": {
+          "type": "object",
+          "description": "Controls the intensity of the effect.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "node": {
+          "type": "object",
+          "description": "Represents the normal map data."
+        },
+        "normalMapType": {
+          "type": "string",
+          "description": "The normal map type.",
+          "default": "TangentSpaceNormalMap"
+        },
+        "scaleNode": {
+          "type": "object",
+          "description": "Controls the intensity of the effect.",
+          "default": null
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

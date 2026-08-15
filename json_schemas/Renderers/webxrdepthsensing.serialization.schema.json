@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/WebXRDepthSensing.serialization.schema.json",
+  "title": "WebXRDepthSensing (Serialization)",
+  "description": "JSON serialization format produced by WebXRDepthSensing.toJSON().",
+  "type": "object",
+  "required": ["depthNear"],
+  "properties": {
+    "depthNear": { "type": "number", "description": "The depth near value." },
+    "mesh": { "type": "object", "description": "A plane mesh for visualizing the depth texture." },
+    "texture": { "type": "object", "description": "An opaque texture representing the depth of the user's environment." }
+  },
+  "$defs": {}
+}

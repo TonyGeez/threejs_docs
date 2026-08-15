@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Materials/Line2NodeMaterial.schema.json",
+  "title": "Line2NodeMaterial",
+  "description": "This node material can be used to render lines with a size larger than one by representing them as instanced meshes.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Line2NodeMaterial" },
+    "extends": { "const": "NodeMaterial" },
+    "source": { "const": "src/materials/nodes/Line2NodeMaterial.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new node material for wide line rendering.",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "The configuration parameter.",
+          "default": {}
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "alphaToCoverage": {
+          "type": "boolean",
+          "description": "Whether alpha to coverage should be used or not.",
+          "default": true
+        },
+        "blending": {
+          "type": "number",
+          "description": "Blending is set to NoBlending since transparency is not supported, yet.",
+          "default": 0
+        },
+        "dashOffset": {
+          "type": "number",
+          "description": "The dash offset.",
+          "default": 0
+        },
+        "dashScale": {
+          "type": "object",
+          "description": "Defines the dash scale.",
+          "default": null
+        },
+        "dashSize": {
+          "type": "object",
+          "description": "Defines the dash size.",
+          "default": null
+        },
+        "dashed": {
+          "type": "boolean",
+          "description": "Whether the lines should be dashed or not.",
+          "default": false
+        },
+        "gapSize": {
+          "type": "object",
+          "description": "Defines the gap size.",
+          "default": null
+        },
+        "isLine2NodeMaterial": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "lineColorNode": {
+          "type": "object",
+          "description": "Defines the lines color.",
+          "default": null
+        },
+        "offsetNode": {
+          "type": "object",
+          "description": "Defines the offset.",
+          "default": null
+        },
+        "vertexColors": {
+          "type": "boolean",
+          "description": "Whether vertex colors should be used or not.",
+          "default": false
+        },
+        "worldUnits": {
+          "type": "boolean",
+          "description": "Whether the lines should sized in world units or not. When set to false the unit is pixel.",
+          "default": false
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "setup": {
+          "type": "object",
+          "description": "Setups the vertex and fragment stage of this node material.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

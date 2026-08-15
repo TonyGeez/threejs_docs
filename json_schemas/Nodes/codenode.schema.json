@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/CodeNode.schema.json",
+  "title": "CodeNode",
+  "description": "This class represents native code sections. It is the base class for modules like FunctionNode which allows to implement functions with native shader languages.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "CodeNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/code/CodeNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new code node.",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "The native code.",
+          "default": ""
+        },
+        "includes": {
+          "type": "array",
+          "description": "An array of includes.",
+          "default": []
+        },
+        "language": {
+          "type": "string",
+          "description": "The used language.",
+          "default": ""
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "The native code.",
+          "default": ""
+        },
+        "global": {
+          "type": "boolean",
+          "description": "This flag is used for global cache.",
+          "default": true
+        },
+        "includes": {
+          "type": "array",
+          "description": "An array of includes",
+          "default": []
+        },
+        "isCodeNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "language": {
+          "type": "string",
+          "description": "The used language.",
+          "default": ""
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getIncludes": {
+          "type": "object",
+          "description": "Returns the includes of this code node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "setIncludes": {
+          "type": "object",
+          "description": "Sets the includes of this code node.",
+          "properties": {
+            "includes": { "type": "array", "description": "The includes to set." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

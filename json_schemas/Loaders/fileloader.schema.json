@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/FileLoader.schema.json",
+  "title": "FileLoader",
+  "description": "A low level class for loading resources with the Fetch API, used internally by most loaders. It can also be used directly to load any file type that does not have a loader.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "FileLoader" },
+    "extends": { "const": "Loader" },
+    "source": { "const": "src/loaders/FileLoader.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new file loader.",
+      "properties": {
+        "manager": { "type": "object", "description": "The loading manager." },
+        "mimeType": { "type": "string", "description": "The expected mime type. Valid values can be found here" },
+        "responseType": { "type": "string", "description": "The expected response type.", "default": "" }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "abort": {
+          "type": "object",
+          "description": "Aborts ongoing fetch requests."
+        },
+        "load": {
+          "type": "object",
+          "description": "Starts loading from the given URL and pass the loaded response to the onLoad() callback.",
+          "properties": {
+            "url": { "type": "string", "description": "The path/URL of the file to be loaded. This can also be a data URI." },
+            "onLoad": { "type": "object", "description": "Executed when the loading process has been finished." },
+            "onProgress": { "type": "object", "description": "Executed while the loading is in progress." },
+            "onError": { "type": "object", "description": "Executed when errors occur." }
+          }
+        },
+        "setMimeType": {
+          "type": "object",
+          "description": "Sets the expected mime type of the loaded file.",
+          "properties": {
+            "mimeType": { "type": "string", "description": "The mime type." }
+          }
+        },
+        "setResponseType": {
+          "type": "object",
+          "description": "Sets the expected response type.",
+          "properties": {
+            "responseType": { "type": "string", "description": "The response type." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/CompressedTextureLoader.schema.json",
+  "title": "CompressedTextureLoader",
+  "description": "Abstract base class for loading compressed texture formats S3TC, ASTC or ETC. Textures are internally loaded via FileLoader.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "CompressedTextureLoader" },
+    "extends": { "const": "Loader" },
+    "source": { "const": "src/loaders/CompressedTextureLoader.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new compressed texture loader.",
+      "properties": {
+        "manager": { "type": "object", "description": "The loading manager." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "load": {
+          "type": "object",
+          "description": "Starts loading from the given URL and passes the loaded compressed texture to the onLoad() callback. The method also returns a new texture object which can directly be used for material creation. If you do it this way, the texture may pop up in your scene once the respective loading process is finished.",
+          "properties": {
+            "url": { "type": "string", "description": "The path/URL of the file to be loaded. This can also be a data URI." },
+            "onLoad": { "type": "object", "description": "Executed when the loading process has been finished." },
+            "onProgress": { "type": "object", "description": "Executed while the loading is in progress." },
+            "onError": { "type": "object", "description": "Executed when errors occur." }
+          }
+        },
+        "parse": {
+          "type": "object",
+          "description": "Represents the result object type of the parse() method.",
+          "properties": {
+            "width": { "type": "number", "description": "The width of the base mip." },
+            "height": { "type": "number", "description": "The width of the base mip." },
+            "isCubemap": { "type": "boolean", "description": "Whether the data represent a cubemap or not." },
+            "mipmaps": { "type": "number", "description": "The mipmap count." },
+            "data": { "type": "array", "description": "An array holding the mipmaps. Each entry holds the data and the dimensions for each level." },
+            "format": { "type": "string", "description": "The texture format." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

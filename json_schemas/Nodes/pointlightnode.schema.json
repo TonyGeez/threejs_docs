@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PointLightNode.schema.json",
+  "title": "PointLightNode",
+  "description": "Module for representing point lights as nodes.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PointLightNode" },
+    "extends": { "const": "AnalyticLightNode" },
+    "source": { "const": "src/nodes/lighting/PointLightNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new point light node.",
+      "properties": {
+        "light": { "type": "object", "description": "The point light source.", "default": null }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "cutoffDistanceNode": { "type": "object", "description": "Uniform node representing the cutoff distance." },
+        "decayExponentNode": { "type": "object", "description": "Uniform node representing the decay exponent." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "setupShadow": {
+          "type": "object",
+          "description": "Overwritten to setup point light specific shadow."
+        },
+        "update": {
+          "type": "object",
+          "description": "Overwritten to updated point light specific uniforms.",
+          "properties": {
+            "frame": { "type": "object", "description": "A reference to the current node frame." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

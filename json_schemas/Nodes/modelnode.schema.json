@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ModelNode.schema.json",
+  "title": "ModelNode",
+  "description": "This type of node is a specialized version of Object3DNode with larger set of model related metrics. Unlike Object3DNode, ModelNode extracts the reference to the 3D object from the current node frame state.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ModelNode" },
+    "extends": { "const": "Object3DNode" },
+    "source": { "const": "src/nodes/accessors/ModelNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new object model node.",
+      "properties": {
+        "scope": {
+          "type": "string",
+          "description": "The node represents a different type of transformation depending on the scope."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "update": {
+          "type": "object",
+          "description": "Extracts the model reference from the frame state and then updates the uniform value depending on the scope.",
+          "properties": {
+            "frame": { "type": "object", "description": "The current node frame." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

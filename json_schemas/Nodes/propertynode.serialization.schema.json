@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PropertyNode.serialization.schema.json",
+  "title": "PropertyNode (Serialization)",
+  "description": "JSON serialization format produced by PropertyNode.toJSON().",
+  "type": "object",
+  "required": ["nodeType", "name"],
+  "properties": {
+    "nodeType": { "type": "string", "description": "The type of the node." },
+    "name": { "type": "string", "description": "The name of the property in the shader." },
+    "varying": { "type": "boolean", "description": "Whether this property is a varying or not.", "default": false }
+  },
+  "$defs": {}
+}

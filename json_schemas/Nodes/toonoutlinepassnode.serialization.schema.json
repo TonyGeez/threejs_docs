@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ToonOutlinePassNode.serialization.schema.json",
+  "title": "ToonOutlinePassNode (Serialization)",
+  "description": "JSON serialization format produced by ToonOutlinePassNode.toJSON().",
+  "type": "object",
+  "required": ["name"],
+  "properties": {
+    "name": { "type": "string", "description": "The name of this pass.", "default": "Outline Pass" },
+    "colorNode": { "type": "object", "description": "Defines the outline's color." },
+    "thicknessNode": { "type": "object", "description": "Defines the outline's thickness." },
+    "alphaNode": { "type": "object", "description": "Defines the outline's alpha." }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ArrayElementNode.schema.json",
+  "title": "ArrayElementNode",
+  "description": "Base class for representing element access on an array-like node data structures.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ArrayElementNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/utils/ArrayElementNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs an array element node.",
+      "properties": {
+        "node": {
+          "type": "object",
+          "description": "The array-like node."
+        },
+        "indexNode": {
+          "type": "object",
+          "description": "The index node that defines the element access."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "indexNode": {
+          "type": "object",
+          "description": "The index node that defines the element access."
+        },
+        "isArrayElementNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "node": {
+          "type": "object",
+          "description": "The array-like node."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getNodeType": {
+          "type": "object",
+          "description": "This method is overwritten since the node type is inferred from the array-like node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

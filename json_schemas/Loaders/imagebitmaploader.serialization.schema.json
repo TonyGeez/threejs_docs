@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/ImageBitmapLoader.serialization.schema.json",
+  "title": "ImageBitmapLoader (Serialization)",
+  "description": "JSON serialization format produced by ImageBitmapLoader.toJSON().",
+  "type": "object",
+  "required": [],
+  "properties": {
+    "isImageBitmapLoader": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+    "options": { "type": "object", "description": "Represents the loader options.", "default": "{premultiplyAlpha:'none'}" }
+  },
+  "$defs": {}
+}

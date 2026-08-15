@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ScriptableNode.serialization.schema.json",
+  "title": "ScriptableNode (Serialization)",
+  "description": "JSON serialization format produced by ScriptableNode.toJSON().",
+  "type": "object",
+  "required": ["codeNode", "parameters"],
+  "properties": {
+    "codeNode": { "type": "object", "description": "The code node." },
+    "parameters": { "type": "object", "description": "The parameters definition." },
+    "source": { "type": "string", "description": "The source code of the scriptable node." }
+  },
+  "$defs": {}
+}

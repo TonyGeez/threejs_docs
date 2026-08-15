@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/SplineCurve.serialization.schema.json",
+  "title": "SplineCurve (Serialization)",
+  "description": "JSON serialization format produced by SplineCurve.toJSON().",
+  "type": "object",
+  "required": ["type", "points"],
+  "properties": {
+    "type": { "type": "string", "description": "The type property is used for detecting the object type in context of serialization/deserialization." },
+    "points": { "type": "array", "description": "An array of 2D points defining the curve.", "items": { "$ref": "#/$defs/Vector2" } }
+  },
+  "$defs": {
+    "Vector2": {
+      "type": "object",
+      "description": "A 2D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    }
+  }
+}

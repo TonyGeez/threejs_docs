@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/QuadraticBezierCurve.schema.json",
+  "title": "QuadraticBezierCurve",
+  "description": "A curve representing a 2D Quadratic Bezier curve.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "QuadraticBezierCurve" },
+    "extends": { "const": "Curve" },
+    "source": { "const": "src/extras/curves/QuadraticBezierCurve.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new Quadratic Bezier curve.",
+      "properties": {
+        "v0": { "$ref": "#/$defs/Vector2", "description": "The start point." },
+        "v1": { "$ref": "#/$defs/Vector2", "description": "The control point." },
+        "v2": { "$ref": "#/$defs/Vector2", "description": "The end point." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isQuadraticBezierCurve": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "v0": { "$ref": "#/$defs/Vector2", "description": "The start point." },
+        "v1": { "$ref": "#/$defs/Vector2", "description": "The control point." },
+        "v2": { "$ref": "#/$defs/Vector2", "description": "The end point." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getPoint": {
+          "type": "object",
+          "description": "Returns a point on the curve.",
+          "properties": {
+            "t": { "type": "number", "description": "A interpolation factor representing a position on the curve. Must be in the range [0,1]." },
+            "optionalTarget": { "$ref": "#/$defs/Vector2", "description": "The optional target vector the result is written to." },
+            "returns": { "$ref": "#/$defs/Vector2" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "Vector2": {
+      "type": "object",
+      "description": "A 2D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    }
+  }
+}

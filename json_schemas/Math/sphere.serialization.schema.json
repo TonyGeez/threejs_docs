@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Sphere.serialization.schema.json",
+  "title": "Sphere (Serialization)",
+  "description": "JSON serialization format produced by Sphere.toJSON().",
+  "type": "object",
+  "required": ["center", "radius"],
+  "properties": {
+    "center": { "$ref": "#/$defs/Vector3", "description": "The center of the sphere" },
+    "radius": { "type": "number", "description": "The radius of the sphere." }
+  },
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    }
+  }
+}

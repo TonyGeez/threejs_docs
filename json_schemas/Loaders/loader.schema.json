@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/Loader.schema.json",
+  "title": "Loader",
+  "description": "Abstract base class for loaders.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Loader" },
+    "extends": { "const": null },
+    "source": { "const": "src/loaders/Loader.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new loader.",
+      "properties": {
+        "manager": { "type": "object", "description": "The loading manager." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "crossOrigin": {
+          "type": "string",
+          "description": "The crossOrigin string to implement CORS for loading the url from a different domain that allows CORS.",
+          "default": "anonymous"
+        },
+        "manager": {
+          "type": "object",
+          "description": "The loading manager.",
+          "default": "DefaultLoadingManager"
+        },
+        "path": {
+          "type": "string",
+          "description": "The base path from which the asset will be loaded."
+        },
+        "requestHeader": {
+          "type": "object",
+          "description": "The request header used in HTTP request."
+        },
+        "resourcePath": {
+          "type": "string",
+          "description": "The base path from which additional resources like textures will be loaded."
+        },
+        "withCredentials": {
+          "type": "boolean",
+          "description": "Whether the XMLHttpRequest uses credentials.",
+          "default": false
+        },
+        "defaultMaterialName": {
+          "type": "string",
+          "description": "The default material name that is used by loaders when creating materials for loaded 3D objects. Note: Not all loaders might honor this setting.",
+          "default": "__DEFAULT"
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "abort": {
+          "type": "object",
+          "description": "This method can be implemented in loaders for aborting ongoing requests."
+        },
+        "load": {
+          "type": "object",
+          "description": "This method needs to be implemented by all concrete loaders. It holds the logic for loading assets from the backend.",
+          "properties": {
+            "url": { "type": "string", "description": "The path/URL of the file to be loaded." },
+            "onLoad": { "type": "object", "description": "Executed when the loading process has been finished." },
+            "onProgress": { "type": "object", "description": "Executed while the loading is in progress." },
+            "onError": { "type": "object", "description": "Executed when errors occur." }
+          }
+        },
+        "loadAsync": {
+          "type": "object",
+          "description": "A async version of Loader#load.",
+          "properties": {
+            "url": { "type": "string", "description": "The path/URL of the file to be loaded." },
+            "onProgress": { "type": "object", "description": "Executed while the loading is in progress." }
+          }
+        },
+        "parse": {
+          "type": "object",
+          "description": "This method needs to be implemented by all concrete loaders. It holds the logic for parsing the asset into three.js entities.",
+          "properties": {
+            "data": { "type": "object", "description": "The data to parse." }
+          }
+        },
+        "setCrossOrigin": {
+          "type": "object",
+          "description": "Sets the crossOrigin String to implement CORS for loading the URL from a different domain that allows CORS.",
+          "properties": {
+            "crossOrigin": { "type": "string", "description": "The crossOrigin value." }
+          }
+        },
+        "setPath": {
+          "type": "object",
+          "description": "Sets the base path for the asset.",
+          "properties": {
+            "path": { "type": "string", "description": "The base path." }
+          }
+        },
+        "setRequestHeader": {
+          "type": "object",
+          "description": "Sets the given request header.",
+          "properties": {
+            "requestHeader": { "type": "object", "description": "A request header for configuring the HTTP request." }
+          }
+        },
+        "setResourcePath": {
+          "type": "object",
+          "description": "Sets the base path for dependent resources like textures.",
+          "properties": {
+            "resourcePath": { "type": "string", "description": "The resource path." }
+          }
+        },
+        "setWithCredentials": {
+          "type": "object",
+          "description": "Whether the XMLHttpRequest uses credentials such as cookies, authorization headers or TLS client certificates, see XMLHttpRequest.withCredentials. Note: This setting has no effect if you are loading files locally or from the same domain.",
+          "properties": {
+            "value": { "type": "boolean", "description": "The withCredentials value." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

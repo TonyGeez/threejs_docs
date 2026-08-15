@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/NodeUniform.serialization.schema.json",
+  "title": "NodeUniform (Serialization)",
+  "description": "JSON serialization format produced by NodeUniform.toJSON().",
+  "type": "object",
+  "required": ["name", "type"],
+  "properties": {
+    "name": { "type": "string", "description": "The name of the uniform." },
+    "type": { "type": "string", "description": "The type of the uniform." },
+    "value": { "type": "object", "description": "The value of the uniform node." }
+  },
+  "$defs": {}
+}

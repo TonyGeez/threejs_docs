@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/SplineCurve.schema.json",
+  "title": "SplineCurve",
+  "description": "A curve representing a 2D spline curve.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "SplineCurve" },
+    "extends": { "const": "Curve" },
+    "source": { "const": "src/extras/curves/SplineCurve.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new 2D spline curve.",
+      "properties": {
+        "points": { "type": "array", "description": "An array of 2D points defining the curve.", "items": { "$ref": "#/$defs/Vector2" } }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isSplineCurve": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "points": { "type": "array", "description": "An array of 2D points defining the curve.", "items": { "$ref": "#/$defs/Vector2" } }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getPoint": {
+          "type": "object",
+          "description": "Returns a point on the curve.",
+          "properties": {
+            "t": { "type": "number", "description": "A interpolation factor representing a position on the curve. Must be in the range [0,1]." },
+            "optionalTarget": { "$ref": "#/$defs/Vector2", "description": "The optional target vector the result is written to." },
+            "returns": { "$ref": "#/$defs/Vector2" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "Vector2": {
+      "type": "object",
+      "description": "A 2D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    }
+  }
+}

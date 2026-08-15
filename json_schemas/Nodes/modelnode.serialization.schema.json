@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ModelNode.serialization.schema.json",
+  "title": "ModelNode (Serialization)",
+  "description": "JSON serialization format produced by ModelNode.toJSON().",
+  "type": "object",
+  "required": ["scope"],
+  "properties": {
+    "scope": { "type": "string", "description": "The node represents a different type of transformation depending on the scope." }
+  },
+  "$defs": {}
+}

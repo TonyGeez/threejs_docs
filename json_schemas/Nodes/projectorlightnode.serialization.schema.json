@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ProjectorLightNode.serialization.schema.json",
+  "title": "ProjectorLightNode (Serialization)",
+  "description": "JSON serialization format produced by ProjectorLightNode.toJSON().",
+  "type": "object",
+  "properties": {},
+  "$defs": {}
+}

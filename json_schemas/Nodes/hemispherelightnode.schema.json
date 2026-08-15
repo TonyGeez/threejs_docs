@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/HemisphereLightNode.schema.json",
+  "title": "HemisphereLightNode",
+  "description": "Module for representing hemisphere lights as nodes.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "HemisphereLightNode" },
+    "extends": { "const": "AnalyticLightNode" },
+    "source": { "const": "src/nodes/lighting/HemisphereLightNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new hemisphere light node.",
+      "properties": {
+        "light": {
+          "type": "object",
+          "description": "The hemisphere light source.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "groundColorNode": {
+          "type": "object",
+          "description": "Uniform node representing the light's ground color."
+        },
+        "lightDirectionNode": {
+          "type": "object",
+          "description": "A node representing the light's direction."
+        },
+        "lightPositionNode": {
+          "type": "object",
+          "description": "Uniform node representing the light's position."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "update": {
+          "type": "object",
+          "description": "Overwritten to updated hemisphere light specific uniforms.",
+          "properties": {
+            "frame": { "type": "object", "description": "A reference to the current node frame." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

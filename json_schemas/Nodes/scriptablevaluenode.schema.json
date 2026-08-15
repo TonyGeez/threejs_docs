@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ScriptableValueNode.schema.json",
+  "title": "ScriptableValueNode",
+  "description": "ScriptableNode uses this class to manage script inputs and outputs.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ScriptableValueNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/code/ScriptableValueNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new scriptable node.",
+      "properties": {
+        "value": { "type": "object", "description": "The node's value.", "default": null }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "eventDispatcher": { "type": "object", "description": "An event dispatcher for managing events." },
+        "inputType": { "type": "string", "description": "If this node represents an input, this property represents the input type.", "default": null },
+        "isOutput": { "type": "boolean", "description": "Whether this node represents an output or not.", "default": true },
+        "isScriptableValueNode": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "outputType": { "type": "string", "description": "If this node represents an output, this property represents the output type.", "default": null },
+        "value": { "type": "object", "description": "The node's value." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getNodeType": {
+          "type": "object",
+          "description": "Overwritten since the node type is inferred from the value.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getValue": {
+          "type": "object",
+          "description": "The value property usually represents a node or even binary data in form of array buffers. In this case, this method tries to return the actual value behind the complex type."
+        },
+        "refresh": {
+          "type": "object",
+          "description": "Dispatches the refresh event."
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

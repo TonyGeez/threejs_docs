@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Ray.serialization.schema.json",
+  "title": "Ray (Serialization)",
+  "description": "JSON serialization format produced by Ray.toJSON().",
+  "type": "object",
+  "required": ["origin", "direction"],
+  "properties": {
+    "origin": { "$ref": "#/$defs/Vector3", "description": "The origin of the ray." },
+    "direction": { "$ref": "#/$defs/Vector3", "description": "The (normalized) direction of the ray." }
+  },
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/BypassNode.schema.json",
+  "title": "BypassNode",
+  "description": "The class generates the code of a given node but returns another node in the output. This can be used to call a method or node that does not return a value, i.e. type void on an input where returning a value is required.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "BypassNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/core/BypassNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new bypass node.",
+      "properties": {
+        "outputNode": {
+          "type": "object",
+          "description": "The output node."
+        },
+        "callNode": {
+          "type": "object",
+          "description": "The call node."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "callNode": {
+          "type": "object",
+          "description": "The call node."
+        },
+        "isBypassNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "outputNode": {
+          "type": "object",
+          "description": "The output node."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Lights/HemisphereLight.serialization.schema.json",
+  "title": "HemisphereLight (Serialization)",
+  "description": "JSON serialization format produced by HemisphereLight.toJSON().",
+  "type": "object",
+  "required": ["color", "groundColor", "intensity"],
+  "properties": {
+    "color": { "type": "number", "description": "The light's sky color.", "default": "0xffffff" },
+    "groundColor": { "type": "number", "description": "The light's ground color.", "default": "0xffffff" },
+    "intensity": { "type": "number", "description": "The light's strength/intensity.", "default": 1 }
+  },
+  "$defs": {}
+}

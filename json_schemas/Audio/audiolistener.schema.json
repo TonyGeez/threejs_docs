@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Audio/AudioListener.schema.json",
+  "title": "AudioListener",
+  "description": "The class represents a virtual listener of the all positional and non-positional audio effects in the scene. A three.js application usually creates a single listener. It is a mandatory constructor parameter for audios entities like Audio and PositionalAudio.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "AudioListener" },
+    "extends": { "const": "Object3D" },
+    "source": { "const": "src/audio/AudioListener.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new audio listener.",
+      "properties": {
+        "context": {
+          "type": "object",
+          "description": "The native audio context."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "filter": {
+          "type": "object",
+          "description": "An optional filter. Defined via AudioListener#setFilter.",
+          "default": null
+        },
+        "gain": {
+          "type": "object",
+          "description": "The gain node used for volume control."
+        },
+        "timeDelta": {
+          "type": "number",
+          "description": "Time delta values required for linearRampToValueAtTime() usage.",
+          "default": 0
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getFilter": {
+          "type": "object",
+          "description": "Returns the current set filter.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "getInput": {
+          "type": "object",
+          "description": "Returns the listener's input node. This method is used by other audio nodes to connect to this listener.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "getMasterVolume": {
+          "type": "object",
+          "description": "Returns the applications master volume.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "removeFilter": {
+          "type": "object",
+          "description": "Removes the current filter from this listener."
+        },
+        "setFilter": {
+          "type": "object",
+          "description": "Sets the given filter to this listener.",
+          "properties": {
+            "value": {
+              "type": "object",
+              "description": "The filter to set."
+            }
+          }
+        },
+        "setMasterVolume": {
+          "type": "object",
+          "description": "Sets the applications master volume. This volume setting affects all audio nodes in the scene.",
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "The master volume to set."
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

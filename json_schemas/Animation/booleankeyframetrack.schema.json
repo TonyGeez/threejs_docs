@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Animation/BooleanKeyframeTrack.schema.json",
+  "title": "BooleanKeyframeTrack",
+  "description": "A track for boolean keyframe values.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "BooleanKeyframeTrack" },
+    "extends": { "const": "KeyframeTrack" },
+    "source": { "const": "src/animation/tracks/BooleanKeyframeTrack.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new boolean keyframe track. This keyframe track type has no interpolation parameter because the interpolation is always discrete.",
+      "properties": {
+        "name": { "type": "string", "description": "The keyframe track's name." },
+        "times": { "type": "array", "description": "A list of keyframe times.", "items": { "type": "number" } },
+        "values": { "type": "array", "description": "A list of keyframe values.", "items": { "type": "boolean" } }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "DefaultInterpolation": {
+          "type": "string",
+          "description": "The default interpolation type of this keyframe track.",
+          "default": "InterpolateDiscrete"
+        },
+        "ValueBufferType": {
+          "type": "object",
+          "description": "The value buffer type of this keyframe track.",
+          "default": "Array.constructor"
+        },
+        "ValueTypeName": {
+          "type": "string",
+          "description": "The value type name.",
+          "default": "bool"
+        }
+      }
+    }
+  }
+}

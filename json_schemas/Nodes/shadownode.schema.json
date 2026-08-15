@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ShadowNode.schema.json",
+  "title": "ShadowNode",
+  "description": "Represents the default shadow implementation for lighting nodes.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ShadowNode" },
+    "extends": { "const": "ShadowBaseNode" },
+    "source": { "const": "src/nodes/lighting/ShadowNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new shadow node.",
+      "properties": {
+        "light": { "type": "object", "description": "The shadow casting light." },
+        "shadow": { "type": "object", "description": "An optional light shadow.", "default": null }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "depthLayer": { "type": "number", "description": "This index can be used when overriding setupRenderTarget with a RenderTarget Array to specify the depth layer.", "default": true },
+        "isShadowNode": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "shadow": { "type": "object", "description": "The light shadow which defines the properties light's shadow.", "default": null },
+        "shadowMap": { "type": "object", "description": "A reference to the shadow map which is a render target.", "default": null },
+        "vsmMaterial": { "type": "object", "description": "Only relevant for VSM shadows. Node material which is used to render the second VSM pass.", "default": null },
+        "vsmMaterial2": { "type": "object", "description": "Only relevant for VSM shadows. Node material which is used to render the first VSM pass.", "default": null },
+        "vsmRenderTarget": { "type": "object", "description": "Only relevant for VSM shadows. Render target for the second VSM render pass.", "default": null },
+        "vsmRenderTarget2": { "type": "object", "description": "Only relevant for VSM shadows. Render target for the first VSM render pass.", "default": null }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "dispose": {
+          "type": "object",
+          "description": "Frees the internal resources of this shadow node."
+        },
+        "getShadowFilterFn": {
+          "type": "object",
+          "description": "Returns the shadow filtering function for the given shadow type. This function defines the filtering type of the shadow map e.g. PCF.",
+          "properties": {
+            "shadowType": { "type": "string", "description": "The shadow type." },
+            "shadowData": { "type": "object", "description": "A reference to the shadow map's texture data." },
+            "shadowCoord": { "type": "object", "description": "Shadow coordinates which are used to sample from the shadow map." },
+            "shadow": { "type": "object", "description": "The light shadow." }
+          }
+        },
+        "renderShadow": {
+          "type": "object",
+          "description": "Renders the shadow. The logic of this function could be included into ShadowNode#updateShadow however more specialized shadow nodes might require a custom shadow map rendering. By having a dedicated method, it's easier to overwrite the default behavior.",
+          "properties": {
+            "frame": { "type": "object", "description": "A reference to the current node frame." }
+          }
+        },
+        "setup": {
+          "type": "object",
+          "description": "The implementation performs the setup of the output node. An output is only produces if shadow mapping is globally enabled in the renderer.",
+          "properties": {
+            "builder": { "type": "object", "description": "A reference to the current node builder." }
+          }
+        },
+        "setupOutput": {
+          "type": "object",
+          "description": "Setups the shadow output node.",
+          "properties": {
+            "builder": { "type": "object", "description": "A reference to the current node builder." }
+          }
+        },
+        "setupShadowCoord": {
+          "type": "object",
+          "description": "Setups the shadow coordinates.",
+          "properties": {
+            "builder": { "type": "object", "description": "A reference to the current node builder." },
+            "shadowPositionNode": { "type": "object", "description": "A node representing the shadow position." }
+          }
+        },
+        "setupShadowFilter": {
+          "type": "object",
+          "description": "Setups the shadow filtering.",
+          "properties": {
+            "builder": { "type": "object", "description": "A reference to the current node builder." },
+            "filter": { "type": "object", "description": "A configuration object that defines the shadow filtering." }
+          }
+        },
+        "update": {
+          "type": "object",
+          "description": "The implementation performs the update of the shadow map if necessary.",
+          "properties": {
+            "frame": { "type": "object", "description": "A reference to the current node frame." }
+          }
+        },
+        "updateShadow": {
+          "type": "object",
+          "description": "Updates the shadow.",
+          "properties": {
+            "frame": { "type": "object", "description": "A reference to the current node frame." }
+          }
+        },
+        "updateVSM": {
+          "type": "object",
+          "description": "For VSM additional render passes are required.",
+          "properties": {
+            "renderer": { "type": "object", "description": "A reference to the current renderer." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

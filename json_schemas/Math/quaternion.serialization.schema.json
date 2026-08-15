@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Quaternion.serialization.schema.json",
+  "title": "Quaternion (Serialization)",
+  "description": "JSON serialization format produced by Quaternion.toJSON().",
+  "type": "array",
+  "description": "The numerical elements of this quaternion in an array of format [x, y, z, w].",
+  "items": { "type": "number" }
+}

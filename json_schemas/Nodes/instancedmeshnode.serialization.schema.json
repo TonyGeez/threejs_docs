@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/InstancedMeshNode.serialization.schema.json",
+  "title": "InstancedMeshNode (Serialization)",
+  "description": "JSON serialization format produced by InstancedMeshNode.toJSON().",
+  "type": "object",
+  "required": ["instancedMesh"],
+  "properties": {
+    "instancedMesh": { "type": "object", "description": "A reference to the instanced mesh." }
+  },
+  "$defs": {}
+}

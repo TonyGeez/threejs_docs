@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Cameras/PerspectiveCamera.serialization.schema.json",
+  "title": "PerspectiveCamera (Serialization)",
+  "description": "JSON serialization format produced by PerspectiveCamera.toJSON().",
+  "type": "object",
+  "required": ["fov", "aspect", "near", "far"],
+  "properties": {
+    "fov": {
+      "type": "number",
+      "description": "The vertical field of view, from bottom to top of view, in degrees.",
+      "default": 50
+    },
+    "aspect": {
+      "type": "number",
+      "description": "The aspect ratio, usually the canvas width / canvas height.",
+      "default": 1
+    },
+    "near": {
+      "type": "number",
+      "description": "The camera's near plane. The valid range is greater than 0 and less than the current value of PerspectiveCamera#far. Note that, unlike for the OrthographicCamera, 0 is not a valid value for a perspective camera's near plane.",
+      "default": 0.1
+    },
+    "far": {
+      "type": "number",
+      "description": "The camera's far plane. Must be greater than the current value of PerspectiveCamera#near.",
+      "default": 2000
+    },
+    "filmGauge": {
+      "type": "number",
+      "description": "Film size used for the larger axis. Default is 35 (millimeters). This parameter does not influence the projection matrix unless PerspectiveCamera#filmOffset is set to a nonzero value.",
+      "default": 35
+    },
+    "filmOffset": {
+      "type": "number",
+      "description": "Horizontal off-center offset in the same unit as PerspectiveCamera#filmGauge.",
+      "default": 0
+    },
+    "focus": {
+      "type": "number",
+      "description": "Object distance used for stereoscopy and depth-of-field effects. This parameter does not influence the projection matrix unless a StereoCamera is being used.",
+      "default": 10
+    },
+    "zoom": {
+      "type": "number",
+      "description": "The zoom factor of the camera.",
+      "default": 1
+    }
+  },
+  "$defs": {}
+}

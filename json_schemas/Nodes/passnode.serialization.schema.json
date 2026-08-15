@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PassNode.serialization.schema.json",
+  "title": "PassNode (Serialization)",
+  "description": "JSON serialization format produced by PassNode.toJSON().",
+  "type": "object",
+  "required": ["scope"],
+  "properties": {
+    "scope": { "type": "string", "description": "The scope of the pass. The scope determines whether the node outputs color or depth." },
+    "scene": { "type": "object", "description": "A reference to the scene." },
+    "camera": { "type": "object", "description": "A reference to the camera." },
+    "options": { "type": "object", "description": "Options for the internal render target." }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Audio/Audio.schema.json",
+  "title": "Audio",
+  "description": "Represents a non-positional ( global ) audio object.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Audio" },
+    "extends": { "const": "Object3D" },
+    "source": { "const": "src/audio/Audio.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new audio.",
+      "properties": {
+        "listener": {
+          "type": "object",
+          "description": "The global audio listener.",
+          "$ref": "#/$defs/AudioListener"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "autoplay": {
+          "type": "boolean",
+          "description": "Whether to start playback automatically or not.",
+          "default": false
+        },
+        "buffer": {
+          "type": "object",
+          "description": "A reference to an audio buffer. Defined via Audio#setBuffer.",
+          "default": null
+        },
+        "context": {
+          "type": "object",
+          "description": "The audio context."
+        },
+        "detune": {
+          "type": "number",
+          "description": "Modify pitch, measured in cents. +/- 100 is a semitone. +/- 1200 is an octave. Defined via Audio#setDetune.",
+          "default": 0
+        },
+        "duration": {
+          "type": "number",
+          "description": "Overrides the default duration of the audio.",
+          "default": "undefined"
+        },
+        "filters": {
+          "type": "array",
+          "description": "Can be used to apply a variety of low-order filters to create more complex sound effects e.g. via BiquadFilterNode. The property is automatically set by Audio#setFilters."
+        },
+        "gain": {
+          "type": "object",
+          "description": "The gain node used for volume control."
+        },
+        "hasPlaybackControl": {
+          "type": "boolean",
+          "description": "Indicates whether the audio playback can be controlled with method like Audio#play or Audio#pause. This flag will be automatically set when audio sources are defined.",
+          "default": true
+        },
+        "isPlaying": {
+          "type": "boolean",
+          "description": "Indicates whether the audio is playing or not. This flag will be automatically set when using Audio#play, Audio#pause, Audio#stop.",
+          "default": false
+        },
+        "listener": {
+          "type": "object",
+          "description": "The global audio listener.",
+          "$ref": "#/$defs/AudioListener"
+        },
+        "loop": {
+          "type": "boolean",
+          "description": "Whether the audio should loop or not. Defined via Audio#setLoop.",
+          "default": false
+        },
+        "loopEnd": {
+          "type": "number",
+          "description": "Defines where in the audio buffer the replay should stop, in seconds.",
+          "default": 0
+        },
+        "loopStart": {
+          "type": "number",
+          "description": "Defines where in the audio buffer the replay should start, in seconds.",
+          "default": 0
+        },
+        "offset": {
+          "type": "number",
+          "description": "An offset to the time within the audio buffer the playback should begin, in seconds.",
+          "default": 0
+        },
+        "playbackRate": {
+          "type": "number",
+          "description": "The playback speed. Defined via Audio#setPlaybackRate.",
+          "default": 1
+        },
+        "source": {
+          "type": "object",
+          "description": "Holds a reference to the current audio source. The property is automatically by one of the set*() methods.",
+          "default": null
+        },
+        "sourceType": {
+          "type": "string",
+          "description": "Defines the source type. The property is automatically by one of the set*() methods.",
+          "default": "empty"
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "connect": {
+          "type": "object",
+          "description": "Connects to the audio source. This is used internally on initialisation and when setting / removing filters."
+        },
+        "disconnect": {
+          "type": "object",
+          "description": "Disconnects to the audio source. This is used internally on initialisation and when setting / removing filters."
+        },
+        "getDetune": {
+          "type": "object",
+          "description": "Returns the detuning of oscillation in cents.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "getFilter": {
+          "type": "object",
+          "description": "Returns the first filter in the list of filters.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "getFilters": {
+          "type": "object",
+          "description": "Returns the current set filters.",
+          "properties": {
+            "returns": { "type": "array" }
+          }
+        },
+        "getLoop": {
+          "type": "object",
+          "description": "Returns the loop flag. Can only be used with compatible audio sources that allow playback control.",
+          "properties": {
+            "returns": { "type": "boolean" }
+          }
+        },
+        "getOutput": {
+          "type": "object",
+          "description": "Returns the output audio node.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "getPlaybackRate": {
+          "type": "object",
+          "description": "Returns the current playback rate.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "getVolume": {
+          "type": "object",
+          "description": "Returns the volume.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "onEnded": {
+          "type": "object",
+          "description": "Automatically called when playback finished."
+        },
+        "pause": {
+          "type": "object",
+          "description": "Pauses the playback of the audio. Can only be used with compatible audio sources that allow playback control."
+        },
+        "play": {
+          "type": "object",
+          "description": "Starts the playback of the audio. Can only be used with compatible audio sources that allow playback control.",
+          "properties": {
+            "delay": {
+              "type": "number",
+              "description": "The delay, in seconds, at which the audio should start playing.",
+              "default": 0
+            }
+          }
+        },
+        "setBuffer": {
+          "type": "object",
+          "description": "Sets the given audio buffer as the source of this instance. Audio#sourceType is set to buffer and Audio#hasPlaybackControl to true.",
+          "properties": {
+            "audioBuffer": {
+              "type": "object",
+              "description": "The audio buffer."
+            }
+          }
+        },
+        "setDetune": {
+          "type": "object",
+          "description": "Defines the detuning of oscillation in cents.",
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "The detuning of oscillation in cents."
+            }
+          }
+        },
+        "setFilter": {
+          "type": "object",
+          "description": "Applies a single filter node to the audio.",
+          "properties": {
+            "filter": {
+              "type": "object",
+              "description": "The filter to set."
+            }
+          }
+        },
+        "setFilters": {
+          "type": "object",
+          "description": "Sets an array of filters and connects them with the audio source.",
+          "properties": {
+            "value": {
+              "type": "array",
+              "description": "A list of filters."
+            }
+          }
+        },
+        "setLoop": {
+          "type": "object",
+          "description": "Sets the loop flag. Can only be used with compatible audio sources that allow playback control.",
+          "properties": {
+            "value": {
+              "type": "boolean",
+              "description": "Whether the audio should loop or not."
+            }
+          }
+        },
+        "setLoopEnd": {
+          "type": "object",
+          "description": "Sets the loop end value which defines where in the audio buffer the replay should stop, in seconds.",
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "The loop end value."
+            }
+          }
+        },
+        "setLoopStart": {
+          "type": "object",
+          "description": "Sets the loop start value which defines where in the audio buffer the replay should start, in seconds.",
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "The loop start value."
+            }
+          }
+        },
+        "setMediaElementSource": {
+          "type": "object",
+          "description": "Sets the given media element as the source of this instance. Audio#sourceType is set to mediaNode and Audio#hasPlaybackControl to false.",
+          "properties": {
+            "mediaElement": {
+              "type": "object",
+              "description": "The media element."
+            }
+          }
+        },
+        "setMediaStreamSource": {
+          "type": "object",
+          "description": "Sets the given media stream as the source of this instance. Audio#sourceType is set to mediaStreamNode and Audio#hasPlaybackControl to false.",
+          "properties": {
+            "mediaStream": {
+              "type": "object",
+              "description": "The media stream."
+            }
+          }
+        },
+        "setNodeSource": {
+          "type": "object",
+          "description": "Sets the given audio node as the source of this instance. Audio#sourceType is set to audioNode and Audio#hasPlaybackControl to false.",
+          "properties": {
+            "audioNode": {
+              "type": "object",
+              "description": "The audio node like an instance of OscillatorNode."
+            }
+          }
+        },
+        "setPlaybackRate": {
+          "type": "object",
+          "description": "Sets the playback rate. Can only be used with compatible audio sources that allow playback control.",
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "The playback rate to set."
+            }
+          }
+        },
+        "setVolume": {
+          "type": "object",
+          "description": "Sets the volume.",
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "The volume to set."
+            }
+          }
+        },
+        "stop": {
+          "type": "object",
+          "description": "Stops the playback of the audio. Can only be used with compatible audio sources that allow playback control.",
+          "properties": {
+            "delay": {
+              "type": "number",
+              "description": "The delay, in seconds, at which the audio should stop playing.",
+              "default": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "AudioListener": {
+      "type": "object",
+      "description": "The class represents a virtual listener of the all positional and non-positional audio effects in the scene."
+    }
+  }
+}

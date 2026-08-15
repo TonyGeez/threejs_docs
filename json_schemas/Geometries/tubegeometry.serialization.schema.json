@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Geometries/TubeGeometry.serialization.schema.json",
+  "title": "TubeGeometry (Serialization)",
+  "description": "JSON serialization format produced by TubeGeometry.toJSON().",
+  "type": "object",
+  "required": ["type", "uuid"],
+  "properties": {
+    "type": { "type": "string", "description": "The class name." },
+    "uuid": { "type": "string", "description": "The UUID of the geometry." },
+    "name": { "type": "string", "description": "The name of the geometry." },
+    "data": {
+      "type": "object",
+      "description": "The serialized geometry data.",
+      "properties": {
+        "path": { "type": "object", "description": "A 3D curve defining the path of the tube." },
+        "tubularSegments": { "type": "number", "description": "The number of segments that make up the tube." },
+        "radius": { "type": "number", "description": "The radius of the tube." },
+        "radialSegments": { "type": "number", "description": "The number of segments that make up the cross-section." },
+        "closed": { "type": "boolean", "description": "Whether the tube is closed or not." }
+      }
+    }
+  },
+  "$defs": {}
+}

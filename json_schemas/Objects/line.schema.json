@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Objects/Line.schema.json",
+  "title": "Line",
+  "description": "A continuous line. The line are rendered by connecting consecutive vertices with straight lines.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Line" },
+    "extends": { "const": "Object3D" },
+    "source": { "const": "src/objects/Line.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new line.",
+      "properties": {
+        "geometry": {
+          "type": "object",
+          "description": "The line geometry."
+        },
+        "material": {
+          "type": "object",
+          "description": "The line material."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "geometry": {
+          "type": "object",
+          "description": "The line geometry."
+        },
+        "isLine": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "material": {
+          "type": "object",
+          "description": "The line material.",
+          "default": "LineBasicMaterial"
+        },
+        "morphTargetDictionary": {
+          "type": "object",
+          "description": "A dictionary representing the morph targets in the geometry. The key is the morph targets name, the value its attribute index. This member is undefined by default and only set when morph targets are detected in the geometry.",
+          "default": "undefined"
+        },
+        "morphTargetInfluences": {
+          "type": "array",
+          "description": "An array of weights typically in the range [0,1] that specify how much of the morph is applied. This member is undefined by default and only set when morph targets are detected in the geometry.",
+          "default": "undefined"
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "computeLineDistances": {
+          "type": "object",
+          "description": "Computes an array of distance values which are necessary for rendering dashed lines. For each vertex in the geometry, the method calculates the cumulative length from the current point to the very beginning of the line."
+        },
+        "raycast": {
+          "type": "object",
+          "description": "Computes intersection points between a casted ray and this line.",
+          "properties": {
+            "raycaster": { "type": "object", "description": "The raycaster." },
+            "intersects": { "type": "array", "description": "The target array that holds the intersection points." }
+          }
+        },
+        "updateMorphTargets": {
+          "type": "object",
+          "description": "Sets the values of Line#morphTargetDictionary and Line#morphTargetInfluences to make sure existing morph targets can influence this 3D object."
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Euler.serialization.schema.json",
+  "title": "Euler (Serialization)",
+  "description": "JSON serialization format produced by Euler.toJSON().",
+  "type": "object",
+  "required": ["x", "y", "z", "order"],
+  "properties": {
+    "x": { "type": "number", "description": "The angle of the x axis in radians." },
+    "y": { "type": "number", "description": "The angle of the y axis in radians." },
+    "z": { "type": "number", "description": "The angle of the z axis in radians." },
+    "order": { "type": "string", "description": "A string representing the order that the rotations are applied." }
+  },
+  "$defs": {}
+}

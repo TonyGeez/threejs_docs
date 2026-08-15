@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/RotateNode.serialization.schema.json",
+  "title": "RotateNode (Serialization)",
+  "description": "JSON serialization format produced by RotateNode.toJSON().",
+  "type": "object",
+  "required": ["positionNode", "rotationNode"],
+  "properties": {
+    "positionNode": { "type": "object", "description": "The position node." },
+    "rotationNode": { "type": "object", "description": "Represents the rotation that is applied to the position node." }
+  },
+  "$defs": {}
+}

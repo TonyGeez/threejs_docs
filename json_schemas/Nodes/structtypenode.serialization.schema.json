@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/StructTypeNode.serialization.schema.json",
+  "title": "StructTypeNode (Serialization)",
+  "description": "JSON serialization format produced by StructTypeNode.toJSON().",
+  "type": "object",
+  "required": ["membersLayout"],
+  "properties": {
+    "membersLayout": { "type": "object", "description": "The layout of the members for the struct" },
+    "name": { "type": "string", "description": "The name of the struct." }
+  },
+  "$defs": {}
+}

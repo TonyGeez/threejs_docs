@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Cameras/CubeCamera.serialization.schema.json",
+  "title": "CubeCamera (Serialization)",
+  "description": "JSON serialization format produced by CubeCamera.toJSON().",
+  "type": "object",
+  "required": ["renderTarget"],
+  "properties": {
+    "activeMipmapLevel": {
+      "type": "number",
+      "description": "The current active mipmap level",
+      "default": 0
+    },
+    "coordinateSystem": {
+      "type": "string",
+      "description": "The current active coordinate system.",
+      "default": null
+    },
+    "renderTarget": {
+      "type": "object",
+      "description": "A reference to the cube render target."
+    }
+  },
+  "$defs": {}
+}

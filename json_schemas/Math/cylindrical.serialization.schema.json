@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Cylindrical.serialization.schema.json",
+  "title": "Cylindrical (Serialization)",
+  "description": "JSON serialization format produced by Cylindrical.toJSON().",
+  "type": "object",
+  "required": ["radius", "theta", "y"],
+  "properties": {
+    "radius": { "type": "number", "description": "The distance from the origin to a point in the x-z plane." },
+    "theta": { "type": "number", "description": "A counterclockwise angle in the x-z plane measured in radians from the positive z-axis." },
+    "y": { "type": "number", "description": "The height above the x-z plane." }
+  },
+  "$defs": {}
+}

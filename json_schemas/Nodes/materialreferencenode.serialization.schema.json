@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/MaterialReferenceNode.serialization.schema.json",
+  "title": "MaterialReferenceNode (Serialization)",
+  "description": "JSON serialization format produced by MaterialReferenceNode.toJSON().",
+  "type": "object",
+  "required": ["property", "inputType"],
+  "properties": {
+    "property": { "type": "string", "description": "The name of the property the node refers to." },
+    "inputType": { "type": "string", "description": "The uniform type that should be used to represent the property value." },
+    "material": { "type": "object", "description": "The material the property belongs to." }
+  },
+  "$defs": {}
+}

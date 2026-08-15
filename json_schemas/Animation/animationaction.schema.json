@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Animation/AnimationAction.schema.json",
+  "title": "AnimationAction",
+  "description": "An instance of AnimationAction schedules the playback of an animation which is stored in AnimationClip.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "AnimationAction" },
+    "extends": { "const": null },
+    "source": { "const": "src/animation/AnimationAction.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new animation action.",
+      "properties": {
+        "mixer": { "$ref": "#/$defs/AnimationMixer", "description": "The mixer that is controlled by this action." },
+        "clip": { "$ref": "#/$defs/AnimationClip", "description": "The animation clip that holds the actual keyframes." },
+        "localRoot": { "type": "object", "description": "The root object on which this action is performed.", "default": null }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "blendMode": {
+          "type": "number",
+          "description": "The blend mode. Defines how the animation is blended/combined when two or more animations are simultaneously played."
+        },
+        "clampWhenFinished": {
+          "type": "boolean",
+          "description": "If set to true the animation will automatically be paused on its last frame. If set to false, AnimationAction#enabled will automatically be switched to false when the last loop of the action has finished, so that this action has no further impact. Note: This member has no impact if the action is interrupted (it has only an effect if its last loop has really finished).",
+          "default": false
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "If set to false, the action is disabled so it has no impact. When the action is re-enabled, the animation continues from its current time (setting enabled to false doesn't reset the action).",
+          "default": true
+        },
+        "loop": {
+          "type": "number",
+          "description": "The loop mode, set via AnimationAction#setLoop.",
+          "default": "LoopRepeat"
+        },
+        "paused": {
+          "type": "boolean",
+          "description": "If set to true, the playback of the action is paused.",
+          "default": false
+        },
+        "repetitions": {
+          "type": "number",
+          "description": "The number of repetitions of the performed clip over the course of this action. Can be set via AnimationAction#setLoop. Setting this number has no effect if AnimationAction#loop is set to THREE:LoopOnce.",
+          "default": "Infinity"
+        },
+        "time": {
+          "type": "number",
+          "description": "The local time of this action (in seconds, starting with 0). The value gets clamped or wrapped to [0,clip.duration] (according to the loop state).",
+          "default": "Infinity"
+        },
+        "timeScale": {
+          "type": "number",
+          "description": "Scaling factor for the AnimationAction#time. A value of 0 causes the animation to pause. Negative values cause the animation to play backwards.",
+          "default": 1
+        },
+        "weight": {
+          "type": "number",
+          "description": "The degree of influence of this action (in the interval [0, 1]). Values between 0 (no impact) and 1 (full impact) can be used to blend between several actions.",
+          "default": 1
+        },
+        "zeroSlopeAtEnd": {
+          "type": "boolean",
+          "description": "Enables smooth interpolation without separate clips for start, loop and end.",
+          "default": true
+        },
+        "zeroSlopeAtStart": {
+          "type": "boolean",
+          "description": "Enables smooth interpolation without separate clips for start, loop and end.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "crossFadeFrom": {
+          "type": "object",
+          "description": "Causes this action to fade in and the given action to fade out, within the passed time interval.",
+          "properties": {
+            "fadeOutAction": { "$ref": "#", "description": "The animation action to fade out." },
+            "durationInSeconds": { "type": "number", "description": "The duration of the fade." },
+            "warp": { "type": "boolean", "description": "Whether warping should be used or not.", "default": false },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "crossFadeTo": {
+          "type": "object",
+          "description": "Causes this action to fade out and the given action to fade in, within the passed time interval.",
+          "properties": {
+            "fadeInAction": { "$ref": "#", "description": "The animation action to fade in." },
+            "durationInSeconds": { "type": "number", "description": "The duration of the fade." },
+            "warp": { "type": "boolean", "description": "Whether warping should be used or not.", "default": false },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "fadeIn": {
+          "type": "object",
+          "description": "Fades the animation in by increasing its weight gradually from 0 to 1, within the passed time interval.",
+          "properties": {
+            "durationInSeconds": { "type": "number", "description": "The duration of the fade." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "fadeOut": {
+          "type": "object",
+          "description": "Fades the animation out by decreasing its weight gradually from 1 to 0, within the passed time interval.",
+          "properties": {
+            "durationInSeconds": { "type": "number", "description": "The duration of the fade." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "getClip": {
+          "type": "object",
+          "description": "Returns the animation clip of this animation action.",
+          "properties": { "returns": { "$ref": "#/$defs/AnimationClip" } }
+        },
+        "getEffectiveTimeScale": {
+          "type": "object",
+          "description": "Returns the effective time scale of this action.",
+          "properties": { "returns": { "type": "number" } }
+        },
+        "getEffectiveWeight": {
+          "type": "object",
+          "description": "Returns the effective weight of this action.",
+          "properties": { "returns": { "type": "number" } }
+        },
+        "getMixer": {
+          "type": "object",
+          "description": "Returns the animation mixer of this animation action.",
+          "properties": { "returns": { "$ref": "#/$defs/AnimationMixer" } }
+        },
+        "getRoot": {
+          "type": "object",
+          "description": "Returns the root object of this animation action.",
+          "properties": { "returns": { "type": "object" } }
+        },
+        "halt": {
+          "type": "object",
+          "description": "Decelerates this animation's speed to 0 within the passed time interval.",
+          "properties": {
+            "durationInSeconds": { "type": "number", "description": "The duration." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "isRunning": {
+          "type": "object",
+          "description": "Returns true if the animation is running.",
+          "properties": { "returns": { "type": "boolean" } }
+        },
+        "isScheduled": {
+          "type": "object",
+          "description": "Returns true when AnimationAction#play has been called.",
+          "properties": { "returns": { "type": "boolean" } }
+        },
+        "play": {
+          "type": "object",
+          "description": "Starts the playback of the animation.",
+          "properties": { "returns": { "$ref": "#" } }
+        },
+        "reset": {
+          "type": "object",
+          "description": "Resets the playback of the animation.",
+          "properties": { "returns": { "$ref": "#" } }
+        },
+        "setDuration": {
+          "type": "object",
+          "description": "Sets the duration for a single loop of this action.",
+          "properties": {
+            "durationInSeconds": { "type": "number", "description": "The duration to set." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setEffectiveTimeScale": {
+          "type": "object",
+          "description": "Sets the effective time scale of this action. An action has no effect and thus an effective time scale of zero when the action is paused.",
+          "properties": {
+            "timeScale": { "type": "number", "description": "The time scale to set." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setEffectiveWeight": {
+          "type": "object",
+          "description": "Sets the effective weight of this action. An action has no effect and thus an effective weight of zero when the action is disabled.",
+          "properties": {
+            "weight": { "type": "number", "description": "The weight to set." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setLoop": {
+          "type": "object",
+          "description": "Configures the loop settings for this action.",
+          "properties": {
+            "loopMode": { "type": "number", "description": "The loop mode." },
+            "repetitions": { "type": "number", "description": "The number of repetitions." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "startAt": {
+          "type": "object",
+          "description": "Defines the time when the animation should start.",
+          "properties": {
+            "startTimeInSeconds": { "type": "number", "description": "The start time in seconds." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "stop": {
+          "type": "object",
+          "description": "Stops the playback of the animation.",
+          "properties": { "returns": { "$ref": "#" } }
+        },
+        "stopFading": {
+          "type": "object",
+          "description": "Stops any fading which is applied to this action.",
+          "properties": { "returns": { "$ref": "#" } }
+        },
+        "stopWarping": {
+          "type": "object",
+          "description": "Stops any scheduled warping which is applied to this action.",
+          "properties": { "returns": { "$ref": "#" } }
+        },
+        "syncWith": {
+          "type": "object",
+          "description": "Synchronizes this action with the passed other action.",
+          "properties": {
+            "otherAction": { "$ref": "#", "description": "The action to sync with." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "warp": {
+          "type": "object",
+          "description": "Changes the playback speed, within the passed time interval, by modifying AnimationAction#timeScale gradually from startTimeScale to endTimeScale.",
+          "properties": {
+            "startTimeScale": { "type": "number", "description": "The start time scale." },
+            "endTimeScale": { "type": "number", "description": "The end time scale." },
+            "durationInSeconds": { "type": "number", "description": "The duration." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "AnimationMixer": { "type": "object", "description": "A player for animations on a particular object in the scene." },
+    "AnimationClip": { "type": "object", "description": "A reusable set of keyframe tracks which represent an animation." }
+  }
+}

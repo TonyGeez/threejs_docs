@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/IsolateNode.serialization.schema.json",
+  "title": "IsolateNode (Serialization)",
+  "description": "JSON serialization format produced by IsolateNode.toJSON().",
+  "type": "object",
+  "required": ["node"],
+  "properties": {
+    "node": { "type": "object", "description": "The node that should be cached." },
+    "useParentCache": { "type": "boolean", "description": "Whether this node refers to a shared parent cache or not." }
+  },
+  "$defs": {}
+}

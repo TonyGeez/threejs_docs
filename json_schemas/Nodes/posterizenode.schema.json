@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PosterizeNode.schema.json",
+  "title": "PosterizeNode",
+  "description": "Represents a posterize effect which reduces the number of colors in an image, resulting in a more blocky and stylized appearance.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PosterizeNode" },
+    "extends": { "const": "TempNode" },
+    "source": { "const": "src/nodes/display/PosterizeNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new posterize node.",
+      "properties": {
+        "sourceNode": { "type": "object", "description": "The input color." },
+        "stepsNode": { "type": "object", "description": "Controls the intensity of the posterization effect. A lower number results in a more blocky appearance." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "sourceNode": { "type": "object", "description": "The input color." },
+        "stepsNode": { "type": "object", "description": "Controls the intensity of the posterization effect. A lower number results in a more blocky appearance." }
+      }
+    }
+  },
+  "$defs": {}
+}

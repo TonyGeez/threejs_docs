@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/Earcut.schema.json",
+  "title": "Earcut",
+  "description": "An implementation of the earcut polygon triangulation algorithm. The code is a port of mapbox/earcut.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Earcut" },
+    "extends": { "const": null },
+    "source": { "const": "src/extras/Earcut.js" },
+    "constructor": {
+      "type": "object",
+      "description": "An implementation of the earcut polygon triangulation algorithm. The code is a port of mapbox/earcut.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "triangulate": {
+          "type": "object",
+          "description": "Triangulates the given shape definition by returning an array of triangles.",
+          "properties": {
+            "data": { "type": "array", "description": "An array with 2D points." },
+            "holeIndices": { "type": "array", "description": "An array with indices defining holes." },
+            "dim": { "type": "number", "description": "The number of coordinates per vertex in the input array.", "default": 2 },
+            "returns": { "type": "array", "items": { "type": "number" } }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

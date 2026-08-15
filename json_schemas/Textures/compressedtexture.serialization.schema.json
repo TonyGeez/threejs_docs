@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Textures/CompressedTexture.serialization.schema.json",
+  "title": "CompressedTexture (Serialization)",
+  "description": "JSON serialization format produced by CompressedTexture.toJSON().",
+  "type": "object",
+  "required": ["metadata", "uuid", "name"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "description": "Metadata about the serialization.",
+      "properties": {
+        "version": { "type": "number" },
+        "type": { "type": "string" },
+        "generator": { "type": "string" }
+      }
+    },
+    "uuid": { "type": "string", "description": "The UUID of the texture." },
+    "name": { "type": "string", "description": "The name of the texture." },
+    "image": { "type": "string", "description": "The UUID of the image source." },
+    "mapping": { "type": "number", "description": "The texture mapping.", "default": "UVMapping" },
+    "repeat": { "type": "array", "description": "The texture repeat vector.", "items": { "type": "number" } },
+    "offset": { "type": "array", "description": "The texture offset vector.", "items": { "type": "number" } },
+    "center": { "type": "array", "description": "The texture center point.", "items": { "type": "number" } },
+    "rotation": { "type": "number", "description": "The texture rotation in radians.", "default": 0 },
+    "wrap": { "type": "array", "description": "The wrapS and wrapT values.", "items": { "type": "number" } },
+    "format": { "type": "number", "description": "The texture format.", "default": "RGBAFormat" },
+    "type": { "type": "number", "description": "The texture type.", "default": "UnsignedByteType" },
+    "colorSpace": { "type": "string", "description": "The color space.", "default": "NoColorSpace" },
+    "minFilter": { "type": "number", "description": "The min filter value.", "default": "LinearMipmapLinearFilter" },
+    "magFilter": { "type": "number", "description": "The mag filter value.", "default": "LinearFilter" },
+    "anisotropy": { "type": "number", "description": "The anisotropy value.", "default": 1 },
+    "flipY": { "type": "boolean", "description": "Whether the texture is flipped along the vertical axis.", "default": false },
+    "generateMipmaps": { "type": "boolean", "description": "Whether to generate mipmaps.", "default": false },
+    "premultiplyAlpha": { "type": "boolean", "description": "Whether the alpha channel is premultiplied.", "default": false },
+    "unpackAlignment": { "type": "number", "description": "The pixel row alignment.", "default": 4 },
+    "userData": { "type": "object", "description": "Custom data about the texture." }
+  },
+  "$defs": {}
+}

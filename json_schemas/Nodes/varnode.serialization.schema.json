@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/VarNode.serialization.schema.json",
+  "title": "VarNode (Serialization)",
+  "description": "JSON serialization format produced by VarNode.toJSON().",
+  "type": "object",
+  "required": ["node"],
+  "properties": {
+    "node": { "type": "object", "description": "The node for which a variable should be created." },
+    "name": { "type": "string", "description": "The name of the variable in the shader. If no name is defined, the node system auto-generates one.", "default": null },
+    "readOnly": { "type": "boolean", "description": "The read-only flag.", "default": false }
+  },
+  "$defs": {}
+}

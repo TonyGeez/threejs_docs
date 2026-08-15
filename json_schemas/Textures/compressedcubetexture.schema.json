@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Textures/CompressedCubeTexture.schema.json",
+  "title": "CompressedCubeTexture",
+  "description": "Creates a cube texture based on data in compressed form.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "CompressedCubeTexture" },
+    "extends": { "const": "CompressedTexture" },
+    "source": { "const": "src/textures/CompressedCubeTexture.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new compressed texture.",
+      "properties": {
+        "mipmaps": {
+          "type": "array",
+          "description": "An array of compressed textures."
+        },
+        "format": {
+          "type": "number",
+          "description": "The texture format.",
+          "default": "RGBAFormat"
+        },
+        "type": {
+          "type": "number",
+          "description": "The texture type.",
+          "default": "UnsignedByteType"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isCompressedCubeTexture": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "isCubeTexture": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

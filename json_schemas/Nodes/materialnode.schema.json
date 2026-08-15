@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/MaterialNode.schema.json",
+  "title": "MaterialNode",
+  "description": "This class should simplify the node access to material properties. It internal uses reference nodes to make sure changes to material properties are automatically reflected to predefined TSL objects like e.g. materialColor.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "MaterialNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/accessors/MaterialNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new material node.",
+      "properties": {
+        "scope": {
+          "type": "string",
+          "description": "The scope defines what kind of material property is referred by the node."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "type": "string",
+          "description": "The scope defines what material property is referred by the node."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getReferenceNode": {
+          "type": "object",
+          "description": "Returns a cached reference node for the given property and type.",
+          "properties": {
+            "property": { "type": "string", "description": "The name of the material property." },
+            "type": { "type": "string", "description": "The uniform type of the property." },
+            "returns": { "$ref": "#/$defs/ReferenceNode" }
+          }
+        },
+        "getColorReferenceNode": {
+          "type": "object",
+          "description": "Returns a color-typed material reference node for the given property name.",
+          "properties": {
+            "property": { "type": "string", "description": "The name of the material property." },
+            "returns": { "$ref": "#/$defs/ReferenceNode" }
+          }
+        },
+        "getFloatReferenceNode": {
+          "type": "object",
+          "description": "Returns a float-typed material reference node for the given property name.",
+          "properties": {
+            "property": { "type": "string", "description": "The name of the material property." },
+            "returns": { "$ref": "#/$defs/ReferenceNode" }
+          }
+        },
+        "getTextureReferenceNode": {
+          "type": "object",
+          "description": "Returns a texture-typed material reference node for the given property name.",
+          "properties": {
+            "property": { "type": "string", "description": "The name of the material property." },
+            "returns": { "$ref": "#/$defs/ReferenceNode" }
+          }
+        },
+        "setup": {
+          "type": "object",
+          "description": "The node setup is done depending on the selected scope. Multiple material properties might be grouped into a single node composition if they logically belong together.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "ReferenceNode": {
+      "type": "object",
+      "description": "A reference node."
+    }
+  }
+}

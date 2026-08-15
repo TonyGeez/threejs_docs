@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Lights/PointLight.schema.json",
+  "title": "PointLight",
+  "description": "A light that gets emitted from a single point in all directions. A common use case for this is to replicate the light emitted from a bare lightbulb.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PointLight" },
+    "extends": { "const": "Light" },
+    "source": { "const": "src/lights/PointLight.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new point light.",
+      "properties": {
+        "color": {
+          "type": "number",
+          "description": "The light's color.",
+          "default": "0xffffff"
+        },
+        "intensity": {
+          "type": "number",
+          "description": "The light's strength/intensity measured in candela (cd).",
+          "default": 1
+        },
+        "distance": {
+          "type": "number",
+          "description": "Maximum range of the light. 0 means no limit.",
+          "default": 0
+        },
+        "decay": {
+          "type": "number",
+          "description": "The amount the light dims along the distance of the light.",
+          "default": 2
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "decay": {
+          "type": "number",
+          "description": "The amount the light dims along the distance of the light. In context of physically-correct rendering the default value should not be changed.",
+          "default": 2
+        },
+        "distance": {
+          "type": "number",
+          "description": "When distance is zero, light will attenuate according to inverse-square law to infinite distance. When distance is non-zero, light will attenuate according to inverse-square law until near the distance cutoff, where it will then attenuate quickly and smoothly to 0. Inherently, cutoffs are not physically correct.",
+          "default": 0
+        },
+        "isPointLight": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "power": {
+          "type": "number",
+          "description": "The light's power. Power is the luminous power of the light measured in lumens (lm). Changing the power will also change the light's intensity."
+        },
+        "shadow": {
+          "$ref": "#/$defs/PointLightShadow",
+          "description": "This property holds the light's shadow configuration."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "PointLightShadow": {
+      "type": "object",
+      "description": "Represents the shadow configuration of point lights."
+    }
+  }
+}

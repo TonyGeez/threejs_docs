@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/IndexNode.serialization.schema.json",
+  "title": "IndexNode (Serialization)",
+  "description": "JSON serialization format produced by IndexNode.toJSON().",
+  "type": "object",
+  "required": ["scope"],
+  "properties": {
+    "scope": { "type": "string", "description": "The scope of the index node." }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,445 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/Object3D.schema.json",
+  "title": "Object3D",
+  "description": "This is the base class for most objects in three.js and provides a set of properties and methods for manipulating objects in 3D space.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Object3D" },
+    "extends": { "const": "EventDispatcher" },
+    "source": { "const": "src/core/Object3D.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new 3D object.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "animations": { "type": "array", "description": "An array holding the animation clips of the 3D object." },
+        "castShadow": { "type": "boolean", "description": "When set to true, the 3D object gets rendered into shadow maps.", "default": false },
+        "children": { "type": "array", "description": "An array holding the child 3D objects of this instance." },
+        "customDepthMaterial": { "type": "object", "description": "Custom depth material to be used when rendering to the depth map. Can only be used in context of meshes. When shadow-casting with a DirectionalLight or SpotLight, if you are modifying vertex positions in the vertex shader you must specify a custom depth material for proper shadows. Only relevant in context of WebGLRenderer.", "default": "undefined" },
+        "customDistanceMaterial": { "type": "object", "description": "Same as Object3D#customDepthMaterial, but used with PointLight. Only relevant in context of WebGLRenderer.", "default": "undefined" },
+        "frustumCulled": { "type": "boolean", "description": "When set to true, the 3D object is honored by view frustum culling.", "default": true },
+        "id": { "type": "number", "description": "The ID of the 3D object." },
+        "isObject3D": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "layers": { "$ref": "#/$defs/Layers", "description": "The layer membership of the 3D object. The 3D object is only visible if it has at least one layer in common with the camera in use. This property can also be used to filter out unwanted objects in ray-intersection tests when using Raycaster." },
+        "matrix": { "$ref": "#/$defs/Matrix4", "description": "Represents the object's transformation matrix in local space." },
+        "matrixAutoUpdate": { "type": "boolean", "description": "When set to true, the engine automatically computes the local matrix from position, rotation and scale every frame. The default values for all 3D objects is defined by Object3D.DEFAULT_MATRIX_AUTO_UPDATE.", "default": true },
+        "matrixWorld": { "$ref": "#/$defs/Matrix4", "description": "Represents the object's transformation matrix in world space. If the 3D object has no parent, then it's identical to the local transformation matrix" },
+        "matrixWorldAutoUpdate": { "type": "boolean", "description": "When set to true, the engine automatically computes the world matrix from the current local matrix and the object's transformation hierarchy. The default values for all 3D objects is defined by Object3D.DEFAULT_MATRIX_WORLD_AUTO_UPDATE.", "default": true },
+        "matrixWorldNeedsUpdate": { "type": "boolean", "description": "When set to true, it calculates the world matrix in that frame and resets this property to false.", "default": false },
+        "modelViewMatrix": { "$ref": "#/$defs/Matrix4", "description": "Represents the object's model-view matrix." },
+        "name": { "type": "string", "description": "The name of the 3D object." },
+        "normalMatrix": { "$ref": "#/$defs/Matrix3", "description": "Represents the object's normal matrix." },
+        "parent": { "$ref": "#", "description": "A reference to the parent object.", "default": null },
+        "position": { "$ref": "#/$defs/Vector3", "description": "Represents the object's local position.", "default": "(0,0,0)" },
+        "quaternion": { "$ref": "#/$defs/Quaternion", "description": "Represents the object's local rotation as Quaternions." },
+        "receiveShadow": { "type": "boolean", "description": "When set to true, the 3D object is affected by shadows in the scene.", "default": false },
+        "renderOrder": { "type": "number", "description": "This value allows the default rendering order of scene graph objects to be overridden although opaque and transparent objects remain sorted independently. When this property is set for an instance of Group,all descendants objects will be sorted and rendered together. Sorting is from lowest to highest render order.", "default": 0 },
+        "rotation": { "$ref": "#/$defs/Euler", "description": "Represents the object's local rotation as Euler angles, in radians.", "default": "(0,0,0)" },
+        "scale": { "$ref": "#/$defs/Vector3", "description": "Represents the object's local scale.", "default": "(1,1,1)" },
+        "type": { "type": "string", "description": "The type property is used for detecting the object type in context of serialization/deserialization." },
+        "up": { "$ref": "#/$defs/Vector3", "description": "Defines the up direction of the 3D object which influences the orientation via methods like Object3D#lookAt. The default values for all 3D objects is defined by Object3D.DEFAULT_UP." },
+        "userData": { "type": "object", "description": "An object that can be used to store custom data about the 3D object. It should not hold references to functions as these will not be cloned." },
+        "uuid": { "type": "string", "description": "The UUID of the 3D object." },
+        "visible": { "type": "boolean", "description": "When set to true, the 3D object gets rendered.", "default": true }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "add": {
+          "type": "object",
+          "description": "Adds the given 3D object as a child to this 3D object. An arbitrary number of objects may be added. Any current parent on an object passed in here will be removed, since an object can have at most one parent.",
+          "properties": {
+            "object": { "$ref": "#", "description": "The 3D object to add." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "applyMatrix4": {
+          "type": "object",
+          "description": "Applies the given transformation matrix to the object and updates the object's position, rotation and scale.",
+          "properties": {
+            "matrix": { "$ref": "#/$defs/Matrix4", "description": "The transformation matrix." }
+          }
+        },
+        "applyQuaternion": {
+          "type": "object",
+          "description": "Applies a rotation represented by given the quaternion to the 3D object.",
+          "properties": {
+            "quaternion": { "$ref": "#/$defs/Quaternion", "description": "The quaternion." }
+          }
+        },
+        "attach": {
+          "type": "object",
+          "description": "Adds the given 3D object as a child of this 3D object, while maintaining the object's world transform. This method does not support scene graphs having non-uniformly-scaled nodes(s).",
+          "properties": {
+            "object": { "$ref": "#", "description": "The 3D object to attach." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "clear": {
+          "type": "object",
+          "description": "Removes all child objects.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "clone": {
+          "type": "object",
+          "description": "Returns a new 3D object with copied values from this instance.",
+          "properties": {
+            "recursive": { "type": "boolean", "description": "When set to true, descendants of the 3D object are also cloned.", "default": true },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the values of the given 3D object to this instance.",
+          "properties": {
+            "object": { "$ref": "#", "description": "The 3D object to copy." },
+            "recursive": { "type": "boolean", "description": "When set to true, descendants of the 3D object are cloned.", "default": true },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "getObjectById": {
+          "type": "object",
+          "description": "Searches through the 3D object and its children, starting with the 3D object itself, and returns the first with a matching ID.",
+          "properties": {
+            "id": { "type": "number", "description": "The ID to search for." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "getObjectByName": {
+          "type": "object",
+          "description": "Searches through the 3D object and its children, starting with the 3D object itself, and returns the first with a matching name.",
+          "properties": {
+            "name": { "type": "string", "description": "The name to search for." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "getObjectByProperty": {
+          "type": "object",
+          "description": "Searches through the 3D object and its children, starting with the 3D object itself, and returns the first with a matching property value.",
+          "properties": {
+            "name": { "type": "string", "description": "The name of the property." },
+            "value": { "type": "object", "description": "The value to match." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "getObjectsByProperty": {
+          "type": "object",
+          "description": "Searches through the 3D object and its children, starting with the 3D object itself, and returns all 3D objects with a matching property value.",
+          "properties": {
+            "name": { "type": "string", "description": "The name of the property." },
+            "value": { "type": "object", "description": "The value to match." },
+            "result": { "type": "array", "description": "The method stores the result in this array." },
+            "returns": { "type": "array" }
+          }
+        },
+        "getWorldDirection": {
+          "type": "object",
+          "description": "Returns a vector representing the (\"look\") direction of the 3D object in world space.",
+          "properties": {
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector the result is stored to." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "getWorldPosition": {
+          "type": "object",
+          "description": "Returns a vector representing the position of the 3D object in world space.",
+          "properties": {
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector the result is stored to." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "getWorldQuaternion": {
+          "type": "object",
+          "description": "Returns a Quaternion representing the position of the 3D object in world space.",
+          "properties": {
+            "target": { "$ref": "#/$defs/Quaternion", "description": "The target Quaternion the result is stored to." },
+            "returns": { "$ref": "#/$defs/Quaternion" }
+          }
+        },
+        "getWorldScale": {
+          "type": "object",
+          "description": "Returns a vector representing the scale of the 3D object in world space.",
+          "properties": {
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector the result is stored to." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "localToWorld": {
+          "type": "object",
+          "description": "Converts the given vector from this 3D object's local space to world space.",
+          "properties": {
+            "vector": { "$ref": "#/$defs/Vector3", "description": "The vector to convert." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "lookAt": {
+          "type": "object",
+          "description": "Rotates the object to face a point in world space. This method does not support objects having non-uniformly-scaled parent(s).",
+          "properties": {
+            "x": { "type": "number", "description": "The x coordinate in world space. Alternatively, a vector representing a position in world space" },
+            "y": { "type": "number", "description": "The y coordinate in world space." },
+            "z": { "type": "number", "description": "The z coordinate in world space." }
+          }
+        },
+        "onAfterRender": {
+          "type": "object",
+          "description": "A callback that is executed immediately after a 3D object is rendered.",
+          "properties": {
+            "renderer": { "type": "object", "description": "The renderer." },
+            "object": { "$ref": "#", "description": "The 3D object." },
+            "camera": { "type": "object", "description": "The camera that is used to render the scene." },
+            "geometry": { "type": "object", "description": "The 3D object's geometry." },
+            "material": { "type": "object", "description": "The 3D object's material." },
+            "group": { "type": "object", "description": "The geometry group data." }
+          }
+        },
+        "onAfterShadow": {
+          "type": "object",
+          "description": "A callback that is executed immediately after a 3D object is rendered to a shadow map.",
+          "properties": {
+            "renderer": { "type": "object", "description": "The renderer." },
+            "object": { "$ref": "#", "description": "The 3D object." },
+            "camera": { "type": "object", "description": "The camera that is used to render the scene." },
+            "shadowCamera": { "type": "object", "description": "The shadow camera." },
+            "geometry": { "type": "object", "description": "The 3D object's geometry." },
+            "material": { "type": "object", "description": "The depth material." },
+            "group": { "type": "object", "description": "The geometry group data." }
+          }
+        },
+        "onBeforeRender": {
+          "type": "object",
+          "description": "A callback that is executed immediately before a 3D object is rendered.",
+          "properties": {
+            "renderer": { "type": "object", "description": "The renderer." },
+            "object": { "$ref": "#", "description": "The 3D object." },
+            "camera": { "type": "object", "description": "The camera that is used to render the scene." },
+            "geometry": { "type": "object", "description": "The 3D object's geometry." },
+            "material": { "type": "object", "description": "The 3D object's material." },
+            "group": { "type": "object", "description": "The geometry group data." }
+          }
+        },
+        "onBeforeShadow": {
+          "type": "object",
+          "description": "A callback that is executed immediately before a 3D object is rendered to a shadow map.",
+          "properties": {
+            "renderer": { "type": "object", "description": "The renderer." },
+            "object": { "$ref": "#", "description": "The 3D object." },
+            "camera": { "type": "object", "description": "The camera that is used to render the scene." },
+            "shadowCamera": { "type": "object", "description": "The shadow camera." },
+            "geometry": { "type": "object", "description": "The 3D object's geometry." },
+            "material": { "type": "object", "description": "The depth material." },
+            "group": { "type": "object", "description": "The geometry group data." }
+          }
+        },
+        "raycast": {
+          "type": "object",
+          "description": "Abstract method to get intersections between a casted ray and this 3D object. Renderable 3D objects such as Mesh, Line or Points implement this method in order to use raycasting.",
+          "properties": {
+            "raycaster": { "$ref": "#/$defs/Raycaster", "description": "The raycaster." },
+            "intersects": { "type": "array", "description": "An array holding the result of the method." }
+          }
+        },
+        "remove": {
+          "type": "object",
+          "description": "Removes the given 3D object as child from this 3D object. An arbitrary number of objects may be removed.",
+          "properties": {
+            "object": { "$ref": "#", "description": "The 3D object to remove." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "removeFromParent": {
+          "type": "object",
+          "description": "Removes this 3D object from its current parent.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "rotateOnAxis": {
+          "type": "object",
+          "description": "Rotates the 3D object along an axis in local space.",
+          "properties": {
+            "axis": { "$ref": "#/$defs/Vector3", "description": "The (normalized) axis vector." },
+            "angle": { "type": "number", "description": "The angle in radians." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "rotateOnWorldAxis": {
+          "type": "object",
+          "description": "Rotates the 3D object along an axis in world space.",
+          "properties": {
+            "axis": { "$ref": "#/$defs/Vector3", "description": "The (normalized) axis vector." },
+            "angle": { "type": "number", "description": "The angle in radians." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "rotateX": {
+          "type": "object",
+          "description": "Rotates the 3D object around its X axis in local space.",
+          "properties": {
+            "angle": { "type": "number", "description": "The angle in radians." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "rotateY": {
+          "type": "object",
+          "description": "Rotates the 3D object around its Y axis in local space.",
+          "properties": {
+            "angle": { "type": "number", "description": "The angle in radians." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "rotateZ": {
+          "type": "object",
+          "description": "Rotates the 3D object around its Z axis in local space.",
+          "properties": {
+            "angle": { "type": "number", "description": "The angle in radians." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setRotationFromAxisAngle": {
+          "type": "object",
+          "description": "Sets the given rotation represented as an axis/angle couple to the 3D object.",
+          "properties": {
+            "axis": { "$ref": "#/$defs/Vector3", "description": "The (normalized) axis vector." },
+            "angle": { "type": "number", "description": "The angle in radians." }
+          }
+        },
+        "setRotationFromEuler": {
+          "type": "object",
+          "description": "Sets the given rotation represented as Euler angles to the 3D object.",
+          "properties": {
+            "euler": { "$ref": "#/$defs/Euler", "description": "The Euler angles." }
+          }
+        },
+        "setRotationFromMatrix": {
+          "type": "object",
+          "description": "Sets the given rotation represented as rotation matrix to the 3D object. Although a 4x4 matrix is expected, the upper 3x3 portion must be a pure rotation matrix (i.e, unscaled).",
+          "properties": {
+            "m": { "$ref": "#/$defs/Matrix4", "description": "The rotation matrix." }
+          }
+        },
+        "setRotationFromQuaternion": {
+          "type": "object",
+          "description": "Sets the given rotation represented as a Quaternion to the 3D object.",
+          "properties": {
+            "q": { "$ref": "#/$defs/Quaternion", "description": "The Quaternion" }
+          }
+        },
+        "toJSON": {
+          "type": "object",
+          "description": "Serializes the 3D object into JSON.",
+          "properties": {
+            "meta": { "type": "object", "description": "An optional value holding meta information about the serialization." },
+            "returns": { "type": "object" }
+          }
+        },
+        "translateOnAxis": {
+          "type": "object",
+          "description": "Translate the 3D object by a distance along the given axis in local space.",
+          "properties": {
+            "axis": { "$ref": "#/$defs/Vector3", "description": "The (normalized) axis vector." },
+            "distance": { "type": "number", "description": "The distance in world units." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "translateX": {
+          "type": "object",
+          "description": "Translate the 3D object by a distance along its X-axis in local space.",
+          "properties": {
+            "distance": { "type": "number", "description": "The distance in world units." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "translateY": {
+          "type": "object",
+          "description": "Translate the 3D object by a distance along its Y-axis in local space.",
+          "properties": {
+            "distance": { "type": "number", "description": "The distance in world units." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "translateZ": {
+          "type": "object",
+          "description": "Translate the 3D object by a distance along its Z-axis in local space.",
+          "properties": {
+            "distance": { "type": "number", "description": "The distance in world units." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "traverse": {
+          "type": "object",
+          "description": "Executes the callback on this 3D object and all descendants. Note: Modifying the scene graph inside the callback is discouraged.",
+          "properties": {
+            "callback": { "type": "object", "description": "A callback function that allows to process the current 3D object." }
+          }
+        },
+        "traverseAncestors": {
+          "type": "object",
+          "description": "Like Object3D#traverse, but the callback will only be executed for all ancestors. Note: Modifying the scene graph inside the callback is discouraged.",
+          "properties": {
+            "callback": { "type": "object", "description": "A callback function that allows to process the current 3D object." }
+          }
+        },
+        "traverseVisible": {
+          "type": "object",
+          "description": "Like Object3D#traverse, but the callback will only be executed for visible 3D objects. Descendants of invisible 3D objects are not traversed. Note: Modifying the scene graph inside the callback is discouraged.",
+          "properties": {
+            "callback": { "type": "object", "description": "A callback function that allows to process the current 3D object." }
+          }
+        },
+        "updateMatrix": {
+          "type": "object",
+          "description": "Updates the transformation matrix in local space by computing it from the current position, rotation and scale values."
+        },
+        "updateMatrixWorld": {
+          "type": "object",
+          "description": "Updates the transformation matrix in world space of this 3D objects and its descendants. To ensure correct results, this method also recomputes the 3D object's transformation matrix in local space. The computation of the local and world matrix can be controlled with the Object3D#matrixAutoUpdate and Object3D#matrixWorldAutoUpdate flags which are both true by default.  Set these flags to false if you need more control over the update matrix process.",
+          "properties": {
+            "force": { "type": "boolean", "description": "When set to true, a recomputation of world matrices is forced even when Object3D#matrixWorldAutoUpdate is set to false.", "default": false }
+          }
+        },
+        "updateWorldMatrix": {
+          "type": "object",
+          "description": "An alternative version of Object3D#updateMatrixWorld with more control over the update of ancestor and descendant nodes.",
+          "properties": {
+            "updateParents": { "type": "boolean", "description": "Whether ancestor nodes should be updated or not.", "default": false },
+            "updateChildren": { "type": "boolean", "description": "Whether descendant nodes should be updated or not.", "default": false }
+          }
+        },
+        "worldToLocal": {
+          "type": "object",
+          "description": "Converts the given vector from this 3D object's word space to local space.",
+          "properties": {
+            "vector": { "$ref": "#/$defs/Vector3", "description": "The vector to convert." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "DEFAULT_MATRIX_AUTO_UPDATE": { "type": "boolean", "description": "The default setting for Object3D#matrixAutoUpdate for newly created 3D objects.", "default": true },
+        "DEFAULT_MATRIX_WORLD_AUTO_UPDATE": { "type": "boolean", "description": "The default setting for Object3D#matrixWorldAutoUpdate for newly created 3D objects.", "default": true },
+        "DEFAULT_UP": { "$ref": "#/$defs/Vector3", "description": "The default up direction for objects, also used as the default position for DirectionalLight and HemisphereLight.", "default": "(0,1,0)" }
+      }
+    }
+  },
+  "$defs": {
+    "Layers": { "type": "object", "description": "A layers object assigns an 3D object to 1 or more of 32 layers." },
+    "Matrix3": { "type": "object", "description": "A 3x3 matrix." },
+    "Matrix4": { "type": "object", "description": "A 4x4 matrix." },
+    "Vector3": { "type": "object", "description": "A 3D vector." },
+    "Quaternion": { "type": "object", "description": "A quaternion." },
+    "Euler": { "type": "object", "description": "Euler angles." },
+    "Raycaster": { "type": "object", "description": "A raycaster." }
+  }
+}

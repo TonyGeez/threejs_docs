@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Textures/DataTexture.schema.json",
+  "title": "DataTexture",
+  "description": "Creates a texture directly from raw buffer data.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "DataTexture" },
+    "extends": { "const": "Texture" },
+    "source": { "const": "src/textures/DataTexture.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new data texture.",
+      "properties": {
+        "data": {
+          "type": "object",
+          "description": "The buffer data.",
+          "default": null
+        },
+        "width": {
+          "type": "number",
+          "description": "The width of the texture.",
+          "default": 1
+        },
+        "height": {
+          "type": "number",
+          "description": "The height of the texture.",
+          "default": 1
+        },
+        "format": {
+          "type": "number",
+          "description": "The texture format.",
+          "default": "RGBAFormat"
+        },
+        "type": {
+          "type": "number",
+          "description": "The texture type.",
+          "default": "UnsignedByteType"
+        },
+        "mapping": {
+          "type": "number",
+          "description": "The texture mapping.",
+          "default": "Texture.DEFAULT_MAPPING"
+        },
+        "wrapS": {
+          "type": "number",
+          "description": "The wrapS value.",
+          "default": "ClampToEdgeWrapping"
+        },
+        "wrapT": {
+          "type": "number",
+          "description": "The wrapT value.",
+          "default": "ClampToEdgeWrapping"
+        },
+        "magFilter": {
+          "type": "number",
+          "description": "The mag filter value.",
+          "default": "NearestFilter"
+        },
+        "minFilter": {
+          "type": "number",
+          "description": "The min filter value.",
+          "default": "NearestFilter"
+        },
+        "anisotropy": {
+          "type": "number",
+          "description": "The anisotropy value.",
+          "default": "Texture.DEFAULT_ANISOTROPY"
+        },
+        "colorSpace": {
+          "type": "string",
+          "description": "The color space.",
+          "default": "NoColorSpace"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "flipY": {
+          "type": "boolean",
+          "description": "If set to true, the texture is flipped along the vertical axis when uploaded to the GPU. Overwritten and set to false by default.",
+          "default": false
+        },
+        "generateMipmaps": {
+          "type": "boolean",
+          "description": "Whether to generate mipmaps (if possible) for a texture. Overwritten and set to false by default.",
+          "default": false
+        },
+        "image": {
+          "type": "object",
+          "description": "The image definition of a data texture."
+        },
+        "isDataTexture": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "unpackAlignment": {
+          "type": "number",
+          "description": "Specifies the alignment requirements for the start of each pixel row in memory. Overwritten and set to 1 by default.",
+          "default": 1
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PassTextureNode.serialization.schema.json",
+  "title": "PassTextureNode (Serialization)",
+  "description": "JSON serialization format produced by PassTextureNode.toJSON().",
+  "type": "object",
+  "required": ["passNode"],
+  "properties": {
+    "passNode": { "type": "object", "description": "A reference to the pass node." }
+  },
+  "$defs": {}
+}

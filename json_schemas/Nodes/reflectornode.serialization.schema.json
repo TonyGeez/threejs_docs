@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ReflectorNode.serialization.schema.json",
+  "title": "ReflectorNode (Serialization)",
+  "description": "JSON serialization format produced by ReflectorNode.toJSON().",
+  "type": "object",
+  "required": ["parameters"],
+  "properties": {
+    "parameters": { "type": "object", "description": "An object holding configuration parameters." },
+    "resolutionScale": { "type": "number", "description": "The resolution scale.", "default": 1 },
+    "generateMipmaps": { "type": "boolean", "description": "Whether mipmaps should be generated or not.", "default": false },
+    "recursive": { "type": "boolean", "description": "Whether reflectors can render other reflector nodes or not.", "default": true },
+    "generateDepth": { "type": "boolean", "description": "Whether depth data should be generated or not.", "default": false }
+  },
+  "$defs": {}
+}

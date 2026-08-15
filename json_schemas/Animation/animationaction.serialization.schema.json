@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Animation/AnimationAction.serialization.schema.json",
+  "title": "AnimationAction (Serialization)",
+  "description": "JSON serialization format produced by AnimationAction.toJSON().",
+  "type": "object",
+  "properties": {
+    "blendMode": { "type": "number", "description": "The blend mode." },
+    "clampWhenFinished": { "type": "boolean", "description": "If set to true the animation will automatically be paused on its last frame.", "default": false },
+    "enabled": { "type": "boolean", "description": "If set to false, the action is disabled so it has no impact.", "default": true },
+    "loop": { "type": "number", "description": "The loop mode.", "default": "LoopRepeat" },
+    "paused": { "type": "boolean", "description": "If set to true, the playback of the action is paused.", "default": false },
+    "repetitions": { "type": "number", "description": "The number of repetitions of the performed clip.", "default": "Infinity" },
+    "time": { "type": "number", "description": "The local time of this action (in seconds)." },
+    "timeScale": { "type": "number", "description": "Scaling factor for the time.", "default": 1 },
+    "weight": { "type": "number", "description": "The degree of influence of this action (in the interval [0, 1]).", "default": 1 },
+    "zeroSlopeAtEnd": { "type": "boolean", "description": "Enables smooth interpolation without separate clips for start, loop and end.", "default": true },
+    "zeroSlopeAtStart": { "type": "boolean", "description": "Enables smooth interpolation without separate clips for start, loop and end.", "default": true }
+  }
+}

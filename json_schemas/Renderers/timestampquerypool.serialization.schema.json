@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/TimestampQueryPool.serialization.schema.json",
+  "title": "TimestampQueryPool (Serialization)",
+  "description": "JSON serialization format produced by TimestampQueryPool.toJSON().",
+  "type": "object",
+  "required": ["queryCount", "maxQueries", "disposed"],
+  "properties": {
+    "queryCount": { "type": "number", "description": "How many queries allocated so far.", "default": 0 },
+    "maxQueries": { "type": "number", "description": "Maximum number of queries this pool can hold.", "default": 256 },
+    "disposed": { "type": "boolean", "description": "Whether the pool has been disposed or not.", "default": false },
+    "trackTimestamp": { "type": "boolean", "description": "Whether to track timestamps or not.", "default": true }
+  },
+  "$defs": {}
+}

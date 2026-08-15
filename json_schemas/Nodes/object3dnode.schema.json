@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/Object3DNode.schema.json",
+  "title": "Object3DNode",
+  "description": "This node can be used to access transformation related metrics of 3D objects. Depending on the selected scope, a different metric is represented as a uniform in the shader.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Object3DNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/accessors/Object3DNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new object 3D node. The node represents a different type of transformation depending on the scope.",
+      "properties": {
+        "scope": { "type": "string", "description": "The node reports a different type of transformation depending on the scope." },
+        "object3d": { "type": "object", "description": "The 3D object.", "default": null }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "object3d": { "type": "object", "description": "The 3D object.", "default": null },
+        "scope": { "type": "string", "description": "The node reports a different type of transformation depending on the scope." },
+        "value": { "type": "object", "description": "Holds the value of the node as a uniform." },
+        "updateType": { "type": "string", "description": "Overwritten since this type of node is updated per object.", "default": "object" }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "generate": {
+          "type": "object",
+          "description": "Generates the code snippet of the uniform node. The node type of the uniform node also depends on the selected scope.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getNodeType": {
+          "type": "object",
+          "description": "Overwritten since the node type is inferred from the scope."
+        },
+        "update": {
+          "type": "object",
+          "description": "Updates the uniform value depending on the scope.",
+          "properties": {
+            "frame": { "type": "object", "description": "The current node frame." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

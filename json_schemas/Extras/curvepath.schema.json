@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/CurvePath.schema.json",
+  "title": "CurvePath",
+  "description": "A base class extending Curve. CurvePath is simply an array of connected curves, but retains the API of a curve.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "CurvePath" },
+    "extends": { "const": "Curve" },
+    "source": { "const": "src/extras/core/CurvePath.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new curve path.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "autoClose": {
+          "type": "boolean",
+          "description": "Whether the path should automatically be closed by a line curve.",
+          "default": false
+        },
+        "curves": {
+          "type": "array",
+          "description": "An array of curves defining the path.",
+          "items": { "$ref": "#/$defs/Curve" }
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "add": {
+          "type": "object",
+          "description": "Adds a curve to this curve path.",
+          "properties": {
+            "curve": { "$ref": "#/$defs/Curve", "description": "The curve to add." }
+          }
+        },
+        "closePath": {
+          "type": "object",
+          "description": "Adds a line curve to close the path."
+        },
+        "getCurveLengths": {
+          "type": "object",
+          "description": "Returns list of cumulative curve lengths of the defined curves.",
+          "properties": {
+            "returns": { "type": "array", "items": { "type": "number" } }
+          }
+        },
+        "getPoint": {
+          "type": "object",
+          "description": "This method returns a vector in 2D or 3D space (depending on the curve definitions) for the given interpolation factor.",
+          "properties": {
+            "t": { "type": "number", "description": "A interpolation factor representing a position on the curve. Must be in the range [0,1]." },
+            "optionalTarget": { "type": "object", "description": "The optional target vector the result is written to." },
+            "returns": { "type": "object" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "Curve": {
+      "type": "object",
+      "description": "An abstract base class for creating an analytic curve object that contains methods for interpolation."
+    }
+  }
+}

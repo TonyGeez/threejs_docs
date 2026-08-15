@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/StackNode.serialization.schema.json",
+  "title": "StackNode (Serialization)",
+  "description": "JSON serialization format produced by StackNode.toJSON().",
+  "type": "object",
+  "required": ["nodes"],
+  "properties": {
+    "nodes": { "type": "array", "description": "List of nodes." },
+    "outputNode": { "type": "object", "description": "The output node." },
+    "parent": { "type": "object", "description": "The parent stack node." }
+  },
+  "$defs": {}
+}

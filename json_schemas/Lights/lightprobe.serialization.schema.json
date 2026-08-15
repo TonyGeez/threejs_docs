@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Lights/LightProbe.serialization.schema.json",
+  "title": "LightProbe (Serialization)",
+  "description": "JSON serialization format produced by LightProbe.toJSON().",
+  "type": "object",
+  "required": ["sh", "intensity"],
+  "properties": {
+    "sh": { "type": "object", "description": "A light probe uses spherical harmonics to encode lighting information." },
+    "intensity": { "type": "number", "description": "The light's strength/intensity.", "default": 1 }
+  },
+  "$defs": {}
+}

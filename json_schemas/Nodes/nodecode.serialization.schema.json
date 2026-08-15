@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/NodeCode.serialization.schema.json",
+  "title": "NodeCode (Serialization)",
+  "description": "JSON serialization format produced by NodeCode.toJSON().",
+  "type": "object",
+  "required": ["name", "type"],
+  "properties": {
+    "name": { "type": "string", "description": "The name of the code." },
+    "type": { "type": "string", "description": "The node type." },
+    "code": { "type": "string", "description": "The native shader code." }
+  },
+  "$defs": {}
+}

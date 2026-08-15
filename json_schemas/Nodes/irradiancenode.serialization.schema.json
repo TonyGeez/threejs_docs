@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/IrradianceNode.serialization.schema.json",
+  "title": "IrradianceNode (Serialization)",
+  "description": "JSON serialization format produced by IrradianceNode.toJSON().",
+  "type": "object",
+  "required": ["node"],
+  "properties": {
+    "node": { "type": "object", "description": "A node contributing irradiance." }
+  },
+  "$defs": {}
+}

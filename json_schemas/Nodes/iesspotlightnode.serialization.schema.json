@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/IESSpotLightNode.serialization.schema.json",
+  "title": "IESSpotLightNode (Serialization)",
+  "description": "JSON serialization format produced by IESSpotLightNode.toJSON().",
+  "type": "object",
+  "required": [],
+  "properties": {},
+  "$defs": {}
+}

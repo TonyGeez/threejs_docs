@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ViewportSharedTextureNode.schema.json",
+  "title": "ViewportSharedTextureNode",
+  "description": "ViewportTextureNode creates an internal texture for each node instance. This module shares a texture across all instances of ViewportSharedTextureNode. It should be the first choice when using data of the default/screen framebuffer for performance reasons.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ViewportSharedTextureNode" },
+    "extends": { "const": "ViewportTextureNode" },
+    "source": { "const": "src/nodes/display/ViewportSharedTextureNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new viewport shared texture node.",
+      "properties": {
+        "uvNode": {
+          "type": "object",
+          "description": "The uv node.",
+          "default": "screenUV"
+        },
+        "levelNode": {
+          "type": "object",
+          "description": "The level node.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getTexture": {
+          "type": "object",
+          "description": "Overwritten so the method always returns the unique shared framebuffer texture."
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

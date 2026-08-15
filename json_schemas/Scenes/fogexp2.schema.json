@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Scenes/FogExp2.schema.json",
+  "title": "FogExp2",
+  "description": "This class can be used to define an exponential squared fog, which gives a clear view near the camera and a faster than exponentially densening fog farther from the camera.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "FogExp2" },
+    "extends": { "const": null },
+    "source": { "const": "src/scenes/FogExp2.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new fog.",
+      "properties": {
+        "color": {
+          "type": "number",
+          "description": "The fog's color."
+        },
+        "density": {
+          "type": "number",
+          "description": "Defines how fast the fog will grow dense.",
+          "default": 0.00025
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "number",
+          "description": "The fog's color."
+        },
+        "density": {
+          "type": "number",
+          "description": "Defines how fast the fog will grow dense.",
+          "default": 0.00025
+        },
+        "isFog": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the fog."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "clone": {
+          "type": "object",
+          "description": "Returns a new fog with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "toJSON": {
+          "type": "object",
+          "description": "Serializes the fog into JSON.",
+          "properties": {
+            "meta": {
+              "type": "object",
+              "description": "An optional value holding meta information about the serialization."
+            },
+            "returns": { "type": "object" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

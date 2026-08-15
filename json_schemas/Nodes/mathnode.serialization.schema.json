@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/MathNode.serialization.schema.json",
+  "title": "MathNode (Serialization)",
+  "description": "JSON serialization format produced by MathNode.toJSON().",
+  "type": "object",
+  "required": ["method", "aNode"],
+  "properties": {
+    "method": { "type": "string", "description": "The method name." },
+    "aNode": { "type": "object", "description": "The first input." },
+    "bNode": { "type": "object", "description": "The second input." },
+    "cNode": { "type": "object", "description": "The third input." }
+  },
+  "$defs": {}
+}

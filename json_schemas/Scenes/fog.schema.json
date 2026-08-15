@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Scenes/Fog.schema.json",
+  "title": "Fog",
+  "description": "This class can be used to define a linear fog that grows linearly denser with the distance.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Fog" },
+    "extends": { "const": null },
+    "source": { "const": "src/scenes/Fog.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new fog.",
+      "properties": {
+        "color": {
+          "type": "number",
+          "description": "The fog's color."
+        },
+        "near": {
+          "type": "number",
+          "description": "The minimum distance to start applying fog.",
+          "default": 1
+        },
+        "far": {
+          "type": "number",
+          "description": "The maximum distance at which fog stops being calculated and applied.",
+          "default": 1000
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "number",
+          "description": "The fog's color."
+        },
+        "far": {
+          "type": "number",
+          "description": "The maximum distance at which fog stops being calculated and applied. Objects that are more than far units away from the active camera won't be affected by fog.",
+          "default": 1000
+        },
+        "isFog": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the fog."
+        },
+        "near": {
+          "type": "number",
+          "description": "The minimum distance to start applying fog. Objects that are less than near units from the active camera won't be affected by fog.",
+          "default": 1
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "clone": {
+          "type": "object",
+          "description": "Returns a new fog with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "toJSON": {
+          "type": "object",
+          "description": "Serializes the fog into JSON.",
+          "properties": {
+            "meta": {
+              "type": "object",
+              "description": "An optional value holding meta information about the serialization."
+            },
+            "returns": { "type": "object" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

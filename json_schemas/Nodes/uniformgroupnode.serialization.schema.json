@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/UniformGroupNode.serialization.schema.json",
+  "title": "UniformGroupNode (Serialization)",
+  "description": "JSON serialization format produced by UniformGroupNode.toJSON().",
+  "type": "object",
+  "required": ["name"],
+  "properties": {
+    "name": { "type": "string", "description": "The name of the uniform group node." },
+    "shared": { "type": "boolean", "description": "Whether this uniform group node is shared or not.", "default": false },
+    "order": { "type": "number", "description": "Influences the internal sorting.", "default": 1 }
+  },
+  "$defs": {}
+}

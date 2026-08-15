@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Animation/PropertyBinding.serialization.schema.json",
+  "title": "PropertyBinding (Serialization)",
+  "description": "PropertyBinding is an internal class with no documented serialization format.",
+  "type": "object",
+  "properties": {
+    "path": { "type": "string", "description": "The object path to the animated property." }
+  }
+}

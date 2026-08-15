@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Interpolant.schema.json",
+  "title": "Interpolant",
+  "description": "Abstract base class of interpolants over parametric samples. The parameter domain is one dimensional, typically the time or a path along a curve defined by the data.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Interpolant" },
+    "extends": { "const": null },
+    "source": { "const": "src/math/Interpolant.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new interpolant.",
+      "properties": {
+        "parameterPositions": { "type": "array", "description": "The parameter positions hold the interpolation factors." },
+        "sampleValues": { "type": "array", "description": "The sample values." },
+        "sampleSize": { "type": "number", "description": "The sample size" },
+        "resultBuffer": { "type": "array", "description": "The result buffer." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "parameterPositions": {
+          "type": "array",
+          "description": "The parameter positions."
+        },
+        "resultBuffer": {
+          "type": "array",
+          "description": "The result buffer."
+        },
+        "sampleValues": {
+          "type": "array",
+          "description": "The sample values."
+        },
+        "settings": {
+          "type": "object",
+          "description": "The interpolation settings.",
+          "default": null
+        },
+        "valueSize": {
+          "type": "number",
+          "description": "The value size."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "copySampleValue_": {
+          "type": "object",
+          "description": "Copies a sample value to the result buffer.",
+          "properties": {
+            "index": { "type": "number", "description": "An index into the sample value buffer." }
+          }
+        },
+        "evaluate": {
+          "type": "object",
+          "description": "Evaluate the interpolant at position t.",
+          "properties": {
+            "t": { "type": "number", "description": "The interpolation factor." },
+            "returns": { "type": "array" }
+          }
+        },
+        "getSettings_": {
+          "type": "object",
+          "description": "Returns the interpolation settings.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "interpolate_": {
+          "type": "object",
+          "description": "Copies a sample value to the result buffer.",
+          "properties": {
+            "i1": { "type": "number", "description": "An index into the sample value buffer." },
+            "t0": { "type": "number", "description": "The previous interpolation factor." },
+            "t": { "type": "number", "description": "The current interpolation factor." },
+            "t1": { "type": "number", "description": "The next interpolation factor." }
+          }
+        },
+        "intervalChanged_": {
+          "type": "object",
+          "description": "Optional method that is executed when the interval has changed.",
+          "properties": {
+            "i1": { "type": "number", "description": "An index into the sample value buffer." },
+            "t0": { "type": "number", "description": "The previous interpolation factor." },
+            "t1": { "type": "number", "description": "The current interpolation factor." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

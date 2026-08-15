@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/QuadMesh.schema.json",
+  "title": "QuadMesh",
+  "description": "This module is a helper for passes which need to render a full screen effect which is quite common in context of post processing.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "QuadMesh" },
+    "extends": { "const": "Mesh" },
+    "source": { "const": "src/renderers/common/QuadMesh.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new quad mesh.",
+      "properties": {
+        "material": { "type": "object", "description": "The material to render the quad mesh with.", "default": null }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "camera": { "type": "object", "description": "The camera to render the quad mesh with." },
+        "isQuadMesh": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "render": {
+          "type": "object",
+          "description": "Renders the quad mesh",
+          "properties": {
+            "renderer": { "type": "object", "description": "The renderer." }
+          }
+        },
+        "renderAsync": {
+          "type": "object",
+          "description": "Async version of render().",
+          "properties": {
+            "renderer": { "type": "object", "description": "The renderer." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

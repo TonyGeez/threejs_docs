@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/Info.serialization.schema.json",
+  "title": "Info (Serialization)",
+  "description": "JSON serialization format produced by Info.toJSON().",
+  "type": "object",
+  "required": ["autoReset", "calls", "frame"],
+  "properties": {
+    "autoReset": { "type": "boolean", "description": "Whether frame related metrics should automatically be resetted or not.", "default": true },
+    "calls": { "type": "number", "description": "The number of render calls since the app has been started.", "default": 0 },
+    "compute": { "type": "object", "description": "Compute related metrics." },
+    "frame": { "type": "number", "description": "The current frame ID.", "default": 0 },
+    "memory": { "type": "object", "description": "Memory related metrics." },
+    "render": { "type": "object", "description": "Render related metrics." }
+  },
+  "$defs": {}
+}

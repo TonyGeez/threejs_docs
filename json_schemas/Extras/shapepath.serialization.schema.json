@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/ShapePath.serialization.schema.json",
+  "title": "ShapePath (Serialization)",
+  "description": "JSON serialization format produced by ShapePath.toJSON().",
+  "type": "object",
+  "required": ["color", "subPaths"],
+  "properties": {
+    "color": { "type": "object", "description": "The color of the shape." },
+    "subPaths": { "type": "array", "description": "The paths that have been generated for this shape." }
+  },
+  "$defs": {}
+}

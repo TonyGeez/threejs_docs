@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/ImageUtils.schema.json",
+  "title": "ImageUtils",
+  "description": "A class containing utility functions for images.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ImageUtils" },
+    "extends": { "const": null },
+    "source": { "const": "src/extras/ImageUtils.js" },
+    "constructor": {
+      "type": "object",
+      "description": "A class containing utility functions for images.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "getDataURL": {
+          "type": "object",
+          "description": "Returns a data URI containing a representation of the given image.",
+          "properties": {
+            "image": { "type": "object", "description": "The image object." },
+            "type": { "type": "string", "description": "Indicates the image format.", "default": "image/png" },
+            "returns": { "type": "string" }
+          }
+        },
+        "sRGBToLinear": {
+          "type": "object",
+          "description": "Converts the given sRGB image data to linear color space.",
+          "properties": {
+            "image": { "type": "object", "description": "The image object." },
+            "returns": { "type": "object" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

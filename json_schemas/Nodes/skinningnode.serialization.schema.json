@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/SkinningNode.serialization.schema.json",
+  "title": "SkinningNode (Serialization)",
+  "description": "JSON serialization format produced by SkinningNode.toJSON().",
+  "type": "object",
+  "required": ["skinnedMesh"],
+  "properties": {
+    "skinnedMesh": { "type": "object", "description": "The skinned mesh." },
+    "positionNode": { "type": "object", "description": "The result of vertex position in local space." }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Lights/Light.serialization.schema.json",
+  "title": "Light (Serialization)",
+  "description": "JSON serialization format produced by Light.toJSON().",
+  "type": "object",
+  "required": ["color", "intensity"],
+  "properties": {
+    "color": { "type": "number", "description": "The light's color." },
+    "intensity": { "type": "number", "description": "The light's intensity.", "default": 1 }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/InstancedBufferGeometry.serialization.schema.json",
+  "title": "InstancedBufferGeometry (Serialization)",
+  "description": "JSON serialization format produced by InstancedBufferGeometry.toJSON().",
+  "type": "object",
+  "required": ["uuid", "type"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the geometry." },
+    "type": { "type": "string", "description": "The type property is used for detecting the object type in context of serialization/deserialization." },
+    "instanceCount": { "type": "number", "description": "The instance count.", "default": "Infinity" }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/MathNode.schema.json",
+  "title": "MathNode",
+  "description": "This node represents a variety of mathematical methods available in shaders. They are divided into three categories:",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "MathNode" },
+    "extends": { "const": "TempNode" },
+    "source": { "const": "src/nodes/math/MathNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new math node.",
+      "properties": {
+        "method": {
+          "type": "string",
+          "description": "The method name."
+        },
+        "aNode": {
+          "type": "object",
+          "description": "The first input."
+        },
+        "bNode": {
+          "type": "object",
+          "description": "The second input.",
+          "default": null
+        },
+        "cNode": {
+          "type": "object",
+          "description": "The third input.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "aNode": {
+          "type": "object",
+          "description": "The first input."
+        },
+        "bNode": {
+          "type": "object",
+          "description": "The second input.",
+          "default": null
+        },
+        "cNode": {
+          "type": "object",
+          "description": "The third input.",
+          "default": null
+        },
+        "isMathNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "method": {
+          "type": "string",
+          "description": "The method name."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getInputType": {
+          "type": "object",
+          "description": "The input type is inferred from the node types of the input nodes.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getNodeType": {
+          "type": "object",
+          "description": "The selected method as well as the input type determine the node type of this node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "returns": { "type": "string" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

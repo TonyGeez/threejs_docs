@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/StorageArrayElementNode.serialization.schema.json",
+  "title": "StorageArrayElementNode (Serialization)",
+  "description": "JSON serialization format produced by StorageArrayElementNode.toJSON().",
+  "type": "object",
+  "required": ["storageBufferNode", "indexNode"],
+  "properties": {
+    "storageBufferNode": { "type": "object", "description": "The storage buffer node." },
+    "indexNode": { "type": "object", "description": "The index node that defines the element access." }
+  },
+  "$defs": {}
+}

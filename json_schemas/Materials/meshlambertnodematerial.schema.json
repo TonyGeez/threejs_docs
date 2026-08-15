@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Materials/MeshLambertNodeMaterial.schema.json",
+  "title": "MeshLambertNodeMaterial",
+  "description": "Node material version of MeshLambertMaterial.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "MeshLambertNodeMaterial" },
+    "extends": { "const": "NodeMaterial" },
+    "source": { "const": "src/materials/nodes/MeshLambertNodeMaterial.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new mesh lambert node material.",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "The configuration parameter."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isMeshLambertNodeMaterial": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "lights": {
+          "type": "boolean",
+          "description": "Set to true because lambert materials react on lights.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "setupEnvironment": {
+          "type": "object",
+          "description": "Overwritten since this type of material uses BasicEnvironmentNode to implement the default environment mapping.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "setupLightingModel": {
+          "type": "object",
+          "description": "Setups the lighting model."
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

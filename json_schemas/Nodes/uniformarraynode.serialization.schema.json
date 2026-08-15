@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/UniformArrayNode.serialization.schema.json",
+  "title": "UniformArrayNode (Serialization)",
+  "description": "JSON serialization format produced by UniformArrayNode.toJSON().",
+  "type": "object",
+  "required": ["value"],
+  "properties": {
+    "value": { "type": "array", "description": "Array holding the buffer data." },
+    "elementType": { "type": "string", "description": "The data type of an array element.", "default": null },
+    "paddedType": { "type": "string", "description": "The padded type. Uniform buffers must conform to a certain buffer layout so a separate type is computed to ensure correct buffer size." }
+  },
+  "$defs": {}
+}

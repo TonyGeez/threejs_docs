@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/SetNode.serialization.schema.json",
+  "title": "SetNode (Serialization)",
+  "description": "JSON serialization format produced by SetNode.toJSON().",
+  "type": "object",
+  "required": ["sourceNode", "components", "targetNode"],
+  "properties": {
+    "sourceNode": { "type": "object", "description": "The node that should be updated." },
+    "components": { "type": "string", "description": "The components that should be updated." },
+    "targetNode": { "type": "object", "description": "The value node." }
+  },
+  "$defs": {}
+}

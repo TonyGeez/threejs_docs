@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Textures/VideoTexture.schema.json",
+  "title": "VideoTexture",
+  "description": "A texture for use with a video.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "VideoTexture" },
+    "extends": { "const": "Texture" },
+    "source": { "const": "src/textures/VideoTexture.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new video texture.",
+      "properties": {
+        "video": {
+          "type": "object",
+          "description": "The video element to use as a data source for the texture."
+        },
+        "mapping": {
+          "type": "number",
+          "description": "The texture mapping.",
+          "default": "Texture.DEFAULT_MAPPING"
+        },
+        "wrapS": {
+          "type": "number",
+          "description": "The wrapS value.",
+          "default": "ClampToEdgeWrapping"
+        },
+        "wrapT": {
+          "type": "number",
+          "description": "The wrapT value.",
+          "default": "ClampToEdgeWrapping"
+        },
+        "magFilter": {
+          "type": "number",
+          "description": "The mag filter value.",
+          "default": "LinearFilter"
+        },
+        "minFilter": {
+          "type": "number",
+          "description": "The min filter value.",
+          "default": "LinearFilter"
+        },
+        "format": {
+          "type": "number",
+          "description": "The texture format.",
+          "default": "RGBAFormat"
+        },
+        "type": {
+          "type": "number",
+          "description": "The texture type.",
+          "default": "UnsignedByteType"
+        },
+        "anisotropy": {
+          "type": "number",
+          "description": "The anisotropy value.",
+          "default": "Texture.DEFAULT_ANISOTROPY"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "generateMipmaps": {
+          "type": "boolean",
+          "description": "Whether to generate mipmaps (if possible) for a texture. Overwritten and set to false by default.",
+          "default": false
+        },
+        "isVideoTexture": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "update": {
+          "type": "object",
+          "description": "This method is called automatically by the renderer and sets Texture#needsUpdate to true every time a new frame is available. Only relevant if requestVideoFrameCallback is not supported in the browser."
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

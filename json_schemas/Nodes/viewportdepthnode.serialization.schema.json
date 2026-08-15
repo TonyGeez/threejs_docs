@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ViewportDepthNode.serialization.schema.json",
+  "title": "ViewportDepthNode (Serialization)",
+  "description": "JSON serialization format produced by ViewportDepthNode.toJSON().",
+  "type": "object",
+  "required": ["scope"],
+  "properties": {
+    "scope": { "type": "string", "description": "The node behaves differently depending on which scope is selected." },
+    "valueNode": { "type": "object", "description": "Can be used to define a custom depth value. The property is ignored in the ViewportDepthNode.DEPTH scope.", "default": null }
+  },
+  "$defs": {}
+}

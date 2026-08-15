@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ShadowMaskModel.serialization.schema.json",
+  "title": "ShadowMaskModel (Serialization)",
+  "description": "JSON serialization format produced by ShadowMaskModel.toJSON().",
+  "type": "object",
+  "required": ["shadowMaskNode"],
+  "properties": {
+    "shadowMaskNode": { "type": "object", "description": "The shadow mask node." }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/OperatorNode.serialization.schema.json",
+  "title": "OperatorNode (Serialization)",
+  "description": "JSON serialization format produced by OperatorNode.toJSON().",
+  "type": "object",
+  "required": ["op"],
+  "properties": {
+    "op": { "type": "string", "description": "The operator." },
+    "aNode": { "type": "object", "description": "The first input." },
+    "bNode": { "type": "object", "description": "The second input." }
+  },
+  "$defs": {}
+}

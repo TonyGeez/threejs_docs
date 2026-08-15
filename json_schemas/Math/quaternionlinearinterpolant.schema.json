@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/QuaternionLinearInterpolant.schema.json",
+  "title": "QuaternionLinearInterpolant",
+  "description": "Spherical linear unit quaternion interpolant.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "QuaternionLinearInterpolant" },
+    "extends": { "const": "Interpolant" },
+    "source": { "const": "src/math/interpolants/QuaternionLinearInterpolant.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new SLERP interpolant.",
+      "properties": {
+        "parameterPositions": { "type": "array", "description": "The parameter positions hold the interpolation factors." },
+        "sampleValues": { "type": "array", "description": "The sample values." },
+        "sampleSize": { "type": "number", "description": "The sample size" },
+        "resultBuffer": { "type": "array", "description": "The result buffer." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

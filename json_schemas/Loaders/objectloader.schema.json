@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/ObjectLoader.schema.json",
+  "title": "ObjectLoader",
+  "description": "A loader for loading a JSON resource in the JSON Object/Scene format. The files are internally loaded via FileLoader.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ObjectLoader" },
+    "extends": { "const": "Loader" },
+    "source": { "const": "src/loaders/ObjectLoader.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new object loader.",
+      "properties": {
+        "manager": { "type": "object", "description": "The loading manager." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "load": {
+          "type": "object",
+          "description": "Starts loading from the given URL and pass the loaded 3D object to the onLoad() callback.",
+          "properties": {
+            "url": { "type": "string", "description": "The path/URL of the file to be loaded. This can also be a data URI." },
+            "onLoad": { "type": "object", "description": "Executed when the loading process has been finished." },
+            "onProgress": { "type": "object", "description": "Executed while the loading is in progress." },
+            "onError": { "type": "object", "description": "Executed when errors occur." }
+          }
+        },
+        "loadAsync": {
+          "type": "object",
+          "description": "Async version of ObjectLoader#load.",
+          "properties": {
+            "url": { "type": "string", "description": "The path/URL of the file to be loaded. This can also be a data URI." },
+            "onProgress": { "type": "object", "description": "Executed while the loading is in progress." }
+          }
+        },
+        "parse": {
+          "type": "object",
+          "description": "Parses the given JSON. This is used internally by ObjectLoader#load but can also be used directly to parse a previously loaded JSON structure.",
+          "properties": {
+            "json": { "type": "object", "description": "The serialized 3D object." },
+            "onLoad": { "type": "object", "description": "Executed when all resources (e.g. textures) have been fully loaded." },
+            "returns": { "type": "object" }
+          }
+        },
+        "parseAsync": {
+          "type": "object",
+          "description": "Async version of ObjectLoader#parse.",
+          "properties": {
+            "json": { "type": "object", "description": "The serialized 3D object." },
+            "returns": { "type": "object" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

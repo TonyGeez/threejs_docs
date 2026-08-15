@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/CatmullRomCurve3.serialization.schema.json",
+  "title": "CatmullRomCurve3 (Serialization)",
+  "description": "JSON serialization format produced by CatmullRomCurve3.toJSON().",
+  "type": "object",
+  "required": ["type", "points", "closed", "curveType", "tension"],
+  "properties": {
+    "type": { "type": "string", "description": "The type property is used for detecting the object type in context of serialization/deserialization." },
+    "points": { "type": "array", "description": "An array of 3D points defining the curve.", "items": { "$ref": "#/$defs/Vector3" } },
+    "closed": { "type": "boolean", "description": "Whether the curve is closed or not." },
+    "curveType": { "type": "string", "description": "The curve type." },
+    "tension": { "type": "number", "description": "Tension of the curve." }
+  },
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "description": "A 3D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Materials/MeshBasicNodeMaterial.schema.json",
+  "title": "MeshBasicNodeMaterial",
+  "description": "Node material version of MeshBasicMaterial.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "MeshBasicNodeMaterial" },
+    "extends": { "const": "NodeMaterial" },
+    "source": { "const": "src/materials/nodes/MeshBasicNodeMaterial.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new mesh basic node material.",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "The configuration parameter."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isMeshBasicNodeMaterial": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "lights": {
+          "type": "boolean",
+          "description": "Although the basic material is by definition unlit, we set this property to true since we use a lighting model to compute the outgoing light of the fragment shader.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "setupEnvironment": {
+          "type": "object",
+          "description": "Overwritten since this type of material uses BasicEnvironmentNode to implement the default environment mapping.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "setupLightMap": {
+          "type": "object",
+          "description": "This method must be overwritten since light maps are evaluated with a special scaling factor for basic materials.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "setupLightingModel": {
+          "type": "object",
+          "description": "Setups the lighting model."
+        },
+        "setupNormal": {
+          "type": "object",
+          "description": "Basic materials are not affected by normal and bump maps so we return by default normalViewGeometry."
+        },
+        "setupOutgoingLight": {
+          "type": "object",
+          "description": "The material overwrites this method because lights is set to true but we still want to return the diffuse color as the outgoing light."
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

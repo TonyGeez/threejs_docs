@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/FlipNode.serialization.schema.json",
+  "title": "FlipNode (Serialization)",
+  "description": "JSON serialization format produced by FlipNode.toJSON().",
+  "type": "object",
+  "required": ["uuid"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the node." },
+    "sourceNode": { "type": "object", "description": "The node which component(s) should be flipped." },
+    "components": { "type": "string", "description": "The components that should be flipped e.g. 'x' or 'xy'." }
+  },
+  "$defs": {}
+}

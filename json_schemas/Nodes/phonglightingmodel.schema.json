@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PhongLightingModel.schema.json",
+  "title": "PhongLightingModel",
+  "description": "Represents the lighting model for a phong material. Used in MeshPhongNodeMaterial.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PhongLightingModel" },
+    "extends": { "const": "BasicLightingModel" },
+    "source": { "const": "src/nodes/functions/PhongLightingModel.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new phong lighting model.",
+      "properties": {
+        "specular": { "type": "boolean", "description": "Whether specular is supported or not.", "default": true }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "specular": { "type": "boolean", "description": "Whether specular is supported or not. Set this to false if you are looking for a Lambert-like material meaning a material for non-shiny surfaces, without specular highlights.", "default": true }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "direct": {
+          "type": "object",
+          "description": "Implements the direct lighting. The specular portion is optional an can be controlled with the PhongLightingModel#specular flag.",
+          "properties": {
+            "lightData": { "type": "object", "description": "The light data." }
+          }
+        },
+        "indirect": {
+          "type": "object",
+          "description": "Implements the indirect lighting.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

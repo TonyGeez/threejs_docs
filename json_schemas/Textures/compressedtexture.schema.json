@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Textures/CompressedTexture.schema.json",
+  "title": "CompressedTexture",
+  "description": "Creates a texture based on data in compressed form.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "CompressedTexture" },
+    "extends": { "const": "Texture" },
+    "source": { "const": "src/textures/CompressedTexture.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new compressed texture.",
+      "properties": {
+        "mipmaps": {
+          "type": "array",
+          "description": "This array holds for all mipmaps (including the bases mip) the data and dimensions."
+        },
+        "width": {
+          "type": "number",
+          "description": "The width of the texture."
+        },
+        "height": {
+          "type": "number",
+          "description": "The height of the texture."
+        },
+        "format": {
+          "type": "number",
+          "description": "The texture format.",
+          "default": "RGBAFormat"
+        },
+        "type": {
+          "type": "number",
+          "description": "The texture type.",
+          "default": "UnsignedByteType"
+        },
+        "mapping": {
+          "type": "number",
+          "description": "The texture mapping.",
+          "default": "Texture.DEFAULT_MAPPING"
+        },
+        "wrapS": {
+          "type": "number",
+          "description": "The wrapS value.",
+          "default": "ClampToEdgeWrapping"
+        },
+        "wrapT": {
+          "type": "number",
+          "description": "The wrapT value.",
+          "default": "ClampToEdgeWrapping"
+        },
+        "magFilter": {
+          "type": "number",
+          "description": "The mag filter value.",
+          "default": "LinearFilter"
+        },
+        "minFilter": {
+          "type": "number",
+          "description": "The min filter value.",
+          "default": "LinearMipmapLinearFilter"
+        },
+        "anisotropy": {
+          "type": "number",
+          "description": "The anisotropy value.",
+          "default": "Texture.DEFAULT_ANISOTROPY"
+        },
+        "colorSpace": {
+          "type": "string",
+          "description": "The color space.",
+          "default": "NoColorSpace"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "flipY": {
+          "type": "boolean",
+          "description": "If set to true, the texture is flipped along the vertical axis when uploaded to the GPU. Overwritten and set to false by default since it is not possible to flip compressed textures.",
+          "default": false
+        },
+        "generateMipmaps": {
+          "type": "boolean",
+          "description": "Whether to generate mipmaps (if possible) for a texture. Overwritten and set to false by default since it is not possible to generate mipmaps for compressed data. Mipmaps must be embedded in the compressed texture file.",
+          "default": false
+        },
+        "image": {
+          "type": "object",
+          "description": "The image property of a compressed texture just defines its dimensions."
+        },
+        "isCompressedTexture": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "mipmaps": {
+          "type": "array",
+          "description": "This array holds for all mipmaps (including the bases mip) the data and dimensions."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

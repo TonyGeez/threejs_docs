@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/Controls.schema.json",
+  "title": "Controls",
+  "description": "Abstract base class for controls.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Controls" },
+    "extends": { "const": "EventDispatcher" },
+    "source": { "const": "src/extras/Controls.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new controls instance.",
+      "properties": {
+        "object": { "type": "object", "description": "The object that is managed by the controls." },
+        "domElement": { "type": "object", "description": "The HTML element used for event listeners.", "default": null }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "domElement": { "type": "object", "description": "The HTML element used for event listeners.", "default": null },
+        "enabled": { "type": "boolean", "description": "Whether the controls responds to user input or not.", "default": true },
+        "keys": { "type": "object", "description": "This object defines the keyboard input of the controls." },
+        "mouseButtons": { "type": "object", "description": "This object defines what type of actions are assigned to the available mouse buttons. It depends on the control implementation what kind of mouse buttons and actions are supported." },
+        "object": { "type": "object", "description": "The object that is managed by the controls." },
+        "state": { "type": "number", "description": "The internal state of the controls.", "default": -1 },
+        "touches": { "type": "object", "description": "This object defines what type of actions are assigned to what kind of touch interaction. It depends on the control implementation what kind of touch interaction and actions are supported." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "connect": {
+          "type": "object",
+          "description": "Connects the controls to the DOM. This method has so called \"side effects\" since it adds the module's event listeners to the DOM.",
+          "properties": {
+            "domElement": { "type": "object", "description": "The DOM element to connect to." }
+          }
+        },
+        "disconnect": {
+          "type": "object",
+          "description": "Disconnects the controls from the DOM."
+        },
+        "dispose": {
+          "type": "object",
+          "description": "Call this method if you no longer want use to the controls. It frees all internal resources and removes all event listeners."
+        },
+        "update": {
+          "type": "object",
+          "description": "Controls should implement this method if they have to update their internal state per simulation step.",
+          "properties": {
+            "delta": { "type": "number", "description": "The time delta in seconds." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

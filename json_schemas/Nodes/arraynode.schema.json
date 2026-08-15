@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ArrayNode.schema.json",
+  "title": "ArrayNode",
+  "description": "ArrayNode represents a collection of nodes, typically created using the array function.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ArrayNode" },
+    "extends": { "const": "TempNode" },
+    "source": { "const": "src/nodes/core/ArrayNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new array node.",
+      "properties": {
+        "nodeType": {
+          "type": "string",
+          "description": "The data type of the elements."
+        },
+        "count": {
+          "type": "number",
+          "description": "Size of the array."
+        },
+        "values": {
+          "type": "array",
+          "description": "Array default values.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "number",
+          "description": "Array size."
+        },
+        "isArrayNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "values": {
+          "type": "array",
+          "description": "Array default values."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "build": {
+          "type": "object",
+          "description": "This method builds the output node and returns the resulting array as a shader string.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getElementLength": {
+          "type": "object",
+          "description": "Returns the number of elements in the node array.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getElementType": {
+          "type": "object",
+          "description": "Returns the node's type.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getNodeType": {
+          "type": "object",
+          "description": "Returns the node's type.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

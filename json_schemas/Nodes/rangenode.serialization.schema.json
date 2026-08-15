@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/RangeNode.serialization.schema.json",
+  "title": "RangeNode (Serialization)",
+  "description": "JSON serialization format produced by RangeNode.toJSON().",
+  "type": "object",
+  "required": ["minNode", "maxNode"],
+  "properties": {
+    "minNode": { "type": "object", "description": "A node defining the lower bound of the range." },
+    "maxNode": { "type": "object", "description": "A node defining the upper bound of the range." }
+  },
+  "$defs": {}
+}

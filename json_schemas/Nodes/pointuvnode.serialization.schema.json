@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PointUVNode.serialization.schema.json",
+  "title": "PointUVNode (Serialization)",
+  "description": "JSON serialization format produced by PointUVNode.toJSON().",
+  "type": "object",
+  "properties": {},
+  "$defs": {}
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/NodeBuilder.serialization.schema.json",
+  "title": "NodeBuilder (Serialization)",
+  "description": "JSON serialization format produced by NodeBuilder.toJSON().",
+  "type": "object",
+  "required": [],
+  "properties": {
+    "object": { "type": "object", "description": "The 3D object." },
+    "material": { "type": "object", "description": "The material of the 3D object." },
+    "geometry": { "type": "object", "description": "The geometry of the 3D object." },
+    "shaderStage": { "type": "string", "description": "The current shader stage." }
+  },
+  "$defs": {}
+}

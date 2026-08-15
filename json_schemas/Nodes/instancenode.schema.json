@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/InstanceNode.schema.json",
+  "title": "InstanceNode",
+  "description": "This node implements the vertex shader logic which is required when rendering 3D objects via instancing. The code makes sure vertex positions, normals and colors can be modified via instanced data.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "InstanceNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/accessors/InstanceNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new instance node.",
+      "properties": {
+        "count": {
+          "type": "number",
+          "description": "The number of instances."
+        },
+        "instanceMatrix": {
+          "type": "object",
+          "description": "Instanced buffer attribute representing the instance transformations."
+        },
+        "instanceColor": {
+          "type": "object",
+          "description": "Instanced buffer attribute representing the instance colors.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "instanceMatrixNode": {
+          "type": "object",
+          "description": "A reference to a buffer that is used by instanceMatrixNode."
+        },
+        "instanceColorNode": {
+          "type": "object",
+          "description": "A reference to a buffer that is used by instanceColorNode."
+        },
+        "count": {
+          "type": "number",
+          "description": "The number of instances."
+        },
+        "instanceColor": {
+          "type": "object",
+          "description": "Instanced buffer attribute representing the color of instances."
+        },
+        "instanceColorNode": {
+          "type": "object",
+          "description": "The node that represents the instance color data.",
+          "default": null
+        },
+        "instanceMatrix": {
+          "type": "object",
+          "description": "Instanced buffer attribute representing the transformation of instances."
+        },
+        "instanceMatrixNode": {
+          "type": "object",
+          "description": "The node that represents the instance matrix data."
+        },
+        "updateType": {
+          "type": "string",
+          "description": "The update type is set to frame since an update of instanced buffer data must be checked per frame.",
+          "default": "frame"
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "setup": {
+          "type": "object",
+          "description": "Setups the internal buffers and nodes and assigns the transformed vertex data to predefined node variables for accumulation. That follows the same patterns like with morph and skinning nodes.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "update": {
+          "type": "object",
+          "description": "Checks if the internal buffers required an update.",
+          "properties": {
+            "frame": { "type": "object", "description": "The current node frame." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

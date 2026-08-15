@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ScriptableValueNode.serialization.schema.json",
+  "title": "ScriptableValueNode (Serialization)",
+  "description": "JSON serialization format produced by ScriptableValueNode.toJSON().",
+  "type": "object",
+  "required": ["value"],
+  "properties": {
+    "value": { "type": "object", "description": "The node's value." },
+    "inputType": { "type": "string", "description": "If this node represents an input, this property represents the input type." },
+    "outputType": { "type": "string", "description": "If this node represents an output, this property represents the output type." }
+  },
+  "$defs": {}
+}

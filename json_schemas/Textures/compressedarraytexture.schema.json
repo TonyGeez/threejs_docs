@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Textures/CompressedArrayTexture.schema.json",
+  "title": "CompressedArrayTexture",
+  "description": "Creates a texture 2D array based on data in compressed form.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "CompressedArrayTexture" },
+    "extends": { "const": "CompressedTexture" },
+    "source": { "const": "src/textures/CompressedArrayTexture.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new compressed array texture.",
+      "properties": {
+        "mipmaps": {
+          "type": "array",
+          "description": "This array holds for all mipmaps (including the bases mip) the data and dimensions."
+        },
+        "width": {
+          "type": "number",
+          "description": "The width of the texture."
+        },
+        "height": {
+          "type": "number",
+          "description": "The height of the texture."
+        },
+        "depth": {
+          "type": "number",
+          "description": "The depth of the texture."
+        },
+        "format": {
+          "type": "number",
+          "description": "The min filter value.",
+          "default": "RGBAFormat"
+        },
+        "type": {
+          "type": "number",
+          "description": "The min filter value.",
+          "default": "UnsignedByteType"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "image": {
+          "type": "object",
+          "description": "The image property of a compressed texture just defines its dimensions."
+        },
+        "isCompressedArrayTexture": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "layerUpdates": {
+          "type": "array",
+          "description": "A set of all layers which need to be updated in the texture."
+        },
+        "wrapR": {
+          "type": "number",
+          "description": "This defines how the texture is wrapped in the depth and corresponds to W in UVW mapping.",
+          "default": "ClampToEdgeWrapping"
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "addLayerUpdate": {
+          "type": "object",
+          "description": "Describes that a specific layer of the texture needs to be updated. Normally when Texture#needsUpdate is set to true, the entire compressed texture array is sent to the GPU. Marking specific layers will only transmit subsets of all mipmaps associated with a specific depth in the array which is often much more performant.",
+          "properties": {
+            "layerIndex": { "type": "number", "description": "The layer index that should be updated." }
+          }
+        },
+        "clearLayerUpdates": {
+          "type": "object",
+          "description": "Resets the layer updates registry."
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

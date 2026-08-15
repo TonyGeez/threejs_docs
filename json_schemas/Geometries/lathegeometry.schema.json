@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Geometries/LatheGeometry.schema.json",
+  "title": "LatheGeometry",
+  "description": "Creates meshes with axial symmetry like vases. The lathe rotates around the Y axis.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "LatheGeometry" },
+    "extends": { "const": "BufferGeometry" },
+    "source": { "const": "src/geometries/LatheGeometry.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new lathe geometry.",
+      "properties": {
+        "points": {
+          "type": "array",
+          "description": "An array of points in 2D space. The x-coordinate of each point must be greater than zero.",
+          "items": { "$ref": "#/$defs/Vector2" }
+        },
+        "segments": {
+          "type": "number",
+          "description": "The number of circumference segments to generate.",
+          "default": 12
+        },
+        "phiStart": {
+          "type": "number",
+          "description": "The starting angle in radians.",
+          "default": 0
+        },
+        "phiLength": {
+          "type": "number",
+          "description": "The radian (0 to 2PI) range of the lathed section 2PI is a closed lathe, less than 2PI is a portion.",
+          "default": "Math.PI*2"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "Holds the constructor parameters that have been used to generate the geometry. Any modification after instantiation does not change the geometry."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "fromJSON": {
+          "type": "object",
+          "description": "Factory method for creating an instance of this class from the given JSON object.",
+          "properties": {
+            "data": { "type": "object", "description": "A JSON object representing the serialized geometry." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Vector2": {
+      "type": "object",
+      "description": "A point in 2D space.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Materials/LineBasicNodeMaterial.schema.json",
+  "title": "LineBasicNodeMaterial",
+  "description": "Node material version of LineBasicMaterial.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "LineBasicNodeMaterial" },
+    "extends": { "const": "NodeMaterial" },
+    "source": { "const": "src/materials/nodes/LineBasicNodeMaterial.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new line basic node material.",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "The configuration parameter."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isLineBasicNodeMaterial": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

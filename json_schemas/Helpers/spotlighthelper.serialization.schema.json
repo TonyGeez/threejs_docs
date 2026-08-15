@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Helpers/SpotLightHelper.serialization.schema.json",
+  "title": "SpotLightHelper (Serialization)",
+  "description": "JSON serialization format produced by SpotLightHelper.toJSON().",
+  "type": "object",
+  "required": ["uuid"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the spot light helper." },
+    "name": { "type": "string", "description": "The name of the spot light helper." }
+  },
+  "$defs": {}
+}

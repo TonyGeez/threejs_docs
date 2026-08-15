@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Animation/VectorKeyframeTrack.serialization.schema.json",
+  "title": "VectorKeyframeTrack (Serialization)",
+  "description": "JSON serialization format produced by VectorKeyframeTrack.toJSON().",
+  "type": "object",
+  "required": ["name", "times", "values", "type"],
+  "properties": {
+    "name": { "type": "string", "description": "The keyframe track's name." },
+    "times": { "type": "array", "items": { "type": "number" }, "description": "A list of keyframe times." },
+    "values": { "type": "array", "items": { "type": "number" }, "description": "A list of keyframe values." },
+    "type": { "type": "string", "description": "The value type name.", "default": "vector" },
+    "interpolation": { "type": "string", "description": "The interpolation type." }
+  }
+}

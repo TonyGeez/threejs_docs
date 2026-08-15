@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/OutputStructNode.schema.json",
+  "title": "OutputStructNode",
+  "description": "This node can be used to define multiple outputs in a shader programs.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "OutputStructNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/core/OutputStructNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new output struct node. The constructor can be invoked with an arbitrary number of nodes representing the members.",
+      "properties": {
+        "members": { "type": "array", "description": "A parameter list of nodes." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isOutputStructNode": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "members": { "type": "array", "description": "An array of nodes which defines the output." }
+      }
+    }
+  },
+  "$defs": {}
+}

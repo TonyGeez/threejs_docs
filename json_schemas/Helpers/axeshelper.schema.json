@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Helpers/AxesHelper.schema.json",
+  "title": "AxesHelper",
+  "description": "An axis object to visualize the 3 axes in a simple way. The X axis is red. The Y axis is green. The Z axis is blue.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "AxesHelper" },
+    "extends": { "const": "LineSegments" },
+    "source": { "const": "src/helpers/AxesHelper.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new axes helper.",
+      "properties": {
+        "size": {
+          "type": "number",
+          "description": "Size of the lines representing the axes.",
+          "default": 1
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "dispose": {
+          "type": "object",
+          "description": "Frees the GPU-related resources allocated by this instance. Call this method whenever this instance is no longer used in your app."
+        },
+        "setColors": {
+          "type": "object",
+          "description": "Defines the colors of the axes helper.",
+          "properties": {
+            "xAxisColor": { "type": "number", "description": "The color for the x axis." },
+            "yAxisColor": { "type": "number", "description": "The color for the y axis." },
+            "zAxisColor": { "type": "number", "description": "The color for the z axis." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

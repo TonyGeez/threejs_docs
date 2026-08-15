@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/VertexColorNode.schema.json",
+  "title": "VertexColorNode",
+  "description": "An attribute node for representing vertex colors.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "VertexColorNode" },
+    "extends": { "const": "AttributeNode" },
+    "source": { "const": "src/nodes/accessors/VertexColorNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new vertex color node.",
+      "properties": {
+        "index": {
+          "type": "number",
+          "description": "The attribute index."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "number",
+          "description": "The attribute index to enable more than one sets of vertex colors.",
+          "default": 0
+        },
+        "isVertexColorNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getAttributeName": {
+          "type": "object",
+          "description": "Overwrites the default implementation by honoring the attribute index.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

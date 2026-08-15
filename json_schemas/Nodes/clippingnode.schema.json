@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ClippingNode.schema.json",
+  "title": "ClippingNode",
+  "description": "This node is used in NodeMaterial to setup the clipping which can happen hardware-accelerated (if supported) and optionally use alpha-to-coverage for anti-aliasing clipped edges.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ClippingNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/accessors/ClippingNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new clipping node.",
+      "properties": {
+        "scope": {
+          "type": "string",
+          "description": "The node's scope. Similar to other nodes, the selected scope influences the behavior of the node and what type of code is generated.",
+          "default": "default"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "type": "string",
+          "description": "The node's scope. Similar to other nodes, the selected scope influences the behavior of the node and what type of code is generated."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "setup": {
+          "type": "object",
+          "description": "Setups the node depending on the selected scope.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "setupAlphaToCoverage": {
+          "type": "object",
+          "description": "Setups alpha to coverage.",
+          "properties": {
+            "intersectionPlanes": { "type": "array", "description": "The intersection planes." },
+            "unionPlanes": { "type": "array", "description": "The union planes." }
+          }
+        },
+        "setupDefault": {
+          "type": "object",
+          "description": "Setups the default clipping.",
+          "properties": {
+            "intersectionPlanes": { "type": "array", "description": "The intersection planes." },
+            "unionPlanes": { "type": "array", "description": "The union planes." }
+          }
+        },
+        "setupHardware": {
+          "type": "object",
+          "description": "Setups hardware clipping.",
+          "properties": {
+            "unionPlanes": { "type": "array", "description": "The union planes." },
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/VelocityNode.serialization.schema.json",
+  "title": "VelocityNode (Serialization)",
+  "description": "JSON serialization format produced by VelocityNode.toJSON().",
+  "type": "object",
+  "required": [],
+  "properties": {
+    "previousViewMatrix": { "type": "object", "description": "Uniform node representing the previous view matrix.", "default": null },
+    "previousModelWorldMatrix": { "type": "object", "description": "Uniform node representing the previous model matrix in world space.", "default": null },
+    "previousProjectionMatrix": { "type": "object", "description": "Uniform node representing the previous projection matrix.", "default": null },
+    "projectionMatrix": { "type": "object", "description": "The current projection matrix.", "default": null }
+  },
+  "$defs": {}
+}

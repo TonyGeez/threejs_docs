@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/CubicBezierCurve3.serialization.schema.json",
+  "title": "CubicBezierCurve3 (Serialization)",
+  "description": "JSON serialization format produced by CubicBezierCurve3.toJSON().",
+  "type": "object",
+  "required": ["type", "v0", "v1", "v2", "v3"],
+  "properties": {
+    "type": { "type": "string", "description": "The type property is used for detecting the object type in context of serialization/deserialization." },
+    "v0": { "$ref": "#/$defs/Vector3", "description": "The start point." },
+    "v1": { "$ref": "#/$defs/Vector3", "description": "The first control point." },
+    "v2": { "$ref": "#/$defs/Vector3", "description": "The second control point." },
+    "v3": { "$ref": "#/$defs/Vector3", "description": "The end point." }
+  },
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "description": "A 3D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    }
+  }
+}

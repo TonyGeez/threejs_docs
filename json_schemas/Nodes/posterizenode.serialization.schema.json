@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PosterizeNode.serialization.schema.json",
+  "title": "PosterizeNode (Serialization)",
+  "description": "JSON serialization format produced by PosterizeNode.toJSON().",
+  "type": "object",
+  "required": ["sourceNode", "stepsNode"],
+  "properties": {
+    "sourceNode": { "type": "object", "description": "The input color." },
+    "stepsNode": { "type": "object", "description": "Controls the intensity of the posterization effect. A lower number results in a more blocky appearance." }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/UniformNode.schema.json",
+  "title": "UniformNode",
+  "description": "Class for representing a uniform.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "UniformNode" },
+    "extends": { "const": "InputNode" },
+    "source": { "const": "src/nodes/core/UniformNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new uniform node.",
+      "properties": {
+        "value": {
+          "type": "object",
+          "description": "The value of this node. Usually a JS primitive or three.js object (vector, matrix, color, texture)."
+        },
+        "nodeType": {
+          "type": "string",
+          "description": "The node type. If no explicit type is defined, the node tries to derive the type from its value.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "groupNode": {
+          "type": "object",
+          "description": "The uniform group of this uniform. By default, uniforms are managed per object but they might belong to a shared group which is updated per frame or render call."
+        },
+        "isUniformNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "name": {
+          "type": "string",
+          "description": "The name or label of the uniform.",
+          "default": ""
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getGroupNode": {
+          "type": "object",
+          "description": "Returns the UniformNode#groupNode."
+        },
+        "getUniformHash": {
+          "type": "object",
+          "description": "By default, this method returns the result of Node#getHash but derived classes might overwrite this method with a different implementation.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "label": {
+          "type": "object",
+          "description": "Sets the UniformNode#name property.",
+          "properties": {
+            "name": { "type": "string", "description": "The name of the uniform." }
+          }
+        },
+        "setGroup": {
+          "type": "object",
+          "description": "Sets the UniformNode#groupNode property.",
+          "properties": {
+            "groupNode": { "type": "object", "description": "The uniform group." }
+          }
+        },
+        "setName": {
+          "type": "object",
+          "description": "Sets the UniformNode#name property.",
+          "properties": {
+            "name": { "type": "string", "description": "The name of the uniform." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

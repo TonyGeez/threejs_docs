@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/LightingModel.schema.json",
+  "title": "LightingModel",
+  "description": "Abstract class for implementing lighting models. The module defines multiple methods that concrete lighting models can implement. These methods are executed at different points during the light evaluation process.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "LightingModel" },
+    "extends": { "const": null },
+    "source": { "const": "src/nodes/core/LightingModel.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new lighting model.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "ambientOcclusion": {
+          "type": "object",
+          "description": "This method is intended for implementing the ambient occlusion term. Unlike other methods, this method must be called manually by the lighting model in its indirect term.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "direct": {
+          "type": "object",
+          "description": "This method is intended for implementing the direct light term and executed during the build process of directional, point and spot light nodes.",
+          "properties": {
+            "lightData": { "type": "object", "description": "The light data." },
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "directRectArea": {
+          "type": "object",
+          "description": "This method is intended for implementing the direct light term for rect area light nodes.",
+          "properties": {
+            "lightData": { "type": "object", "description": "The light data." },
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "finish": {
+          "type": "object",
+          "description": "This method is intended for executing final tasks like final updates to the outgoing light.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "indirect": {
+          "type": "object",
+          "description": "This method is intended for implementing the indirect light term.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "start": {
+          "type": "object",
+          "description": "This method is intended for setting up lighting model and context data which are later used in the evaluation process.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

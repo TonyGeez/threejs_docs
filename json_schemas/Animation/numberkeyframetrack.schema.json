@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Animation/NumberKeyframeTrack.schema.json",
+  "title": "NumberKeyframeTrack",
+  "description": "A track for numeric keyframe values.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "NumberKeyframeTrack" },
+    "extends": { "const": "KeyframeTrack" },
+    "source": { "const": "src/animation/tracks/NumberKeyframeTrack.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new number keyframe track.",
+      "properties": {
+        "name": { "type": "string", "description": "The keyframe track's name." },
+        "times": { "type": "array", "description": "A list of keyframe times.", "items": { "type": "number" } },
+        "values": { "type": "array", "description": "A list of keyframe values.", "items": { "type": "number" } },
+        "interpolation": { "type": "string", "description": "The interpolation type." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "ValueTypeName": {
+          "type": "string",
+          "description": "The value type name.",
+          "default": "number"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Triangle.schema.json",
+  "title": "Triangle",
+  "description": "A geometric triangle as defined by three vectors representing its three corners.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Triangle" },
+    "extends": { "const": null },
+    "source": { "const": "src/math/Triangle.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new triangle.",
+      "properties": {
+        "a": { "$ref": "#/$defs/Vector3", "description": "The first corner of the triangle.", "default": "(0,0,0)" },
+        "b": { "$ref": "#/$defs/Vector3", "description": "The second corner of the triangle.", "default": "(0,0,0)" },
+        "c": { "$ref": "#/$defs/Vector3", "description": "The third corner of the triangle.", "default": "(0,0,0)" }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "a": {
+          "$ref": "#/$defs/Vector3",
+          "description": "The first corner of the triangle."
+        },
+        "b": {
+          "$ref": "#/$defs/Vector3",
+          "description": "The second corner of the triangle."
+        },
+        "c": {
+          "$ref": "#/$defs/Vector3",
+          "description": "The third corner of the triangle."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "clone": {
+          "type": "object",
+          "description": "Returns a new triangle with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "closestPointToPoint": {
+          "type": "object",
+          "description": "Returns the closest point on the triangle to the given point.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "The point to compute the closest point for." },
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "containsPoint": {
+          "type": "object",
+          "description": "Returns true if the given point, when projected onto the plane of the triangle, lies within the triangle.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "The point in 3D space to test." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the values of the given triangle to this instance.",
+          "properties": {
+            "triangle": { "$ref": "#", "description": "The triangle to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "equals": {
+          "type": "object",
+          "description": "Returns true if this triangle is equal with the given one.",
+          "properties": {
+            "triangle": { "$ref": "#", "description": "The triangle to test for equality." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "getArea": {
+          "type": "object",
+          "description": "Computes the area of the triangle.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "getBarycoord": {
+          "type": "object",
+          "description": "Computes a barycentric coordinates from the given vector. Returns null if the triangle is degenerate.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "A point in 3D space." },
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "getInterpolation": {
+          "type": "object",
+          "description": "Computes the value barycentrically interpolated for the given point on the triangle. Returns null if the triangle is degenerate.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "Position of interpolated point." },
+            "v1": { "type": "number", "description": "Value to interpolate of first vertex." },
+            "v2": { "type": "number", "description": "Value to interpolate of second vertex." },
+            "v3": { "type": "number", "description": "Value to interpolate of third vertex." },
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "getMidpoint": {
+          "type": "object",
+          "description": "Computes the midpoint of the triangle.",
+          "properties": {
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "getNormal": {
+          "type": "object",
+          "description": "Computes the normal of the triangle.",
+          "properties": {
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "getPlane": {
+          "type": "object",
+          "description": "Computes a plane the triangle lies within.",
+          "properties": {
+            "target": { "$ref": "#/$defs/Plane", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Plane" }
+          }
+        },
+        "intersectsBox": {
+          "type": "object",
+          "description": "Returns true if this triangle intersects with the given box.",
+          "properties": {
+            "box": { "$ref": "#/$defs/Box3", "description": "The box to intersect." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "isFrontFacing": {
+          "type": "object",
+          "description": "Returns true if the triangle is oriented towards the given direction.",
+          "properties": {
+            "direction": { "$ref": "#/$defs/Vector3", "description": "The (normalized) direction vector." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "set": {
+          "type": "object",
+          "description": "Sets the triangle's vertices by copying the given values.",
+          "properties": {
+            "a": { "$ref": "#/$defs/Vector3", "description": "The first corner of the triangle." },
+            "b": { "$ref": "#/$defs/Vector3", "description": "The second corner of the triangle." },
+            "c": { "$ref": "#/$defs/Vector3", "description": "The third corner of the triangle." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromAttributeAndIndices": {
+          "type": "object",
+          "description": "Sets the triangle's vertices by copying the given attribute values.",
+          "properties": {
+            "attribute": { "type": "object", "description": "A buffer attribute with 3D points data." },
+            "i0": { "type": "number", "description": "The attribute index representing the first corner of the triangle." },
+            "i1": { "type": "number", "description": "The attribute index representing the second corner of the triangle." },
+            "i2": { "type": "number", "description": "The attribute index representing the third corner of the triangle." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromPointsAndIndices": {
+          "type": "object",
+          "description": "Sets the triangle's vertices by copying the given array values.",
+          "properties": {
+            "points": { "type": "array", "description": "An array with 3D points." },
+            "i0": { "type": "number", "description": "The array index representing the first corner of the triangle." },
+            "i1": { "type": "number", "description": "The array index representing the second corner of the triangle." },
+            "i2": { "type": "number", "description": "The array index representing the third corner of the triangle." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "containsPoint": {
+          "type": "object",
+          "description": "Returns true if the given point, when projected onto the plane of the triangle, lies within the triangle.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "The point in 3D space to test." },
+            "a": { "$ref": "#/$defs/Vector3", "description": "The first corner of the triangle." },
+            "b": { "$ref": "#/$defs/Vector3", "description": "The second corner of the triangle." },
+            "c": { "$ref": "#/$defs/Vector3", "description": "The third corner of the triangle." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "getBarycoord": {
+          "type": "object",
+          "description": "Computes a barycentric coordinates from the given vector. Returns null if the triangle is degenerate.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "A point in 3D space." },
+            "a": { "$ref": "#/$defs/Vector3", "description": "The first corner of the triangle." },
+            "b": { "$ref": "#/$defs/Vector3", "description": "The second corner of the triangle." },
+            "c": { "$ref": "#/$defs/Vector3", "description": "The third corner of the triangle." },
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "getInterpolation": {
+          "type": "object",
+          "description": "Computes the value barycentrically interpolated for the given attribute and indices.",
+          "properties": {
+            "attribute": { "type": "object", "description": "The attribute to interpolate." },
+            "i1": { "type": "number", "description": "Index of first vertex." },
+            "i2": { "type": "number", "description": "Index of second vertex." },
+            "i3": { "type": "number", "description": "Index of third vertex." },
+            "barycoord": { "$ref": "#/$defs/Vector3", "description": "The barycoordinate value to use to interpolate." },
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "getInterpolationAt": {
+          "type": "object",
+          "description": "Computes the value barycentrically interpolated for the given point on the triangle. Returns null if the triangle is degenerate.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "Position of interpolated point." },
+            "a": { "$ref": "#/$defs/Vector3", "description": "The first corner of the triangle." },
+            "b": { "$ref": "#/$defs/Vector3", "description": "The second corner of the triangle." },
+            "c": { "$ref": "#/$defs/Vector3", "description": "The third corner of the triangle." },
+            "v1": { "type": "number", "description": "Value to interpolate of first vertex." },
+            "v2": { "type": "number", "description": "Value to interpolate of second vertex." },
+            "v3": { "type": "number", "description": "Value to interpolate of third vertex." },
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "getNormal": {
+          "type": "object",
+          "description": "Computes the normal vector of a triangle.",
+          "properties": {
+            "a": { "$ref": "#/$defs/Vector3", "description": "The first corner of the triangle." },
+            "b": { "$ref": "#/$defs/Vector3", "description": "The second corner of the triangle." },
+            "c": { "$ref": "#/$defs/Vector3", "description": "The third corner of the triangle." },
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "isFrontFacing": {
+          "type": "object",
+          "description": "Returns true if the triangle is oriented towards the given direction.",
+          "properties": {
+            "a": { "$ref": "#/$defs/Vector3", "description": "The first corner of the triangle." },
+            "b": { "$ref": "#/$defs/Vector3", "description": "The second corner of the triangle." },
+            "c": { "$ref": "#/$defs/Vector3", "description": "The third corner of the triangle." },
+            "direction": { "$ref": "#/$defs/Vector3", "description": "The (normalized) direction vector." },
+            "returns": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "description": "A 3D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
+    "Plane": {
+      "type": "object",
+      "description": "A two dimensional surface that extends infinitely in 3D space."
+    },
+    "Box3": {
+      "type": "object",
+      "description": "An axis-aligned bounding box in 3D space."
+    }
+  }
+}

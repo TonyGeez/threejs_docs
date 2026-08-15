@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Objects/LineLoop.schema.json",
+  "title": "LineLoop",
+  "description": "A continuous line. This is nearly the same as Line the only difference is that the last vertex is connected with the first vertex in order to close the line to form a loop.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "LineLoop" },
+    "extends": { "const": "Line" },
+    "source": { "const": "src/objects/LineLoop.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new line loop.",
+      "properties": {
+        "geometry": {
+          "type": "object",
+          "description": "The line geometry."
+        },
+        "material": {
+          "type": "object",
+          "description": "The line material."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isLineLoop": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

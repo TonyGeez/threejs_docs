@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Geometries/IcosahedronGeometry.serialization.schema.json",
+  "title": "IcosahedronGeometry (Serialization)",
+  "description": "JSON serialization format produced by IcosahedronGeometry.toJSON().",
+  "type": "object",
+  "required": ["type", "uuid"],
+  "properties": {
+    "type": { "type": "string", "description": "The class name." },
+    "uuid": { "type": "string", "description": "The UUID of the geometry." },
+    "name": { "type": "string", "description": "The name of the geometry." },
+    "data": {
+      "type": "object",
+      "description": "The serialized geometry data.",
+      "properties": {
+        "radius": { "type": "number", "description": "Radius of the icosahedron." },
+        "detail": { "type": "number", "description": "Setting this to a value greater than 0 adds vertices making it no longer a icosahedron." }
+      }
+    }
+  },
+  "$defs": {}
+}

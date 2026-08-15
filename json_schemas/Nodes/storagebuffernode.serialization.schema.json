@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/StorageBufferNode.serialization.schema.json",
+  "title": "StorageBufferNode (Serialization)",
+  "description": "JSON serialization format produced by StorageBufferNode.toJSON().",
+  "type": "object",
+  "required": ["value", "bufferType", "bufferCount"],
+  "properties": {
+    "value": { "type": "object", "description": "The buffer data." },
+    "bufferType": { "type": "string", "description": "The buffer type (e.g. 'vec3')." },
+    "bufferCount": { "type": "number", "description": "The buffer count." }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Animation/PropertyMixer.serialization.schema.json",
+  "title": "PropertyMixer (Serialization)",
+  "description": "PropertyMixer is an internal class with no documented serialization format.",
+  "type": "object",
+  "properties": {
+    "valueSize": { "type": "number", "description": "The keyframe track value size." }
+  }
+}

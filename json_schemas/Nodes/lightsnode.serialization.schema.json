@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/LightsNode.serialization.schema.json",
+  "title": "LightsNode (Serialization)",
+  "description": "JSON serialization format produced by LightsNode.toJSON().",
+  "type": "object",
+  "required": [],
+  "properties": {
+    "hasLights": { "type": "boolean", "description": "Whether the scene has lights or not." }
+  },
+  "$defs": {}
+}

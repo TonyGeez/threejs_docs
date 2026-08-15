@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Geometries/ShapeGeometry.schema.json",
+  "title": "ShapeGeometry",
+  "description": "Creates an one-sided polygonal geometry from one or more path shapes.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ShapeGeometry" },
+    "extends": { "const": "BufferGeometry" },
+    "source": { "const": "src/geometries/ShapeGeometry.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new shape geometry.",
+      "properties": {
+        "shapes": {
+          "$ref": "#/$defs/Shape",
+          "description": "A shape or an array of shapes."
+        },
+        "curveSegments": {
+          "type": "number",
+          "description": "Number of segments per shape.",
+          "default": 12
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "Holds the constructor parameters that have been used to generate the geometry. Any modification after instantiation does not change the geometry."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "fromJSON": {
+          "type": "object",
+          "description": "Factory method for creating an instance of this class from the given JSON object.",
+          "properties": {
+            "data": { "type": "object", "description": "A JSON object representing the serialized geometry." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Shape": {
+      "type": "object",
+      "description": "A shape or an array of shapes."
+    }
+  }
+}

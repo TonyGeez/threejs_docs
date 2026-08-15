@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ShadowMaskModel.schema.json",
+  "title": "ShadowMaskModel",
+  "description": "Represents lighting model for a shadow material. Used in ShadowNodeMaterial.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ShadowMaskModel" },
+    "extends": { "const": "LightingModel" },
+    "source": { "const": "src/nodes/functions/ShadowMaskModel.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new shadow mask model.",
+      "properties": {
+        "shadowMaskNode": { "type": "object", "description": "The shadow mask node." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "direct": {
+          "type": "object",
+          "description": "Only used to save the shadow mask.",
+          "properties": {
+            "inputData": { "type": "object", "description": "The input data." }
+          }
+        },
+        "finish": {
+          "type": "object",
+          "description": "Uses the shadow mask to produce the final color.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Animation/AnimationClip.schema.json",
+  "title": "AnimationClip",
+  "description": "A reusable set of keyframe tracks which represent an animation.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "AnimationClip" },
+    "extends": { "const": null },
+    "source": { "const": "src/animation/AnimationClip.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new animation clip. Note: Instead of instantiating an AnimationClip directly with the constructor, you can use the static interface of this class for creating clips. In most cases though, animation clips will automatically be created by loaders when importing animated 3D assets.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The clip's name.",
+          "default": ""
+        },
+        "duration": {
+          "type": "number",
+          "description": "The clip's duration in seconds. If a negative value is passed, the duration will be calculated from the passed keyframes.",
+          "default": -1
+        },
+        "tracks": {
+          "type": "array",
+          "description": "An array of keyframe tracks.",
+          "items": { "$ref": "#/$defs/KeyframeTrack" }
+        },
+        "blendMode": {
+          "type": "number",
+          "description": "Defines how the animation is blended/combined when two or more animations are simultaneously played.",
+          "default": "NormalAnimationBlendMode"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "duration": {
+          "type": "number",
+          "description": "The clip's duration in seconds."
+        },
+        "name": {
+          "type": "string",
+          "description": "The clip's name."
+        },
+        "tracks": {
+          "type": "array",
+          "description": "An array of keyframe tracks.",
+          "items": { "$ref": "#/$defs/KeyframeTrack" }
+        },
+        "userData": {
+          "type": "object",
+          "description": "An object that can be used to store custom data about the animation clip. It should not hold references to functions as these will not be cloned."
+        },
+        "uuid": {
+          "type": "string",
+          "description": "The UUID of the animation clip."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "clone": {
+          "type": "object",
+          "description": "Returns a new animation clip with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "optimize": {
+          "type": "object",
+          "description": "Optimizes each track by removing equivalent sequential keys (which are common in morph target sequences)."
+        },
+        "resetDuration": {
+          "type": "object",
+          "description": "Sets the duration of this clip to the duration of its longest keyframe track."
+        },
+        "toJSON": {
+          "type": "object",
+          "description": "Serializes this animation clip into JSON.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "trim": {
+          "type": "object",
+          "description": "Trims all tracks to the clip's duration."
+        },
+        "validate": {
+          "type": "object",
+          "description": "Performs minimal validation on each track in the clip. Returns true if all tracks are valid.",
+          "properties": {
+            "returns": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "CreateClipsFromMorphTargetSequences": {
+          "type": "object",
+          "description": "Returns an array of new AnimationClips created from the morph target sequences of a geometry, trying to sort morph target names into animation-group-based patterns like \"Walk_001, Walk_002, Run_001, Run_002...\". See MD2Loader#parse as an example for how the method should be used.",
+          "properties": {
+            "name": { "type": "string", "description": "The name of the animation clip." },
+            "morphTargetSequence": { "type": "array", "description": "A sequence of morph targets." },
+            "fps": { "type": "number", "description": "The Frames-Per-Second value." },
+            "noLoop": { "type": "boolean", "description": "Whether the clip should be no loop or not." },
+            "returns": { "type": "array", "items": { "$ref": "#" } }
+          }
+        },
+        "CreateFromMorphTargetSequence": {
+          "type": "object",
+          "description": "Returns a new animation clip from the passed morph targets array of a geometry, taking a name and the number of frames per second. Note: The fps parameter is required, but the animation speed can be overridden via AnimationAction#setDuration.",
+          "properties": {
+            "name": { "type": "string", "description": "The name of the animation clip." },
+            "morphTargetSequence": { "type": "array", "description": "A sequence of morph targets." },
+            "fps": { "type": "number", "description": "The Frames-Per-Second value." },
+            "noLoop": { "type": "boolean", "description": "Whether the clip should be no loop or not." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "findByName": {
+          "type": "object",
+          "description": "Searches for an animation clip by name, taking as its first parameter either an array of clips, or a mesh or geometry that contains an array named \"animations\" property.",
+          "properties": {
+            "objectOrClipArray": { "type": ["object", "array"], "description": "The array or object to search through." },
+            "name": { "type": "string", "description": "The name to search for." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "parse": {
+          "type": "object",
+          "description": "Factory method for creating an animation clip from the given JSON.",
+          "properties": {
+            "json": { "type": "object", "description": "The serialized animation clip." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "parseAnimation": {
+          "type": "object",
+          "description": "Parses the animation.hierarchy format and returns a new animation clip.",
+          "properties": {
+            "animation": { "type": "object", "description": "A serialized animation clip as JSON." },
+            "bones": { "type": "array", "description": "An array of bones." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "toJSON": {
+          "type": "object",
+          "description": "Serializes the given animation clip into JSON.",
+          "properties": {
+            "clip": { "$ref": "#", "description": "The animation clip to serialize." },
+            "returns": { "type": "object" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "KeyframeTrack": {
+      "type": "object",
+      "description": "A timed sequence of keyframes.",
+      "properties": {
+        "name": { "type": "string" },
+        "times": { "type": "array", "items": { "type": "number" } },
+        "values": { "type": "array" }
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Textures/ExternalTexture.schema.json",
+  "title": "ExternalTexture",
+  "description": "Represents a texture created externally with the same renderer context.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ExternalTexture" },
+    "extends": { "const": "Texture" },
+    "source": { "const": "src/textures/ExternalTexture.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Creates a new raw texture.",
+      "properties": {
+        "texture": {
+          "type": "object",
+          "description": "The external texture.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isExternalTexture": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "texture": {
+          "type": "object",
+          "description": "The external source texture.",
+          "default": null
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

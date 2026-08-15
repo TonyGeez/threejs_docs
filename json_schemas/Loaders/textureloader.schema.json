@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/TextureLoader.schema.json",
+  "title": "TextureLoader",
+  "description": "Class for loading textures. Images are internally loaded via ImageLoader.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "TextureLoader" },
+    "extends": { "const": "Loader" },
+    "source": { "const": "src/loaders/TextureLoader.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new texture loader.",
+      "properties": {
+        "manager": { "type": "object", "description": "The loading manager." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "load": {
+          "type": "object",
+          "description": "Starts loading from the given URL and pass the fully loaded texture to the onLoad() callback. The method also returns a new texture object which can directly be used for material creation. If you do it this way, the texture may pop up in your scene once the respective loading process is finished.",
+          "properties": {
+            "url": { "type": "string", "description": "The path/URL of the file to be loaded. This can also be a data URI." },
+            "onLoad": { "type": "object", "description": "Executed when the loading process has been finished." },
+            "onProgress": { "type": "object", "description": "Unsupported in this loader." },
+            "onError": { "type": "object", "description": "Executed when errors occur." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Euler.schema.json",
+  "title": "Euler",
+  "description": "A class representing Euler angles. Euler angles describe a rotational transformation by rotating an object on its various axes in specified amounts per axis, and a specified axis order.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Euler" },
+    "extends": { "const": null },
+    "source": { "const": "src/math/Euler.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new euler instance.",
+      "properties": {
+        "x": { "type": "number", "description": "The angle of the x axis in radians.", "default": 0 },
+        "y": { "type": "number", "description": "The angle of the y axis in radians.", "default": 0 },
+        "z": { "type": "number", "description": "The angle of the z axis in radians.", "default": 0 },
+        "order": { "type": "string", "description": "A string representing the order that the rotations are applied.", "default": "Euler.DEFAULT_ORDER" }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isEuler": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "order": {
+          "type": "string",
+          "description": "A string representing the order that the rotations are applied.",
+          "default": "XYZ"
+        },
+        "x": {
+          "type": "number",
+          "description": "The angle of the x axis in radians.",
+          "default": 0
+        },
+        "y": {
+          "type": "number",
+          "description": "The angle of the y axis in radians.",
+          "default": 0
+        },
+        "z": {
+          "type": "number",
+          "description": "The angle of the z axis in radians.",
+          "default": 0
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "clone": {
+          "type": "object",
+          "description": "Returns a new Euler instance with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the values of the given Euler instance to this instance.",
+          "properties": {
+            "euler": { "$ref": "#", "description": "The Euler instance to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "equals": {
+          "type": "object",
+          "description": "Returns true if this Euler instance is equal with the given one.",
+          "properties": {
+            "euler": { "$ref": "#", "description": "The Euler instance to test for equality." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "fromArray": {
+          "type": "object",
+          "description": "Sets this Euler instance's components to values from the given array. The first three entries of the array are assign to the x,y and z components. An optional fourth entry defines the Euler order.",
+          "properties": {
+            "array": { "type": "array", "description": "An array holding the Euler component values." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "reorder": {
+          "type": "object",
+          "description": "Resets the euler angle with a new order by creating a quaternion from this euler angle and then setting this euler angle with the quaternion and the new order. Warning: This discards revolution information.",
+          "properties": {
+            "newOrder": { "type": "string", "description": "A string representing the new order that the rotations are applied." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "set": {
+          "type": "object",
+          "description": "Sets the Euler components.",
+          "properties": {
+            "x": { "type": "number", "description": "The angle of the x axis in radians." },
+            "y": { "type": "number", "description": "The angle of the y axis in radians." },
+            "z": { "type": "number", "description": "The angle of the z axis in radians." },
+            "order": { "type": "string", "description": "A string representing the order that the rotations are applied." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromQuaternion": {
+          "type": "object",
+          "description": "Sets the angles of this Euler instance from a normalized quaternion.",
+          "properties": {
+            "q": { "$ref": "#/$defs/Quaternion", "description": "A normalized Quaternion." },
+            "order": { "type": "string", "description": "A string representing the order that the rotations are applied." },
+            "update": { "type": "boolean", "description": "Whether the internal onChange callback should be executed or not.", "default": true },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromRotationMatrix": {
+          "type": "object",
+          "description": "Sets the angles of this Euler instance from a pure rotation matrix.",
+          "properties": {
+            "m": { "$ref": "#/$defs/Matrix4", "description": "A 4x4 matrix of which the upper 3x3 of matrix is a pure rotation matrix (i.e. unscaled)." },
+            "order": { "type": "string", "description": "A string representing the order that the rotations are applied." },
+            "update": { "type": "boolean", "description": "Whether the internal onChange callback should be executed or not.", "default": true },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromVector3": {
+          "type": "object",
+          "description": "Sets the angles of this Euler instance from the given vector.",
+          "properties": {
+            "vector": { "$ref": "#/$defs/Vector3", "description": "The vector." },
+            "order": { "type": "string", "description": "A string representing the order that the rotations are applied." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "toArray": {
+          "type": "object",
+          "description": "Writes the components of this Euler instance to the given array. If no array is provided, the method returns a new instance.",
+          "properties": {
+            "array": { "type": "array", "description": "The target array holding the Euler components.", "default": [] },
+            "offset": { "type": "number", "description": "Index of the first element in the array.", "default": 0 },
+            "returns": { "type": "array" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "DEFAULT_ORDER": {
+          "type": "string",
+          "description": "The default Euler angle order.",
+          "default": "XYZ"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Quaternion": {
+      "type": "object",
+      "description": "A quaternion."
+    },
+    "Matrix4": {
+      "type": "object",
+      "description": "A 4x4 matrix."
+    },
+    "Vector3": {
+      "type": "object",
+      "description": "A 3D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    }
+  }
+}

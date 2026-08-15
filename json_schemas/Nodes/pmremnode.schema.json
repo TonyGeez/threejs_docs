@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PMREMNode.schema.json",
+  "title": "PMREMNode",
+  "description": "This node represents a PMREM which is a special type of preprocessed environment map intended for PBR materials.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PMREMNode" },
+    "extends": { "const": "TempNode" },
+    "source": { "const": "src/nodes/pmrem/PMREMNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new function overloading node.",
+      "properties": {
+        "value": { "type": "object", "description": "The input texture." },
+        "uvNode": { "type": "object", "description": "The uv node.", "default": null },
+        "levelNode": { "type": "object", "description": "The level node.", "default": null }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "levelNode": { "type": "object", "description": "The level node." },
+        "updateBeforeType": { "type": "string", "description": "The updateBeforeType is set to NodeUpdateType.RENDER.", "default": "render" },
+        "uvNode": { "type": "object", "description": "The uv node." },
+        "value": { "type": "object", "description": "The node's texture value." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "updateFromTexture": {
+          "type": "object",
+          "description": "Uses the given PMREM texture to update internal values.",
+          "properties": {
+            "texture": { "type": "object", "description": "The PMREM texture." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/CanvasTarget.serialization.schema.json",
+  "title": "CanvasTarget (Serialization)",
+  "description": "JSON serialization format produced by CanvasTarget.toJSON().",
+  "type": "object",
+  "required": ["canvas"],
+  "properties": {
+    "canvas": { "type": "object", "description": "A reference to the canvas element the renderer is drawing to." }
+  },
+  "$defs": {}
+}

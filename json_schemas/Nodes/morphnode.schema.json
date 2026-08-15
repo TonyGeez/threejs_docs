@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/MorphNode.schema.json",
+  "title": "MorphNode",
+  "description": "This node implements the vertex transformation shader logic which is required for morph target animation.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "MorphNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/accessors/MorphNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new morph node.",
+      "properties": {
+        "mesh": {
+          "type": "object",
+          "description": "The mesh holding the morph targets."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "mesh": {
+          "type": "object",
+          "description": "The mesh holding the morph targets."
+        },
+        "morphBaseInfluence": {
+          "type": "object",
+          "description": "A uniform node which represents the morph base influence value."
+        },
+        "updateType": {
+          "type": "string",
+          "description": "The update type overwritten since morph nodes are updated per object."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "setup": {
+          "type": "object",
+          "description": "Setups the morph node by assigning the transformed vertex data to predefined node variables.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "update": {
+          "type": "object",
+          "description": "Updates the state of the morphed mesh by updating the base influence.",
+          "properties": {
+            "frame": { "type": "object", "description": "The current node frame." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

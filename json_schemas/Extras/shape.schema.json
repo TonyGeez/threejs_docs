@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/Shape.schema.json",
+  "title": "Shape",
+  "description": "Defines an arbitrary 2d shape plane using paths with optional holes. It can be used with ExtrudeGeometry, ShapeGeometry, to get points, or to get triangulated faces.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Shape" },
+    "extends": { "const": "Path" },
+    "source": { "const": "src/extras/core/Shape.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new shape.",
+      "properties": {
+        "points": { "type": "array", "description": "An array of 2D points defining the shape.", "items": { "$ref": "#/$defs/Vector2" } }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "holes": {
+          "type": "array",
+          "description": "Defines the holes in the shape. Hole definitions must use the opposite winding order (CW/CCW) than the outer shape.",
+          "items": { "$ref": "#/$defs/Path" }
+        },
+        "uuid": { "type": "string", "description": "The UUID of the shape." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "extractPoints": {
+          "type": "object",
+          "description": "Returns an object that holds contour data for the shape and its holes as arrays of 2D points.",
+          "properties": {
+            "divisions": { "type": "number", "description": "The fineness of the result." },
+            "returns": { "type": "object" }
+          }
+        },
+        "getPointsHoles": {
+          "type": "object",
+          "description": "Returns an array representing each contour of the holes as a list of 2D points.",
+          "properties": {
+            "divisions": { "type": "number", "description": "The fineness of the result." },
+            "returns": { "type": "array", "items": { "type": "array", "items": { "$ref": "#/$defs/Vector2" } } }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "Vector2": {
+      "type": "object",
+      "description": "A 2D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    },
+    "Path": {
+      "type": "object",
+      "description": "A 2D path representation. The class provides methods for creating paths and contours of 2D shapes similar to the 2D Canvas API."
+    }
+  }
+}

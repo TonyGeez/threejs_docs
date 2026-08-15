@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/WebXRDepthSensing.schema.json",
+  "title": "WebXRDepthSensing",
+  "description": "A XR module that manages the access to the Depth Sensing API.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "WebXRDepthSensing" },
+    "extends": { "const": null },
+    "source": { "const": "src/renderers/webxr/WebXRDepthSensing.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new depth sensing module.",
+      "properties": {
+        "depthNearFar": { "type": "object", "description": "The depth near far." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "depthNear": { "type": "number", "description": "The depth near value." },
+        "mesh": { "type": "object", "description": "A plane mesh for visualizing the depth texture." },
+        "texture": { "type": "object", "description": "An opaque texture representing the depth of the user's environment." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getDepthTexture": {
+          "type": "object",
+          "description": "Returns a texture representing the depth of the user's environment.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "getMesh": {
+          "type": "object",
+          "description": "Returns a plane mesh that visualizes the depth texture.",
+          "properties": {
+            "cameraXR": { "type": "object", "description": "The XR camera." },
+            "returns": { "type": "object" }
+          }
+        },
+        "init": {
+          "type": "object",
+          "description": "Inits the depth sensing module",
+          "properties": {
+            "depthData": { "type": "object", "description": "The XR depth data." },
+            "renderState": { "type": "object", "description": "The XR render state." }
+          }
+        },
+        "reset": {
+          "type": "object",
+          "description": "Resets the module"
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

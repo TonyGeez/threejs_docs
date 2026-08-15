@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Animation/QuaternionKeyframeTrack.schema.json",
+  "title": "QuaternionKeyframeTrack",
+  "description": "A track for Quaternion keyframe values.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "QuaternionKeyframeTrack" },
+    "extends": { "const": "KeyframeTrack" },
+    "source": { "const": "src/animation/tracks/QuaternionKeyframeTrack.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new Quaternion keyframe track.",
+      "properties": {
+        "name": { "type": "string", "description": "The keyframe track's name." },
+        "times": { "type": "array", "description": "A list of keyframe times.", "items": { "type": "number" } },
+        "values": { "type": "array", "description": "A list of keyframe values.", "items": { "type": "number" } },
+        "interpolation": { "type": "string", "description": "The interpolation type." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "ValueTypeName": {
+          "type": "string",
+          "description": "The value type name.",
+          "default": "quaternion"
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "createInterpolant": {
+          "type": "object",
+          "description": "Overwritten so the method returns Quaternion based interpolant.",
+          "properties": {
+            "result": { "type": "object", "description": "The result buffer." },
+            "returns": { "type": "object" }
+          }
+        }
+      }
+    }
+  }
+}

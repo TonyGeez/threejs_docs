@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Helpers/PlaneHelper.schema.json",
+  "title": "PlaneHelper",
+  "description": "A helper object to visualize an instance of Plane.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PlaneHelper" },
+    "extends": { "const": "Line" },
+    "source": { "const": "src/helpers/PlaneHelper.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new plane helper.",
+      "properties": {
+        "plane": {
+          "$ref": "#/$defs/Plane",
+          "description": "The plane to be visualized."
+        },
+        "size": {
+          "type": "number",
+          "description": "The side length of plane helper.",
+          "default": 1
+        },
+        "color": {
+          "type": "number",
+          "description": "The helper's color.",
+          "default": "0xffff00"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "plane": {
+          "$ref": "#/$defs/Plane",
+          "description": "The plane being visualized."
+        },
+        "size": {
+          "type": "number",
+          "description": "The side length of plane helper.",
+          "default": 1
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "updateMatrixWorld": {
+          "type": "object",
+          "description": "Updates the helper to match the position and direction of the light being visualized."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Plane": {
+      "type": "object",
+      "description": "A two dimensional surface that extends infinitely in 3d space."
+    }
+  }
+}

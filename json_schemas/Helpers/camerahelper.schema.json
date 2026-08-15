@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Helpers/CameraHelper.schema.json",
+  "title": "CameraHelper",
+  "description": "This helps with visualizing what a camera contains in its frustum. It visualizes the frustum of a camera using a line segments.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "CameraHelper" },
+    "extends": { "const": "LineSegments" },
+    "source": { "const": "src/helpers/CameraHelper.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new arrow helper.",
+      "properties": {
+        "camera": {
+          "$ref": "#/$defs/Camera",
+          "description": "The camera to visualize."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "camera": {
+          "$ref": "#/$defs/Camera",
+          "description": "The camera being visualized."
+        },
+        "pointMap": {
+          "type": "object",
+          "description": "This contains the points used to visualize the camera."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "dispose": {
+          "type": "object",
+          "description": "Frees the GPU-related resources allocated by this instance. Call this method whenever this instance is no longer used in your app."
+        },
+        "setColors": {
+          "type": "object",
+          "description": "Defines the colors of the helper.",
+          "properties": {
+            "frustum": { "type": "number", "description": "The frustum line color." },
+            "cone": { "type": "number", "description": "The cone line color." },
+            "up": { "type": "number", "description": "The up line color." },
+            "target": { "type": "number", "description": "The target line color." },
+            "cross": { "type": "number", "description": "The cross line color." }
+          }
+        },
+        "update": {
+          "type": "object",
+          "description": "Updates the helper based on the projection matrix of the camera."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Camera": {
+      "type": "object",
+      "description": "Abstract base class for cameras."
+    }
+  }
+}

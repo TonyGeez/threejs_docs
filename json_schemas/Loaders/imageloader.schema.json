@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/ImageLoader.schema.json",
+  "title": "ImageLoader",
+  "description": "A loader for loading images. The class loads images with the HTML Image API.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ImageLoader" },
+    "extends": { "const": "Loader" },
+    "source": { "const": "src/loaders/ImageLoader.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new image loader.",
+      "properties": {
+        "manager": { "type": "object", "description": "The loading manager." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "load": {
+          "type": "object",
+          "description": "Starts loading from the given URL and passes the loaded image to the onLoad() callback. The method also returns a new Image object which can directly be used for texture creation. If you do it this way, the texture may pop up in your scene once the respective loading process is finished.",
+          "properties": {
+            "url": { "type": "string", "description": "The path/URL of the file to be loaded. This can also be a data URI." },
+            "onLoad": { "type": "object", "description": "Executed when the loading process has been finished." },
+            "onProgress": { "type": "object", "description": "Unsupported in this loader." },
+            "onError": { "type": "object", "description": "Executed when errors occur." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

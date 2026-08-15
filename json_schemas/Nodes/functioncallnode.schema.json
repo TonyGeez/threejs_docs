@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/FunctionCallNode.schema.json",
+  "title": "FunctionCallNode",
+  "description": "This module represents the call of a FunctionNode. Developers are usually not confronted with this module since they use the predefined TSL syntax wgslFn and glslFn which encapsulate this logic.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "FunctionCallNode" },
+    "extends": { "const": "TempNode" },
+    "source": { "const": "src/nodes/code/FunctionCallNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new function call node.",
+      "properties": {
+        "functionNode": {
+          "type": "object",
+          "description": "The function node.",
+          "default": null
+        },
+        "parameters": {
+          "type": "object",
+          "description": "The parameters for the function call.",
+          "default": {}
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "functionNode": {
+          "type": "object",
+          "description": "The function node.",
+          "default": null
+        },
+        "parameters": {
+          "type": "object",
+          "description": "The parameters of the function call.",
+          "default": {}
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getFunctionNode": {
+          "type": "object",
+          "description": "Returns the function node of this function call node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getMemberType": {
+          "type": "object",
+          "description": "Returns the type of a member of this function call node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "name": { "type": "string", "description": "The name of the member." }
+          }
+        },
+        "getNodeType": {
+          "type": "object",
+          "description": "Returns the type of this function call node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getParameters": {
+          "type": "object",
+          "description": "Returns the parameters of the function call node."
+        },
+        "setParameters": {
+          "type": "object",
+          "description": "Sets the parameters of the function call node.",
+          "properties": {
+            "parameters": { "type": "object", "description": "The parameters to set." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

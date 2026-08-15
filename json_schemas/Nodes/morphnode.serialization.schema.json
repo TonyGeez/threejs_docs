@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/MorphNode.serialization.schema.json",
+  "title": "MorphNode (Serialization)",
+  "description": "JSON serialization format produced by MorphNode.toJSON().",
+  "type": "object",
+  "required": ["mesh"],
+  "properties": {
+    "mesh": { "type": "object", "description": "The mesh holding the morph targets." }
+  },
+  "$defs": {}
+}

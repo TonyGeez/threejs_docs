@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/WebGL3DRenderTarget.schema.json",
+  "title": "WebGL3DRenderTarget",
+  "description": "A 3D render target used in context of WebGLRenderer.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "WebGL3DRenderTarget" },
+    "extends": { "const": "WebGLRenderTarget" },
+    "source": { "const": "src/renderers/WebGL3DRenderTarget.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new 3D render target.",
+      "properties": {
+        "width": { "type": "number", "description": "The width of the render target.", "default": 1 },
+        "height": { "type": "number", "description": "The height of the render target.", "default": 1 },
+        "depth": { "type": "number", "description": "The height of the render target.", "default": 1 },
+        "options": { "type": "object", "description": "The configuration object." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isWebGL3DRenderTarget": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "texture": {
+          "type": "object",
+          "description": "Overwritten with a different texture type."
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

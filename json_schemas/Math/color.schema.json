@@ -1,0 +1,384 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Color.schema.json",
+  "title": "Color",
+  "description": "A Color instance is represented by RGB components in the linear working color space, which defaults to LinearSRGBColorSpace. Inputs conventionally using SRGBColorSpace (such as hexadecimals and CSS strings) are converted to the working color space automatically.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Color" },
+    "extends": { "const": null },
+    "source": { "const": "src/math/Color.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new color. Note that standard method of specifying color in three.js is with a hexadecimal triplet, and that method is used throughout the rest of the documentation.",
+      "properties": {
+        "r": {
+          "type": ["number", "string", "object"],
+          "description": "The red component of the color. If g and b are not provided, it can be hexadecimal triplet, a CSS-style string or another Color instance."
+        },
+        "g": {
+          "type": "number",
+          "description": "The green component."
+        },
+        "b": {
+          "type": "number",
+          "description": "The blue component."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "b": {
+          "type": "number",
+          "description": "The blue component.",
+          "default": 1
+        },
+        "g": {
+          "type": "number",
+          "description": "The green component.",
+          "default": 1
+        },
+        "isColor": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "r": {
+          "type": "number",
+          "description": "The red component.",
+          "default": 1
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "add": {
+          "type": "object",
+          "description": "Adds the RGB values of the given color to the RGB values of this color.",
+          "properties": {
+            "color": { "$ref": "#", "description": "The color to add." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "addColors": {
+          "type": "object",
+          "description": "Adds the RGB values of the given colors and stores the result in this instance.",
+          "properties": {
+            "color1": { "$ref": "#", "description": "The first color." },
+            "color2": { "$ref": "#", "description": "The second color." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "addScalar": {
+          "type": "object",
+          "description": "Adds the given scalar value to the RGB values of this color.",
+          "properties": {
+            "s": { "type": "number", "description": "The scalar to add." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "applyMatrix3": {
+          "type": "object",
+          "description": "Transforms this color with the given 3x3 matrix.",
+          "properties": {
+            "m": { "$ref": "#/$defs/Matrix3", "description": "The matrix." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "clone": {
+          "type": "object",
+          "description": "Returns a new color with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "convertLinearToSRGB": {
+          "type": "object",
+          "description": "Converts this color from LinearSRGBColorSpace to SRGBColorSpace.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "convertSRGBToLinear": {
+          "type": "object",
+          "description": "Converts this color from SRGBColorSpace to LinearSRGBColorSpace.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the values of the given color to this instance.",
+          "properties": {
+            "color": { "$ref": "#", "description": "The color to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "copyLinearToSRGB": {
+          "type": "object",
+          "description": "Copies the given color into this color, and then converts this color from LinearSRGBColorSpace to SRGBColorSpace.",
+          "properties": {
+            "color": { "$ref": "#", "description": "The color to copy/convert." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "copySRGBToLinear": {
+          "type": "object",
+          "description": "Copies the given color into this color, and then converts this color from SRGBColorSpace to LinearSRGBColorSpace.",
+          "properties": {
+            "color": { "$ref": "#", "description": "The color to copy/convert." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "equals": {
+          "type": "object",
+          "description": "Returns true if this color is equal with the given one.",
+          "properties": {
+            "color": { "$ref": "#", "description": "The color to test for equality." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "fromArray": {
+          "type": "object",
+          "description": "Sets this color's RGB components from the given array.",
+          "properties": {
+            "array": { "type": "array", "description": "An array holding the RGB values." },
+            "offset": { "type": "number", "description": "The offset into the array.", "default": 0 },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "fromBufferAttribute": {
+          "type": "object",
+          "description": "Sets the components of this color from the given buffer attribute.",
+          "properties": {
+            "attribute": { "type": "object", "description": "The buffer attribute holding color data." },
+            "index": { "type": "number", "description": "The index into the attribute." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "getHSL": {
+          "type": "object",
+          "description": "Converts the colors RGB values into the HSL format and stores them into the given target object.",
+          "properties": {
+            "target": { "type": "object", "description": "The target object that is used to store the method's result." },
+            "colorSpace": { "type": "string", "description": "The color space.", "default": "ColorManagement.workingColorSpace" },
+            "returns": { "type": "object" }
+          }
+        },
+        "getHex": {
+          "type": "object",
+          "description": "Returns the hexadecimal value of this color.",
+          "properties": {
+            "colorSpace": { "type": "string", "description": "The color space.", "default": "SRGBColorSpace" },
+            "returns": { "type": "number" }
+          }
+        },
+        "getHexString": {
+          "type": "object",
+          "description": "Returns the hexadecimal value of this color as a string (for example, 'FFFFFF').",
+          "properties": {
+            "colorSpace": { "type": "string", "description": "The color space.", "default": "SRGBColorSpace" },
+            "returns": { "type": "string" }
+          }
+        },
+        "getRGB": {
+          "type": "object",
+          "description": "Returns the RGB values of this color and stores them into the given target object.",
+          "properties": {
+            "target": { "$ref": "#", "description": "The target color that is used to store the method's result." },
+            "colorSpace": { "type": "string", "description": "The color space.", "default": "ColorManagement.workingColorSpace" },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "getStyle": {
+          "type": "object",
+          "description": "Returns the value of this color as a CSS style string. Example: rgb(255,0,0).",
+          "properties": {
+            "colorSpace": { "type": "string", "description": "The color space.", "default": "SRGBColorSpace" },
+            "returns": { "type": "string" }
+          }
+        },
+        "lerp": {
+          "type": "object",
+          "description": "Linearly interpolates this color's RGB values toward the RGB values of the given color. The alpha argument can be thought of as the ratio between the two colors, where 0.0 is this color and 1.0 is the first argument.",
+          "properties": {
+            "color": { "$ref": "#", "description": "The color to converge on." },
+            "alpha": { "type": "number", "description": "The interpolation factor in the closed interval [0,1]." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "lerpColors": {
+          "type": "object",
+          "description": "Linearly interpolates between the given colors and stores the result in this instance. The alpha argument can be thought of as the ratio between the two colors, where 0.0 is the first and 1.0 is the second color.",
+          "properties": {
+            "color1": { "$ref": "#", "description": "The first color." },
+            "color2": { "$ref": "#", "description": "The second color." },
+            "alpha": { "type": "number", "description": "The interpolation factor in the closed interval [0,1]." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "lerpHSL": {
+          "type": "object",
+          "description": "Linearly interpolates this color's HSL values toward the HSL values of the given color. It differs from Color#lerp by not interpolating straight from one color to the other, but instead going through all the hues in between those two colors. The alpha argument can be thought of as the ratio between the two colors, where 0.0 is this color and 1.0 is the first argument.",
+          "properties": {
+            "color": { "$ref": "#", "description": "The color to converge on." },
+            "alpha": { "type": "number", "description": "The interpolation factor in the closed interval [0,1]." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "multiply": {
+          "type": "object",
+          "description": "Multiplies the RGB values of the given color with the RGB values of this color.",
+          "properties": {
+            "color": { "$ref": "#", "description": "The color to multiply." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "multiplyScalar": {
+          "type": "object",
+          "description": "Multiplies the given scalar value with the RGB values of this color.",
+          "properties": {
+            "s": { "type": "number", "description": "The scalar to multiply." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "offsetHSL": {
+          "type": "object",
+          "description": "Adds the given HSL values to this color's values. Internally, this converts the color's RGB values to HSL, adds HSL and then converts the color back to RGB.",
+          "properties": {
+            "h": { "type": "number", "description": "Hue value between 0.0 and 1.0." },
+            "s": { "type": "number", "description": "Saturation value between 0.0 and 1.0." },
+            "l": { "type": "number", "description": "Lightness value between 0.0 and 1.0." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "set": {
+          "type": "object",
+          "description": "Sets the colors's components from the given values.",
+          "properties": {
+            "r": { "type": ["number", "string", "object"], "description": "The red component of the color. If g and b are not provided, it can be hexadecimal triplet, a CSS-style string or another Color instance." },
+            "g": { "type": "number", "description": "The green component." },
+            "b": { "type": "number", "description": "The blue component." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setColorName": {
+          "type": "object",
+          "description": "Sets this color from a color name. Faster than Color#setStyle if you don't need the other CSS-style formats. For convenience, the list of names is exposed in Color.NAMES as a hash.",
+          "properties": {
+            "style": { "type": "string", "description": "The color name." },
+            "colorSpace": { "type": "string", "description": "The color space.", "default": "SRGBColorSpace" },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromVector3": {
+          "type": "object",
+          "description": "Sets the color's RGB components from the given 3D vector.",
+          "properties": {
+            "vector": { "$ref": "#/$defs/Vector3", "description": "The vector to set." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setHSL": {
+          "type": "object",
+          "description": "Sets this color from RGB values.",
+          "properties": {
+            "h": { "type": "number", "description": "Hue value between 0.0 and 1.0." },
+            "s": { "type": "number", "description": "Saturation value between 0.0 and 1.0." },
+            "l": { "type": "number", "description": "Lightness value between 0.0 and 1.0." },
+            "colorSpace": { "type": "string", "description": "The color space.", "default": "ColorManagement.workingColorSpace" },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setHex": {
+          "type": "object",
+          "description": "Sets this color from a hexadecimal value.",
+          "properties": {
+            "hex": { "type": "number", "description": "The hexadecimal value." },
+            "colorSpace": { "type": "string", "description": "The color space.", "default": "SRGBColorSpace" },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setRGB": {
+          "type": "object",
+          "description": "Sets this color from RGB values.",
+          "properties": {
+            "r": { "type": "number", "description": "Red channel value between 0.0 and 1.0." },
+            "g": { "type": "number", "description": "Green channel value between 0.0 and 1.0." },
+            "b": { "type": "number", "description": "Blue channel value between 0.0 and 1.0." },
+            "colorSpace": { "type": "string", "description": "The color space.", "default": "ColorManagement.workingColorSpace" },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setScalar": {
+          "type": "object",
+          "description": "Sets the colors's components to the given scalar value.",
+          "properties": {
+            "scalar": { "type": "number", "description": "The scalar value." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setStyle": {
+          "type": "object",
+          "description": "Sets this color from a CSS-style string. For example, rgb(250, 0,0), rgb(100%, 0%, 0%), hsl(0, 100%, 50%), #ff0000, #f00, or red ( or any X11 color name - all 140 color names are supported).",
+          "properties": {
+            "style": { "type": "string", "description": "Color as a CSS-style string." },
+            "colorSpace": { "type": "string", "description": "The color space.", "default": "SRGBColorSpace" },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "sub": {
+          "type": "object",
+          "description": "Subtracts the RGB values of the given color from the RGB values of this color.",
+          "properties": {
+            "color": { "$ref": "#", "description": "The color to subtract." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "toArray": {
+          "type": "object",
+          "description": "Writes the RGB components of this color to the given array. If no array is provided, the method returns a new instance.",
+          "properties": {
+            "array": { "type": "array", "description": "The target array holding the color components.", "default": [] },
+            "offset": { "type": "number", "description": "Index of the first element in the array.", "default": 0 },
+            "returns": { "type": "array" }
+          }
+        },
+        "toJSON": {
+          "type": "object",
+          "description": "This methods defines the serialization result of this class. Returns the color as a hexadecimal value.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "NAMES": {
+          "type": "object",
+          "description": "A dictionary with X11 color names. Note that multiple words such as Dark Orange become the string 'darkorange'."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Matrix3": {
+      "type": "object",
+      "description": "A 3x3 matrix."
+    },
+    "Vector3": {
+      "type": "object",
+      "description": "A 3D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    }
+  }
+}

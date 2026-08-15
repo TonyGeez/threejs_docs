@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ContextNode.serialization.schema.json",
+  "title": "ContextNode (Serialization)",
+  "description": "JSON serialization format produced by ContextNode.toJSON().",
+  "type": "object",
+  "required": ["uuid"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the node." },
+    "node": { "type": "object", "description": "The node whose context should be modified." },
+    "context": { "type": "object", "description": "The modified context data." }
+  },
+  "$defs": {}
+}

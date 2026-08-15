@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/PMREMGenerator.serialization.schema.json",
+  "title": "PMREMGenerator (Serialization)",
+  "description": "JSON serialization format produced by PMREMGenerator.toJSON().",
+  "type": "object",
+  "required": [],
+  "properties": {},
+  "$defs": {}
+}

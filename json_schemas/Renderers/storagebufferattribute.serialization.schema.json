@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/StorageBufferAttribute.serialization.schema.json",
+  "title": "StorageBufferAttribute (Serialization)",
+  "description": "JSON serialization format produced by StorageBufferAttribute.toJSON().",
+  "type": "object",
+  "required": ["isStorageBufferAttribute"],
+  "properties": {
+    "isStorageBufferAttribute": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true }
+  },
+  "$defs": {}
+}

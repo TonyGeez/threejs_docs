@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/EllipseCurve.schema.json",
+  "title": "EllipseCurve",
+  "description": "A curve representing an ellipse.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "EllipseCurve" },
+    "extends": { "const": "Curve" },
+    "source": { "const": "src/extras/curves/EllipseCurve.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new ellipse curve.",
+      "properties": {
+        "aX": { "type": "number", "description": "The X center of the ellipse.", "default": 0 },
+        "aY": { "type": "number", "description": "The Y center of the ellipse.", "default": 0 },
+        "xRadius": { "type": "number", "description": "The radius of the ellipse in the x direction.", "default": 1 },
+        "yRadius": { "type": "number", "description": "The radius of the ellipse in the y direction.", "default": 1 },
+        "aStartAngle": { "type": "number", "description": "The start angle of the curve in radians starting from the positive X axis.", "default": 0 },
+        "aEndAngle": { "type": "number", "description": "The end angle of the curve in radians starting from the positive X axis.", "default": "Math.PI*2" },
+        "aClockwise": { "type": "boolean", "description": "Whether the ellipse is drawn clockwise or not.", "default": false },
+        "aRotation": { "type": "number", "description": "The rotation angle of the ellipse in radians, counterclockwise from the positive X axis.", "default": 0 }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "aClockwise": { "type": "boolean", "description": "Whether the ellipse is drawn clockwise or not.", "default": false },
+        "aEndAngle": { "type": "number", "description": "The end angle of the curve in radians starting from the positive X axis.", "default": "Math.PI*2" },
+        "aRotation": { "type": "number", "description": "The rotation angle of the ellipse in radians, counterclockwise from the positive X axis.", "default": 0 },
+        "aStartAngle": { "type": "number", "description": "The start angle of the curve in radians starting from the positive X axis.", "default": 0 },
+        "aX": { "type": "number", "description": "The X center of the ellipse.", "default": 0 },
+        "aY": { "type": "number", "description": "The Y center of the ellipse.", "default": 0 },
+        "isEllipseCurve": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "xRadius": { "type": "number", "description": "The radius of the ellipse in the x direction. Setting the this value equal to the EllipseCurve#yRadius will result in a circle.", "default": 1 },
+        "yRadius": { "type": "number", "description": "The radius of the ellipse in the y direction. Setting the this value equal to the EllipseCurve#xRadius will result in a circle.", "default": 1 }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getPoint": {
+          "type": "object",
+          "description": "Returns a point on the curve.",
+          "properties": {
+            "t": { "type": "number", "description": "A interpolation factor representing a position on the curve. Must be in the range [0,1]." },
+            "optionalTarget": { "type": "object", "description": "The optional target vector the result is written to." },
+            "returns": { "type": "object" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

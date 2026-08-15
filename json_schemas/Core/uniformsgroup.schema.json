@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/UniformsGroup.schema.json",
+  "title": "UniformsGroup",
+  "description": "A class for managing multiple uniforms in a single group. The renderer will process such a definition as a single UBO.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "UniformsGroup" },
+    "extends": { "const": "EventDispatcher" },
+    "source": { "const": "src/core/UniformsGroup.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new uniforms group.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "buffer": { "type": "object", "description": "A Float32 array buffer with the uniform values." },
+        "byteLength": { "type": "number", "description": "The byte length of the buffer with correct buffer alignment." },
+        "id": { "type": "number", "description": "The ID of the 3D object." },
+        "isUniformsGroup": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "isUniformGroup": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "name": { "type": "string", "description": "The name of the uniforms group." },
+        "uniforms": { "type": "array", "description": "An array holding the uniforms." },
+        "usage": { "type": "number", "description": "The buffer usage.", "default": "StaticDrawUsage" },
+        "values": { "type": "array", "description": "An array with the raw uniform values." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "addUniform": {
+          "type": "object",
+          "description": "Adds the given uniform to this uniforms group.",
+          "properties": {
+            "uniform": { "$ref": "#/$defs/Uniform", "description": "The uniform to add." }
+          }
+        },
+        "add": {
+          "type": "object",
+          "description": "Adds a uniform to this group.",
+          "properties": {
+            "uniform": { "$ref": "#/$defs/Uniform", "description": "The uniform to add." }
+          }
+        },
+        "clone": {
+          "type": "object",
+          "description": "Returns a new uniforms group with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the values of the given uniforms group to this instance.",
+          "properties": {
+            "source": { "$ref": "#", "description": "The uniforms group to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "dispose": {
+          "type": "object",
+          "description": "Frees the GPU-related resources allocated by this instance. Call this method whenever this instance is no longer used in your app."
+        },
+        "removeUniform": {
+          "type": "object",
+          "description": "Removes the given uniform from this uniforms group.",
+          "properties": {
+            "uniform": { "$ref": "#/$defs/Uniform", "description": "The uniform to remove." }
+          }
+        },
+        "remove": {
+          "type": "object",
+          "description": "Removes a uniform from this group.",
+          "properties": {
+            "uniform": { "$ref": "#/$defs/Uniform", "description": "The uniform to remove." }
+          }
+        },
+        "setName": {
+          "type": "object",
+          "description": "Sets the name of this uniforms group.",
+          "properties": {
+            "name": { "type": "string", "description": "The name to set." }
+          }
+        },
+        "setUsage": {
+          "type": "object",
+          "description": "Sets the usage of this uniforms group.",
+          "properties": {
+            "value": { "type": "number", "description": "The usage to set." }
+          }
+        },
+        "update": {
+          "type": "object",
+          "description": "Updates this group by updating each uniform object of the internal uniform list. The uniform objects check if their values has actually changed so this method only returns true if there is a real value change.",
+          "properties": {
+            "returns": { "type": "boolean" }
+          }
+        },
+        "updateUniform": {
+          "type": "object",
+          "description": "Updates a given uniform by calling an update method matching the uniforms type.",
+          "properties": {
+            "uniform": { "$ref": "#/$defs/Uniform", "description": "The uniform to update." }
+          }
+        },
+        "updateColor": {
+          "type": "object",
+          "description": "Updates a given Color uniform.",
+          "properties": {
+            "uniform": { "$ref": "#/$defs/Uniform", "description": "The Color uniform." }
+          }
+        },
+        "updateMatrix3": {
+          "type": "object",
+          "description": "Updates a given Matrix3 uniform.",
+          "properties": {
+            "uniform": { "$ref": "#/$defs/Uniform", "description": "The Matrix3 uniform." }
+          }
+        },
+        "updateMatrix4": {
+          "type": "object",
+          "description": "Updates a given Matrix4 uniform.",
+          "properties": {
+            "uniform": { "$ref": "#/$defs/Uniform", "description": "The Matrix4 uniform." }
+          }
+        },
+        "updateNumber": {
+          "type": "object",
+          "description": "Updates a given Number uniform.",
+          "properties": {
+            "uniform": { "$ref": "#/$defs/Uniform", "description": "The Number uniform." }
+          }
+        },
+        "updateVector2": {
+          "type": "object",
+          "description": "Updates a given Vector2 uniform.",
+          "properties": {
+            "uniform": { "$ref": "#/$defs/Uniform", "description": "The Vector2 uniform." }
+          }
+        },
+        "updateVector3": {
+          "type": "object",
+          "description": "Updates a given Vector3 uniform.",
+          "properties": {
+            "uniform": { "$ref": "#/$defs/Uniform", "description": "The Vector3 uniform." }
+          }
+        },
+        "updateVector4": {
+          "type": "object",
+          "description": "Updates a given Vector4 uniform.",
+          "properties": {
+            "uniform": { "$ref": "#/$defs/Uniform", "description": "The Vector4 uniform." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "Uniform": { "type": "object", "description": "Represents a uniform which is a global shader variable." }
+  }
+}

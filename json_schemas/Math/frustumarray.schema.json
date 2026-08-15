@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/FrustumArray.schema.json",
+  "title": "FrustumArray",
+  "description": "FrustumArray is used to determine if an object is visible in at least one camera from an array of cameras. This is particularly useful for multi-view renderers.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "FrustumArray" },
+    "extends": { "const": null },
+    "source": { "const": "src/math/FrustumArray.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new frustum array.",
+      "properties": {
+        "coordinateSystem": { "type": "number", "description": "The coordinate system to use.", "default": "WebGLCoordinateSystem" }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "clone": {
+          "type": "object",
+          "description": "Returns a new frustum array with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "containsPoint": {
+          "type": "object",
+          "description": "Returns true if the given point lies within any frustum from the camera array.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "The point to test." },
+            "cameraArray": { "type": "object", "description": "An object with a cameras property containing an array of cameras." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "intersectsBox": {
+          "type": "object",
+          "description": "Returns true if the given bounding box is intersecting any frustum from the camera array.",
+          "properties": {
+            "box": { "$ref": "#/$defs/Box3", "description": "The bounding box to test." },
+            "cameraArray": { "type": "object", "description": "An object with a cameras property containing an array of cameras." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "intersectsObject": {
+          "type": "object",
+          "description": "Returns true if the 3D object's bounding sphere is intersecting any frustum from the camera array.",
+          "properties": {
+            "object": { "type": "object", "description": "The 3D object to test." },
+            "cameraArray": { "type": "object", "description": "An object with a cameras property containing an array of cameras." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "intersectsSphere": {
+          "type": "object",
+          "description": "Returns true if the given bounding sphere is intersecting any frustum from the camera array.",
+          "properties": {
+            "sphere": { "$ref": "#/$defs/Sphere", "description": "The bounding sphere to test." },
+            "cameraArray": { "type": "object", "description": "An object with a cameras property containing an array of cameras." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "intersectsSprite": {
+          "type": "object",
+          "description": "Returns true if the given sprite is intersecting any frustum from the camera array.",
+          "properties": {
+            "sprite": { "type": "object", "description": "The sprite to test." },
+            "cameraArray": { "type": "object", "description": "An object with a cameras property containing an array of cameras." },
+            "returns": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "description": "A 3D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
+    "Box3": {
+      "type": "object",
+      "description": "An axis-aligned bounding box in 3D space."
+    },
+    "Sphere": {
+      "type": "object",
+      "description": "An analytical 3D sphere defined by a center and radius."
+    }
+  }
+}

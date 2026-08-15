@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/IndirectStorageBufferAttribute.serialization.schema.json",
+  "title": "IndirectStorageBufferAttribute (Serialization)",
+  "description": "JSON serialization format produced by IndirectStorageBufferAttribute.toJSON().",
+  "type": "object",
+  "required": ["isIndirectStorageBufferAttribute"],
+  "properties": {
+    "isIndirectStorageBufferAttribute": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true }
+  },
+  "$defs": {}
+}

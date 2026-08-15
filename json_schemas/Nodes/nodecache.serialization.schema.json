@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/NodeCache.serialization.schema.json",
+  "title": "NodeCache (Serialization)",
+  "description": "JSON serialization format produced by NodeCache.toJSON().",
+  "type": "object",
+  "required": ["id"],
+  "properties": {
+    "id": { "type": "number", "description": "The id of the cache." }
+  },
+  "$defs": {}
+}

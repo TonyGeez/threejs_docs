@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/WorkgroupInfoNode.serialization.schema.json",
+  "title": "WorkgroupInfoNode (Serialization)",
+  "description": "JSON serialization format produced by WorkgroupInfoNode.toJSON().",
+  "type": "object",
+  "required": ["scope"],
+  "properties": {
+    "scope": { "type": "string", "description": "The data type of a 'workgroup' scoped buffer element." },
+    "bufferType": { "type": "string", "description": "The buffer type." },
+    "bufferCount": { "type": "number", "description": "The buffer count.", "default": 0 },
+    "elementType": { "type": "string", "description": "The data type of the array buffer." },
+    "name": { "type": "string", "description": "The name of the workgroup scoped buffer.", "default": "" }
+  },
+  "$defs": {}
+}

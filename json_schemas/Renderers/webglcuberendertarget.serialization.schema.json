@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/WebGLCubeRenderTarget.serialization.schema.json",
+  "title": "WebGLCubeRenderTarget (Serialization)",
+  "description": "JSON serialization format produced by WebGLCubeRenderTarget.toJSON().",
+  "type": "object",
+  "required": ["isWebGLCubeRenderTarget"],
+  "properties": {
+    "isWebGLCubeRenderTarget": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/TextureNode.serialization.schema.json",
+  "title": "TextureNode (Serialization)",
+  "description": "JSON serialization format produced by TextureNode.toJSON().",
+  "type": "object",
+  "required": ["value"],
+  "properties": {
+    "value": { "type": "object", "description": "The texture.", "default": "EmptyTexture" },
+    "uvNode": { "type": "object", "description": "The uv node.", "default": null },
+    "levelNode": { "type": "object", "description": "The level node.", "default": null },
+    "biasNode": { "type": "object", "description": "The bias node.", "default": null },
+    "compareNode": { "type": "object", "description": "Represents a reference value a texture sample is compared to.", "default": null },
+    "depthNode": { "type": "object", "description": "When using texture arrays, the depth node defines the layer to select.", "default": null },
+    "gradNode": { "type": "object", "description": "When defined, a texture is sampled using explicit gradients.", "default": null },
+    "offsetNode": { "type": "object", "description": "Represents the optional texel offset applied to the unnormalized texture coordinate before sampling the texture.", "default": null },
+    "sampler": { "type": "boolean", "description": "Whether texture values should be sampled or fetched.", "default": true },
+    "updateMatrix": { "type": "boolean", "description": "Whether the uv transformation matrix should be automatically updated or not.", "default": false }
+  },
+  "$defs": {}
+}

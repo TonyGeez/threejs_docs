@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ReferenceBaseNode.serialization.schema.json",
+  "title": "ReferenceBaseNode (Serialization)",
+  "description": "JSON serialization format produced by ReferenceBaseNode.toJSON().",
+  "type": "object",
+  "required": ["property", "uniformType"],
+  "properties": {
+    "property": { "type": "string", "description": "The name of the property the node refers to." },
+    "uniformType": { "type": "string", "description": "The uniform type that should be used to represent the property value." },
+    "object": { "type": "object", "description": "The object the property belongs to." },
+    "count": { "type": "number", "description": "When the linked property is an array, this parameter defines its length." }
+  },
+  "$defs": {}
+}

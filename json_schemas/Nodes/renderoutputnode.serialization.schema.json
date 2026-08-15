@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/RenderOutputNode.serialization.schema.json",
+  "title": "RenderOutputNode (Serialization)",
+  "description": "JSON serialization format produced by RenderOutputNode.toJSON().",
+  "type": "object",
+  "required": ["colorNode", "toneMapping", "outputColorSpace"],
+  "properties": {
+    "colorNode": { "type": "object", "description": "The color node to process." },
+    "toneMapping": { "type": "string", "description": "The tone mapping type." },
+    "outputColorSpace": { "type": "string", "description": "The output color space." }
+  },
+  "$defs": {}
+}

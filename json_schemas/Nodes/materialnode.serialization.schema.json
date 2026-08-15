@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/MaterialNode.serialization.schema.json",
+  "title": "MaterialNode (Serialization)",
+  "description": "JSON serialization format produced by MaterialNode.toJSON().",
+  "type": "object",
+  "required": ["scope"],
+  "properties": {
+    "scope": { "type": "string", "description": "The scope defines what kind of material property is referred by the node." }
+  },
+  "$defs": {}
+}

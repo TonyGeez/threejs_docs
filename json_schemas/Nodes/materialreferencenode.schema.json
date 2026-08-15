@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/MaterialReferenceNode.schema.json",
+  "title": "MaterialReferenceNode",
+  "description": "This node is a special type of reference node which is intended for linking material properties with node values. When changing material.opacity, the node value of opacityNode will automatically be updated.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "MaterialReferenceNode" },
+    "extends": { "const": "ReferenceNode" },
+    "source": { "const": "src/nodes/accessors/MaterialReferenceNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new material reference node.",
+      "properties": {
+        "property": {
+          "type": "string",
+          "description": "The name of the property the node refers to."
+        },
+        "inputType": {
+          "type": "string",
+          "description": "The uniform type that should be used to represent the property value."
+        },
+        "material": {
+          "type": "object",
+          "description": "The material the property belongs to. When no material is set, the node refers to the material of the current rendered object.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isMaterialReferenceNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "material": {
+          "type": "object",
+          "description": "The material the property belongs to. When no material is set, the node refers to the material of the current rendered object.",
+          "default": null
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "updateReference": {
+          "type": "object",
+          "description": "Updates the reference based on the given state. The state is only evaluated MaterialReferenceNode#material is not set.",
+          "properties": {
+            "state": { "type": "object", "description": "The current state." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

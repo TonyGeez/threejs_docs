@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ViewportTextureNode.serialization.schema.json",
+  "title": "ViewportTextureNode (Serialization)",
+  "description": "JSON serialization format produced by ViewportTextureNode.toJSON().",
+  "type": "object",
+  "required": [],
+  "properties": {
+    "uvNode": { "type": "object", "description": "The uv node.", "default": "screenUV" },
+    "levelNode": { "type": "object", "description": "The level node.", "default": null },
+    "framebufferTexture": { "type": "object", "description": "The reference framebuffer texture. This is used to store the framebuffer texture for the current render target. If the render target changes, a new framebuffer texture is created automatically.", "default": null },
+    "generateMipmaps": { "type": "boolean", "description": "Whether to generate mipmaps or not.", "default": false }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/IndexNode.schema.json",
+  "title": "IndexNode",
+  "description": "This class represents shader indices of different types. The following predefined node objects cover frequent use cases:",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "IndexNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/core/IndexNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new index node.",
+      "properties": {
+        "scope": {
+          "type": "string",
+          "description": "The scope of the index node."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isIndexNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "scope": {
+          "type": "string",
+          "description": "The scope of the index node."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

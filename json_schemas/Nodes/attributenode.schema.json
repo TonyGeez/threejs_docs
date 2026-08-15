@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/AttributeNode.schema.json",
+  "title": "AttributeNode",
+  "description": "Base class for representing shader attributes as nodes.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "AttributeNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/core/AttributeNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new attribute node.",
+      "properties": {
+        "attributeName": {
+          "type": "string",
+          "description": "The name of the attribute."
+        },
+        "nodeType": {
+          "type": "string",
+          "description": "The node type.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "global": {
+          "type": "boolean",
+          "description": "AttributeNode sets this property to true by default.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getAttributeName": {
+          "type": "object",
+          "description": "Returns the attribute name of this node. The method can be overwritten in derived classes if the final name must be computed analytically.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "setAttributeName": {
+          "type": "object",
+          "description": "Sets the attribute name to the given value. The method can be overwritten in derived classes if the final name must be computed analytically.",
+          "properties": {
+            "attributeName": { "type": "string", "description": "The name of the attribute." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

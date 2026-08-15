@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/StorageTexture.serialization.schema.json",
+  "title": "StorageTexture (Serialization)",
+  "description": "JSON serialization format produced by StorageTexture.toJSON().",
+  "type": "object",
+  "required": ["isStorageTexture"],
+  "properties": {
+    "isStorageTexture": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+    "generateMipmaps": { "type": "boolean", "description": "When true, mipmaps will be auto-generated after compute writes. When false, mipmaps must be written manually via compute shaders.", "default": true }
+  },
+  "$defs": {}
+}

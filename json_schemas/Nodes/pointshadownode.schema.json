@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PointShadowNode.schema.json",
+  "title": "PointShadowNode",
+  "description": "Represents the shadow implementation for point light nodes.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PointShadowNode" },
+    "extends": { "const": "ShadowNode" },
+    "source": { "const": "src/nodes/lighting/PointShadowNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new point shadow node.",
+      "properties": {
+        "light": { "type": "object", "description": "The shadow casting point light." },
+        "shadow": { "type": "object", "description": "An optional point light shadow.", "default": null }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getShadowFilterFn": {
+          "type": "object",
+          "description": "Overwrites the default implementation to return point light shadow specific filtering functions. This function defines the filtering type of the shadow map e.g. PCF.",
+          "properties": {
+            "shadowType": { "type": "string", "description": "The shadow type." },
+            "texture": { "type": "object", "description": "A reference to the shadow map's texture." },
+            "shadowData": { "type": "object", "description": "A reference to the shadow map's texture data." },
+            "shadowCoord": { "type": "object", "description": "Shadow coordinates which are used to sample from the shadow map." },
+            "shadow": { "type": "object", "description": "The light shadow." }
+          }
+        },
+        "renderShadow": {
+          "type": "object",
+          "description": "Overwrites the default implementation with point light specific rendering code.",
+          "properties": {
+            "frame": { "type": "object", "description": "A reference to the current node frame." }
+          }
+        },
+        "setupShadowPosition": {
+          "type": "object",
+          "description": "Overwrites the default implementation so the unaltered shadow position is used.",
+          "properties": {
+            "builder": { "type": "object", "description": "A reference to the current node builder." },
+            "shadowPositionNode": { "type": "object", "description": "A node representing the shadow position." }
+          }
+        },
+        "setupShadowFilter": {
+          "type": "object",
+          "description": "Overwrites the default implementation to only use point light specific shadow filter functions.",
+          "properties": {
+            "builder": { "type": "object", "description": "A reference to the current node builder." },
+            "filter": { "type": "object", "description": "A configuration object that defines the shadow filtering." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PMREMNode.serialization.schema.json",
+  "title": "PMREMNode (Serialization)",
+  "description": "JSON serialization format produced by PMREMNode.toJSON().",
+  "type": "object",
+  "required": ["value"],
+  "properties": {
+    "value": { "type": "object", "description": "The node's texture value." },
+    "uvNode": { "type": "object", "description": "The uv node." },
+    "levelNode": { "type": "object", "description": "The level node." }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/StackNode.schema.json",
+  "title": "StackNode",
+  "description": "Stack is a helper for Nodes that need to produce stack-based code instead of continuous flow. They are usually needed in cases like If, Else.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "StackNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/core/StackNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new stack node.",
+      "properties": {
+        "parent": { "type": "object", "description": "The parent stack node.", "default": null }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isStackNode": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "nodes": { "type": "array", "description": "List of nodes." },
+        "outputNode": { "type": "object", "description": "The output node.", "default": null },
+        "parent": { "type": "object", "description": "The parent stack node.", "default": null }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "Case": {
+          "type": "object",
+          "description": "Represents a case statement in TSL. The TSL version accepts an arbitrary numbers of values. The last parameter must be the callback method that should be executed in the true case.",
+          "properties": {
+            "values": { "type": "array", "description": "The values of the Case() statement as well as the callback method." }
+          }
+        },
+        "Default": {
+          "type": "object",
+          "description": "Represents the default code block of a Switch/Case statement.",
+          "properties": {
+            "code": { "type": "object", "description": "TSL code which is executed in the else case." }
+          }
+        },
+        "Else": {
+          "type": "object",
+          "description": "Represent an else statement in TSL.",
+          "properties": {
+            "code": { "type": "object", "description": "TSL code which is executed in the else case." }
+          }
+        },
+        "ElseIf": {
+          "type": "object",
+          "description": "Represent an elseif statement in TSL.",
+          "properties": {
+            "condition": { "type": "object", "description": "Represents the condition." },
+            "code": { "type": "object", "description": "TSL code which is executed if the condition evaluates to true." }
+          }
+        },
+        "If": {
+          "type": "object",
+          "description": "Represent an if statement in TSL.",
+          "properties": {
+            "condition": { "type": "object", "description": "Represents the condition." },
+            "code": { "type": "object", "description": "TSL code which is executed if the condition evaluates to true." }
+          }
+        },
+        "Switch": {
+          "type": "object",
+          "description": "Represents a switch statement in TSL.",
+          "properties": {
+            "expression": { "type": "object", "description": "Represents the expression." },
+            "code": { "type": "object", "description": "TSL code which is executed if the condition evaluates to true." }
+          }
+        },
+        "add": {
+          "type": "object",
+          "description": "Adds a node to this stack.",
+          "properties": {
+            "node": { "type": "object", "description": "The node to add." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

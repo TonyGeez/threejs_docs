@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Geometries/RingGeometry.serialization.schema.json",
+  "title": "RingGeometry (Serialization)",
+  "description": "JSON serialization format produced by RingGeometry.toJSON().",
+  "type": "object",
+  "required": ["type", "uuid"],
+  "properties": {
+    "type": { "type": "string", "description": "The class name." },
+    "uuid": { "type": "string", "description": "The UUID of the geometry." },
+    "name": { "type": "string", "description": "The name of the geometry." },
+    "data": {
+      "type": "object",
+      "description": "The serialized geometry data.",
+      "properties": {
+        "innerRadius": { "type": "number", "description": "The inner radius of the ring." },
+        "outerRadius": { "type": "number", "description": "The outer radius of the ring." },
+        "thetaSegments": { "type": "number", "description": "Number of segments. A higher number means the ring will be more round. Minimum is 3." },
+        "phiSegments": { "type": "number", "description": "Number of segments per ring segment. Minimum is 1." },
+        "thetaStart": { "type": "number", "description": "Starting angle in radians." },
+        "thetaLength": { "type": "number", "description": "Central angle in radians." }
+      }
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/AnalyticLightNode.schema.json",
+  "title": "AnalyticLightNode",
+  "description": "Base class for analytic light nodes.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "AnalyticLightNode" },
+    "extends": { "const": "LightingNode" },
+    "source": { "const": "src/nodes/lighting/AnalyticLightNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new analytic light node.",
+      "properties": {
+        "light": {
+          "type": "object",
+          "description": "The light source.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "object",
+          "description": "The light's color value."
+        },
+        "colorNode": {
+          "type": "object",
+          "description": "The light's color node. Points to colorNode of the light source, if set. Otherwise it creates a uniform node based on AnalyticLightNode#color."
+        },
+        "isAnalyticLightNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "light": {
+          "type": "object",
+          "description": "The light source.",
+          "default": null
+        },
+        "originalColorNode": {
+          "type": "object",
+          "description": "This property is used to retain a reference to the original value of AnalyticLightNode#colorNode. The final color node is represented by a different node when using shadows.",
+          "default": null
+        },
+        "shadowColorNode": {
+          "type": "object",
+          "description": "Represents the light's shadow color.",
+          "default": null
+        },
+        "shadowNode": {
+          "type": "object",
+          "description": "Represents the light's shadow.",
+          "default": null
+        },
+        "updateType": {
+          "type": "string",
+          "description": "Overwritten since analytic light nodes are updated once per frame.",
+          "default": "frame"
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getLightVector": {
+          "type": "object",
+          "description": "Returns a node representing a direction vector which points from the current position in view space to the light's position in view space.",
+          "properties": {
+            "builder": { "type": "object", "description": "The builder object used for setting up the light." },
+            "returns": { "type": "object" }
+          }
+        },
+        "setup": {
+          "type": "object",
+          "description": "Unlike most other nodes, lighting nodes do not return a output node in Node#setup. The main purpose of lighting nodes is to configure the current LightingModel and/or invocate the respective interface methods.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "setupDirect": {
+          "type": "object",
+          "description": "Sets up the direct lighting for the analytic light node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The builder object used for setting up the light." }
+          }
+        },
+        "setupDirectRectArea": {
+          "type": "object",
+          "description": "Sets up the direct rect area lighting for the analytic light node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The builder object used for setting up the light." }
+          }
+        },
+        "setupShadow": {
+          "type": "object",
+          "description": "Setups the shadow for this light. This method is only executed if the light cast shadows and the current build object receives shadows. It incorporates shadows into the lighting computation.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "setupShadowNode": {
+          "type": "object",
+          "description": "Setups the shadow node for this light. The method exists so concrete light classes can setup different types of shadow nodes."
+        },
+        "update": {
+          "type": "object",
+          "description": "The update method is used to update light uniforms per frame. Potentially overwritten in concrete light nodes to update light specific uniforms.",
+          "properties": {
+            "frame": { "type": "object", "description": "A reference to the current node frame." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

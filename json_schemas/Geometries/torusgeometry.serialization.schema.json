@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Geometries/TorusGeometry.serialization.schema.json",
+  "title": "TorusGeometry (Serialization)",
+  "description": "JSON serialization format produced by TorusGeometry.toJSON().",
+  "type": "object",
+  "required": ["type", "uuid"],
+  "properties": {
+    "type": { "type": "string", "description": "The class name." },
+    "uuid": { "type": "string", "description": "The UUID of the geometry." },
+    "name": { "type": "string", "description": "The name of the geometry." },
+    "data": {
+      "type": "object",
+      "description": "The serialized geometry data.",
+      "properties": {
+        "radius": { "type": "number", "description": "Radius of the torus, from the center of the torus to the center of the tube." },
+        "tube": { "type": "number", "description": "Radius of the tube. Must be smaller than radius." },
+        "radialSegments": { "type": "number", "description": "The number of radial segments." },
+        "tubularSegments": { "type": "number", "description": "The number of tubular segments." },
+        "arc": { "type": "number", "description": "Central angle in radians." }
+      }
+    }
+  },
+  "$defs": {}
+}

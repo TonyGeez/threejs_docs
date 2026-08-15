@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/WorkgroupInfoElementNode.serialization.schema.json",
+  "title": "WorkgroupInfoElementNode (Serialization)",
+  "description": "JSON serialization format produced by WorkgroupInfoElementNode.toJSON().",
+  "type": "object",
+  "required": ["workgroupInfoNode", "indexNode"],
+  "properties": {
+    "workgroupInfoNode": { "type": "object", "description": "The workgroup info node." },
+    "indexNode": { "type": "object", "description": "The index node that defines the element access." }
+  },
+  "$defs": {}
+}

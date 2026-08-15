@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ContextNode.schema.json",
+  "title": "ContextNode",
+  "description": "This node can be used as a context management component for another node. NodeBuilder performs its node building process in a specific context and this node allows the modify the context.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ContextNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/core/ContextNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new context node.",
+      "properties": {
+        "node": {
+          "type": "object",
+          "description": "The node whose context should be modified."
+        },
+        "context": {
+          "type": "object",
+          "description": "The modified context data.",
+          "default": {}
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "type": "object",
+          "description": "The modified context data.",
+          "default": {}
+        },
+        "isContextNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "node": {
+          "type": "object",
+          "description": "The node whose context should be modified."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getMemberType": {
+          "type": "object",
+          "description": "This method is overwritten to ensure it returns the member type of ContextNode#node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "name": { "type": "string", "description": "The member name." }
+          }
+        },
+        "getNodeType": {
+          "type": "object",
+          "description": "This method is overwritten to ensure it returns the type of ContextNode#node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getReference": {
+          "type": "object",
+          "description": "This method is overwritten to ensure it returns the reference to ContextNode#node."
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PointLightNode.serialization.schema.json",
+  "title": "PointLightNode (Serialization)",
+  "description": "JSON serialization format produced by PointLightNode.toJSON().",
+  "type": "object",
+  "required": ["light"],
+  "properties": {
+    "light": { "type": "object", "description": "The point light source." }
+  },
+  "$defs": {}
+}

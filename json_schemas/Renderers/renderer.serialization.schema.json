@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/Renderer.serialization.schema.json",
+  "title": "Renderer (Serialization)",
+  "description": "JSON serialization format produced by Renderer.toJSON().",
+  "type": "object",
+  "required": ["isRenderer"],
+  "properties": {
+    "isRenderer": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+    "alpha": { "type": "boolean", "description": "Whether the default framebuffer should be transparent or opaque.", "default": true },
+    "depth": { "type": "boolean", "description": "Whether the default framebuffer should have a depth buffer or not.", "default": true },
+    "stencil": { "type": "boolean", "description": "Whether the default framebuffer should have a stencil buffer or not.", "default": false },
+    "logarithmicDepthBuffer": { "type": "boolean", "description": "Whether logarithmic depth buffer is enabled or not.", "default": false },
+    "outputColorSpace": { "type": "string", "description": "Defines the output color space of the renderer.", "default": "SRGBColorSpace" },
+    "toneMapping": { "type": "number", "description": "Defines the tone mapping of the renderer.", "default": "NoToneMapping" },
+    "toneMappingExposure": { "type": "number", "description": "Defines the tone mapping exposure.", "default": 1 }
+  },
+  "$defs": {}
+}

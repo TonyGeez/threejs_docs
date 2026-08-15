@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Interpolant.serialization.schema.json",
+  "title": "Interpolant (Serialization)",
+  "description": "JSON serialization format produced by Interpolant.toJSON().",
+  "type": "object",
+  "required": ["parameterPositions", "sampleValues", "sampleSize", "resultBuffer"],
+  "properties": {
+    "parameterPositions": { "type": "array", "description": "The parameter positions." },
+    "sampleValues": { "type": "array", "description": "The sample values." },
+    "sampleSize": { "type": "number", "description": "The sample size" },
+    "resultBuffer": { "type": "array", "description": "The result buffer." }
+  },
+  "$defs": {}
+}

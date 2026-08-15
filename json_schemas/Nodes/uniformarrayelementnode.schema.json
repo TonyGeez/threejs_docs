@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/UniformArrayElementNode.schema.json",
+  "title": "UniformArrayElementNode",
+  "description": "Represents the element access on uniform array nodes.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "UniformArrayElementNode" },
+    "extends": { "const": "ArrayElementNode" },
+    "source": { "const": "src/nodes/accessors/UniformArrayNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new buffer node.",
+      "properties": {
+        "uniformArrayNode": {
+          "type": "object",
+          "description": "The uniform array node to access."
+        },
+        "indexNode": {
+          "type": "object",
+          "description": "The index data that define the position of the accessed element in the array."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isUniformArrayElementNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

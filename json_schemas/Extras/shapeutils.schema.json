@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/ShapeUtils.schema.json",
+  "title": "ShapeUtils",
+  "description": "A class containing utility functions for shapes.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ShapeUtils" },
+    "extends": { "const": null },
+    "source": { "const": "src/extras/ShapeUtils.js" },
+    "constructor": {
+      "type": "object",
+      "description": "A class containing utility functions for shapes.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "area": {
+          "type": "object",
+          "description": "Calculate area of a ( 2D ) contour polygon.",
+          "properties": {
+            "contour": { "type": "array", "description": "An array of 2D points.", "items": { "$ref": "#/$defs/Vector2" } },
+            "returns": { "type": "number" }
+          }
+        },
+        "isClockWise": {
+          "type": "object",
+          "description": "Returns true if the given contour uses a clockwise winding order.",
+          "properties": {
+            "pts": { "type": "array", "description": "An array of 2D points defining a polygon.", "items": { "$ref": "#/$defs/Vector2" } },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "triangulateShape": {
+          "type": "object",
+          "description": "Triangulates the given shape definition.",
+          "properties": {
+            "contour": { "type": "array", "description": "An array of 2D points defining the contour.", "items": { "$ref": "#/$defs/Vector2" } },
+            "holes": { "type": "array", "description": "An array that holds arrays of 2D points defining the holes." },
+            "returns": { "type": "array" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Vector2": {
+      "type": "object",
+      "description": "A 2D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    }
+  }
+}

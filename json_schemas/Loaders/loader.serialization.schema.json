@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/Loader.serialization.schema.json",
+  "title": "Loader (Serialization)",
+  "description": "JSON serialization format produced by Loader.toJSON().",
+  "type": "object",
+  "required": [],
+  "properties": {
+    "crossOrigin": { "type": "string", "description": "The crossOrigin string to implement CORS for loading the url from a different domain that allows CORS.", "default": "anonymous" },
+    "path": { "type": "string", "description": "The base path from which the asset will be loaded." },
+    "resourcePath": { "type": "string", "description": "The base path from which additional resources like textures will be loaded." },
+    "withCredentials": { "type": "boolean", "description": "Whether the XMLHttpRequest uses credentials.", "default": false }
+  },
+  "$defs": {}
+}

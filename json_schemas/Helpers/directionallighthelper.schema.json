@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Helpers/DirectionalLightHelper.schema.json",
+  "title": "DirectionalLightHelper",
+  "description": "Helper object to assist with visualizing a DirectionalLight's effect on the scene. This consists of plane and a line representing the light's position and direction.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "DirectionalLightHelper" },
+    "extends": { "const": "Object3D" },
+    "source": { "const": "src/helpers/DirectionalLightHelper.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new directional light helper.",
+      "properties": {
+        "light": {
+          "$ref": "#/$defs/DirectionalLight",
+          "description": "The light to be visualized."
+        },
+        "size": {
+          "type": "number",
+          "description": "The dimensions of the plane.",
+          "default": 1
+        },
+        "color": {
+          "type": "number",
+          "description": "The helper's color. If not set, the helper will take the color of the light."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "number",
+          "description": "The color parameter passed in the constructor. If not set, the helper will take the color of the light."
+        },
+        "light": {
+          "$ref": "#/$defs/DirectionalLight",
+          "description": "The light being visualized."
+        },
+        "lightPlane": {
+          "type": "object",
+          "description": "Contains the line showing the location of the directional light."
+        },
+        "targetLine": {
+          "type": "object",
+          "description": "Represents the target line of the directional light."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "dispose": {
+          "type": "object",
+          "description": "Frees the GPU-related resources allocated by this instance. Call this method whenever this instance is no longer used in your app."
+        },
+        "update": {
+          "type": "object",
+          "description": "Updates the helper to match the position and direction of the light being visualized."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "DirectionalLight": {
+      "type": "object",
+      "description": "A light that gets emitted in a specific direction."
+    }
+  }
+}

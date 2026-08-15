@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/GLBufferAttribute.serialization.schema.json",
+  "title": "GLBufferAttribute (Serialization)",
+  "description": "JSON serialization format produced by GLBufferAttribute.toJSON().",
+  "type": "object",
+  "required": ["itemSize", "type", "count", "normalized"],
+  "properties": {
+    "itemSize": { "type": "number", "description": "The item size." },
+    "type": { "type": "number", "description": "The native data type." },
+    "count": { "type": "number", "description": "The expected number of vertices in VBO." },
+    "normalized": { "type": "boolean", "description": "Whether the data are normalized or not." },
+    "name": { "type": "string", "description": "The name of the buffer attribute." }
+  }
+}

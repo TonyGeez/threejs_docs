@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ScreenNode.serialization.schema.json",
+  "title": "ScreenNode (Serialization)",
+  "description": "JSON serialization format produced by ScreenNode.toJSON().",
+  "type": "object",
+  "required": ["scope"],
+  "properties": {
+    "scope": { "type": "string", "description": "The node represents different metric depending on which scope is selected." }
+  },
+  "$defs": {}
+}

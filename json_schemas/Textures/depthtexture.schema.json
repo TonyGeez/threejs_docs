@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Textures/DepthTexture.schema.json",
+  "title": "DepthTexture",
+  "description": "This class can be used to automatically save the depth information of a rendering into a texture.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "DepthTexture" },
+    "extends": { "const": "Texture" },
+    "source": { "const": "src/textures/DepthTexture.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new depth texture.",
+      "properties": {
+        "width": {
+          "type": "number",
+          "description": "The width of the texture."
+        },
+        "height": {
+          "type": "number",
+          "description": "The height of the texture."
+        },
+        "type": {
+          "type": "number",
+          "description": "The texture type.",
+          "default": "UnsignedIntType"
+        },
+        "mapping": {
+          "type": "number",
+          "description": "The texture mapping.",
+          "default": "Texture.DEFAULT_MAPPING"
+        },
+        "wrapS": {
+          "type": "number",
+          "description": "The wrapS value.",
+          "default": "ClampToEdgeWrapping"
+        },
+        "wrapT": {
+          "type": "number",
+          "description": "The wrapT value.",
+          "default": "ClampToEdgeWrapping"
+        },
+        "magFilter": {
+          "type": "number",
+          "description": "The mag filter value.",
+          "default": "LinearFilter"
+        },
+        "minFilter": {
+          "type": "number",
+          "description": "The min filter value.",
+          "default": "LinearFilter"
+        },
+        "anisotropy": {
+          "type": "number",
+          "description": "The anisotropy value.",
+          "default": "Texture.DEFAULT_ANISOTROPY"
+        },
+        "format": {
+          "type": "number",
+          "description": "The texture format.",
+          "default": "DepthFormat"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "depth": {
+          "type": "number",
+          "description": "The depth of the texture.",
+          "default": 1
+        },
+        "compareFunction": {
+          "type": "number",
+          "description": "Code corresponding to the depth compare function.",
+          "default": null
+        },
+        "flipY": {
+          "type": "boolean",
+          "description": "If set to true, the texture is flipped along the vertical axis when uploaded to the GPU. Overwritten and set to false by default.",
+          "default": false
+        },
+        "generateMipmaps": {
+          "type": "boolean",
+          "description": "Whether to generate mipmaps (if possible) for a texture. Overwritten and set to false by default.",
+          "default": false
+        },
+        "isDepthTexture": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

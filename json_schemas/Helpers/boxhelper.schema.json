@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Helpers/BoxHelper.schema.json",
+  "title": "BoxHelper",
+  "description": "Helper object to graphically show the world-axis-aligned bounding box around an object. The actual bounding box is handled with Box3, this is just a visual helper for debugging. It can be automatically resized with BoxHelper#update when the object it's created from is transformed. Note that the object must have a geometry for this to work, so it won't work with sprites.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "BoxHelper" },
+    "extends": { "const": "LineSegments" },
+    "source": { "const": "src/helpers/BoxHelper.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new box helper.",
+      "properties": {
+        "object": {
+          "$ref": "#/$defs/Object3D",
+          "description": "The 3D object to show the world-axis-aligned bounding box."
+        },
+        "color": {
+          "type": "number",
+          "description": "The box's color.",
+          "default": "0xffff00"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "object": {
+          "$ref": "#/$defs/Object3D",
+          "description": "The 3D object being visualized."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "dispose": {
+          "type": "object",
+          "description": "Frees the GPU-related resources allocated by this instance. Call this method whenever this instance is no longer used in your app."
+        },
+        "setFromObject": {
+          "type": "object",
+          "description": "Updates the wireframe box for the passed object.",
+          "properties": {
+            "object": { "$ref": "#/$defs/Object3D", "description": "The 3D object to create the helper for." }
+          }
+        },
+        "update": {
+          "type": "object",
+          "description": "Updates the helper's geometry to match the dimensions of the object, including any children."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Object3D": {
+      "type": "object",
+      "description": "The base class for most objects in three.js."
+    }
+  }
+}

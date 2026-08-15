@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Cameras/OrthographicCamera.serialization.schema.json",
+  "title": "OrthographicCamera (Serialization)",
+  "description": "JSON serialization format produced by OrthographicCamera.toJSON().",
+  "type": "object",
+  "required": ["left", "right", "top", "bottom", "near", "far"],
+  "properties": {
+    "left": {
+      "type": "number",
+      "description": "The left plane of the camera's frustum.",
+      "default": -1
+    },
+    "right": {
+      "type": "number",
+      "description": "The right plane of the camera's frustum.",
+      "default": 1
+    },
+    "top": {
+      "type": "number",
+      "description": "The top plane of the camera's frustum.",
+      "default": 1
+    },
+    "bottom": {
+      "type": "number",
+      "description": "The bottom plane of the camera's frustum.",
+      "default": -1
+    },
+    "near": {
+      "type": "number",
+      "description": "The camera's near plane. The valid range is greater than 0 and less than the current value of OrthographicCamera#far. Note that, unlike for the PerspectiveCamera, 0 is a valid value for an orthographic camera's near plane.",
+      "default": 0.1
+    },
+    "far": {
+      "type": "number",
+      "description": "The camera's far plane. Must be greater than the current value of OrthographicCamera#near.",
+      "default": 2000
+    },
+    "zoom": {
+      "type": "number",
+      "description": "The zoom factor of the camera.",
+      "default": 1
+    }
+  },
+  "$defs": {}
+}

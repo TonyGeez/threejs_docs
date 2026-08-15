@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Objects/Skeleton.serialization.schema.json",
+  "title": "Skeleton (Serialization)",
+  "description": "JSON serialization format produced by Skeleton.toJSON().",
+  "type": "object",
+  "required": ["uuid", "bones"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the skeleton." },
+    "bones": {
+      "type": "array",
+      "description": "An array of bone UUIDs.",
+      "items": { "type": "string" }
+    },
+    "boneInverses": {
+      "type": "array",
+      "description": "An array of bone inverse matrices.",
+      "items": { "type": "array", "items": { "type": "number" } }
+    }
+  },
+  "$defs": {}
+}

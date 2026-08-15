@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Animation/PropertyBinding.schema.json",
+  "title": "PropertyBinding",
+  "description": "This holds a reference to a real property in the scene graph; used internally.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PropertyBinding" },
+    "extends": { "const": null },
+    "source": { "const": "src/animation/PropertyBinding.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new property binding.",
+      "properties": {
+        "rootNode": { "type": "object", "description": "The root node." },
+        "path": { "type": "string", "description": "The parsed path." },
+        "parsedPath": { "type": "object", "description": "An object holding information about the path." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "node": {
+          "type": "object",
+          "description": "The object owns the animated property."
+        },
+        "parsedPath": {
+          "type": "object",
+          "description": "An object holding information about the path."
+        },
+        "path": {
+          "type": "string",
+          "description": "The object path to the animated property."
+        },
+        "rootNode": {
+          "type": "object",
+          "description": "The root node."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "bind": {
+          "type": "object",
+          "description": "Creates a getter / setter pair for the property tracked by this binding.",
+          "properties": { "returns": { "$ref": "#" } }
+        },
+        "unbind": {
+          "type": "object",
+          "description": "Unbinds the property."
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "create": {
+          "type": "object",
+          "description": "Factory method for creating a property binding from the given parameters.",
+          "properties": {
+            "root": { "type": "object", "description": "The root node." },
+            "path": { "type": "string", "description": "The parsed path." },
+            "parsedPath": { "type": "object", "description": "An object holding information about the path." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "findNode": {
+          "type": "object",
+          "description": "Searches for a node in the hierarchy of the given root object by the given node name.",
+          "properties": {
+            "root": { "type": "object", "description": "The root object." },
+            "nodeName": { "type": "string", "description": "The name of the node." },
+            "returns": { "type": "object" }
+          }
+        },
+        "parseTrackName": {
+          "type": "object",
+          "description": "Parses the given track name (an object path to an animated property) and returns an object with information about the path.",
+          "properties": {
+            "trackName": { "type": "string", "description": "The track name to parse." },
+            "returns": { "type": "object" }
+          }
+        },
+        "sanitizeNodeName": {
+          "type": "object",
+          "description": "Replaces spaces with underscores and removes unsupported characters from node names, to ensure compatibility with parseTrackName().",
+          "properties": {
+            "name": { "type": "string", "description": "Node name to be sanitized." },
+            "returns": { "type": "string" }
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "description": "Supported track name forms.",
+      "items": { "type": "string" },
+      "default": [
+        "nodeName.property",
+        "nodeName.property[accessor]",
+        "nodeName.material.property[accessor]",
+        "uuid.property[accessor]",
+        "uuid.objectName[objectIndex].propertyName[propertyIndex]",
+        "parentName/nodeName.property",
+        "parentName/parentName/nodeName.property[index]",
+        ".bone[Armature.DEF_cog].position",
+        "scene:helium_balloon_model:helium_balloon_model.position"
+      ]
+    }
+  }
+}

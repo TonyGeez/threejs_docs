@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ProjectorLightNode.schema.json",
+  "title": "ProjectorLightNode",
+  "description": "An implementation of a projector light node.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ProjectorLightNode" },
+    "extends": { "const": "SpotLightNode" },
+    "source": { "const": "src/nodes/lighting/ProjectorLightNode.js" },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "computeSpotAttenuation": {
+          "type": "object",
+          "description": "Overwrites the default implementation to compute projection attenuation.",
+          "properties": {
+            "builder": { "type": "object", "description": "The node builder." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

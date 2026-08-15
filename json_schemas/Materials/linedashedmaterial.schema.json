@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Materials/LineDashedMaterial.schema.json",
+  "title": "LineDashedMaterial",
+  "description": "A material for rendering line primitives.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "LineDashedMaterial" },
+    "extends": { "const": "LineBasicMaterial" },
+    "source": { "const": "src/materials/LineDashedMaterial.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new line dashed material.",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "An object with one or more properties defining the material's appearance. Any property of the material (including any property from inherited materials) can be passed in here. Color values can be passed any type of value accepted by Color#set."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "dashSize": {
+          "type": "number",
+          "description": "The size of the dash. This is both the gap with the stroke.",
+          "default": 3
+        },
+        "gapSize": {
+          "type": "number",
+          "description": "The size of the gap.",
+          "default": 1
+        },
+        "isLineDashedMaterial": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "scale": {
+          "type": "number",
+          "description": "The scale of the dashed part of a line.",
+          "default": 1
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

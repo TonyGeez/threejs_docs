@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/RTTNode.serialization.schema.json",
+  "title": "RTTNode (Serialization)",
+  "description": "JSON serialization format produced by RTTNode.toJSON().",
+  "type": "object",
+  "required": ["node"],
+  "properties": {
+    "node": { "type": "object", "description": "The node to render a texture with." },
+    "width": { "type": "number", "description": "The width of the internal render target." },
+    "height": { "type": "number", "description": "The height of the internal render target." },
+    "options": { "type": "object", "description": "The options for the internal render target." }
+  },
+  "$defs": {}
+}

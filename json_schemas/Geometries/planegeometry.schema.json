@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Geometries/PlaneGeometry.schema.json",
+  "title": "PlaneGeometry",
+  "description": "A geometry class for representing a plane.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PlaneGeometry" },
+    "extends": { "const": "BufferGeometry" },
+    "source": { "const": "src/geometries/PlaneGeometry.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new plane geometry.",
+      "properties": {
+        "width": {
+          "type": "number",
+          "description": "The width along the X axis.",
+          "default": 1
+        },
+        "height": {
+          "type": "number",
+          "description": "The height along the Y axis",
+          "default": 1
+        },
+        "widthSegments": {
+          "type": "number",
+          "description": "The number of segments along the X axis.",
+          "default": 1
+        },
+        "heightSegments": {
+          "type": "number",
+          "description": "The number of segments along the Y axis.",
+          "default": 1
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "Holds the constructor parameters that have been used to generate the geometry. Any modification after instantiation does not change the geometry."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "fromJSON": {
+          "type": "object",
+          "description": "Factory method for creating an instance of this class from the given JSON object.",
+          "properties": {
+            "data": { "type": "object", "description": "A JSON object representing the serialized geometry." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

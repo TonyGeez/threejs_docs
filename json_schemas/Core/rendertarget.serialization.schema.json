@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/RenderTarget.serialization.schema.json",
+  "title": "RenderTarget (Serialization)",
+  "description": "JSON serialization format produced by RenderTarget.toJSON().",
+  "type": "object",
+  "required": ["width", "height", "depth"],
+  "properties": {
+    "width": { "type": "number", "description": "The width of the render target." },
+    "height": { "type": "number", "description": "The height of the render target." },
+    "depth": { "type": "number", "description": "The depth of the render target." },
+    "depthBuffer": { "type": "boolean", "description": "Whether to allocate a depth buffer or not." },
+    "stencilBuffer": { "type": "boolean", "description": "Whether to allocate a stencil buffer or not." },
+    "samples": { "type": "number", "description": "The number of MSAA samples." }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/Uint32BufferAttribute.schema.json",
+  "title": "Uint32BufferAttribute",
+  "description": "Convenient class that can be used when creating a UInt32 buffer attribute with a plain Array instance.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Uint32BufferAttribute" },
+    "extends": { "const": "BufferAttribute" },
+    "source": { "const": "src/core/BufferAttribute.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new buffer attribute.",
+      "properties": {
+        "array": { "type": "array", "description": "The array holding the attribute data." },
+        "itemSize": { "type": "number", "description": "The item size." },
+        "normalized": { "type": "boolean", "description": "Whether the data are normalized or not.", "default": false }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Objects/Line.serialization.schema.json",
+  "title": "Line (Serialization)",
+  "description": "JSON serialization format produced by Line.toJSON().",
+  "type": "object",
+  "required": ["uuid", "type"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the line." },
+    "type": { "type": "string", "description": "The class type name." },
+    "name": { "type": "string", "description": "The name of the line." },
+    "geometry": { "type": "string", "description": "The UUID of the geometry." },
+    "material": { "type": "string", "description": "The UUID of the material." },
+    "matrix": { "type": "array", "items": { "type": "number" }, "description": "The local transformation matrix." }
+  },
+  "$defs": {}
+}

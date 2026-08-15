@@ -1,0 +1,1154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/NodeBuilder.schema.json",
+  "title": "NodeBuilder",
+  "description": "Base class for builders which generate a shader program based on a 3D object and its node material definition.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "NodeBuilder" },
+    "extends": { "const": null },
+    "source": { "const": "src/nodes/core/NodeBuilder.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new node builder.",
+      "properties": {
+        "object": {
+          "type": "object",
+          "description": "The 3D object."
+        },
+        "renderer": {
+          "type": "object",
+          "description": "The current renderer."
+        },
+        "parser": {
+          "type": "object",
+          "description": "A reference to a node parser."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "activeStack": {
+          "type": "object",
+          "description": "The active stack nodes."
+        },
+        "attributes": {
+          "type": "array",
+          "description": "This array holds the node attributes of this builder created via AttributeNode."
+        },
+        "bindGroups": {
+          "type": "array",
+          "description": "Reference to the array of bind groups."
+        },
+        "bindings": {
+          "type": "object",
+          "description": "This dictionary holds the bindings for each shader stage."
+        },
+        "bindingsIndexes": {
+          "type": "object",
+          "description": "This dictionary maintains the binding indices per bind group."
+        },
+        "bufferAttributes": {
+          "type": "array",
+          "description": "This array holds the node attributes of this builder created via BufferAttributeNode."
+        },
+        "buildStage": {
+          "type": "string",
+          "description": "The current build stage."
+        },
+        "cache": {
+          "type": "object",
+          "description": "The builder's cache."
+        },
+        "camera": {
+          "type": "object",
+          "description": "The camera the 3D object is rendered with.",
+          "default": null
+        },
+        "chain": {
+          "type": "array",
+          "description": "A chain of nodes. Used to check recursive calls in node-graph."
+        },
+        "clippingContext": {
+          "type": "object",
+          "description": "The current clipping context."
+        },
+        "codes": {
+          "type": "object",
+          "description": "This dictionary holds the (native) node codes of this builder. The codes are maintained in an array for each shader stage."
+        },
+        "computeShader": {
+          "type": "object",
+          "description": "The generated compute shader."
+        },
+        "context": {
+          "type": "object",
+          "description": "The builder's context."
+        },
+        "currentFunctionNode": {
+          "type": "object",
+          "description": "Reference to the current function node.",
+          "default": null
+        },
+        "currentNode": {
+          "type": "object",
+          "description": "A reference the current node which is the last node in the chain of nodes."
+        },
+        "declarations": {
+          "type": "object",
+          "description": "This dictionary holds the declarations for each shader stage."
+        },
+        "environmentNode": {
+          "type": "object",
+          "description": "A reference to the current environment node.",
+          "default": null
+        },
+        "flow": {
+          "type": "object",
+          "description": "Current code flow. All code generated in this stack will be stored in .flow."
+        },
+        "flowCode": {
+          "type": "string",
+          "description": "Nodes code from .flowNodes."
+        },
+        "flowNodes": {
+          "type": "array",
+          "description": "Nodes used in the primary flow of code generation."
+        },
+        "functionNode": {
+          "type": "object",
+          "description": "The current TSL function(Fn) call node.",
+          "default": null
+        },
+        "fogNode": {
+          "type": "object",
+          "description": "A reference to the current fog node.",
+          "default": null
+        },
+        "fragmentShader": {
+          "type": "object",
+          "description": "The generated fragment shader."
+        },
+        "geometry": {
+          "type": "object",
+          "description": "The geometry of the 3D object."
+        },
+        "globalCache": {
+          "type": "object",
+          "description": "Since the NodeBuilder#cache might be temporarily overwritten by other caches, this member retains the reference to the builder's own cache.",
+          "default": "this.cache"
+        },
+        "hashNodes": {
+          "type": "object",
+          "description": "A dictionary that assigns each node to a unique hash."
+        },
+        "lightsNode": {
+          "type": "object",
+          "description": "A reference to the current lights node.",
+          "default": null
+        },
+        "material": {
+          "type": "object",
+          "description": "The material of the 3D object."
+        },
+        "nodes": {
+          "type": "array",
+          "description": "A list of all nodes the builder is processing for this 3D object."
+        },
+        "object": {
+          "type": "object",
+          "description": "The 3D object."
+        },
+        "observer": {
+          "type": "object",
+          "description": "A reference to a node material observer.",
+          "default": null
+        },
+        "parser": {
+          "type": "object",
+          "description": "A reference to a node parser."
+        },
+        "renderer": {
+          "type": "object",
+          "description": "The current renderer."
+        },
+        "scene": {
+          "type": "object",
+          "description": "The scene the 3D object belongs to.",
+          "default": null
+        },
+        "sequentialNodes": {
+          "type": "array",
+          "description": "A list of all sequential nodes."
+        },
+        "shaderStage": {
+          "type": "string",
+          "description": "The current shader stage."
+        },
+        "stack": {
+          "type": "object",
+          "description": "The current stack. This reflects the current process in the code block hierarchy, it is useful to know if the current process is inside a conditional for example."
+        },
+        "stackNodes": {
+          "type": "array",
+          "description": "List of stack nodes. The current stack hierarchy is stored in an array."
+        },
+        "structs": {
+          "type": "object",
+          "description": "This dictionary holds the output structs of the builder. The structs are maintained in an array for each shader stage."
+        },
+        "subBuildLayer": {
+          "type": "object",
+          "description": "Returns the current sub-build layer."
+        },
+        "subBuildFunction": {
+          "type": "object",
+          "description": "The current sub-build TSL function(Fn).",
+          "default": null
+        },
+        "subBuildLayers": {
+          "type": "array",
+          "description": "The sub-build layers.",
+          "default": []
+        },
+        "tab": {
+          "type": "string",
+          "description": "A tab value. Used for shader string generation.",
+          "default": "\t"
+        },
+        "types": {
+          "type": "object",
+          "description": "This dictionary holds the types of the builder."
+        },
+        "uniforms": {
+          "type": "object",
+          "description": "This dictionary holds the node uniforms of the builder. The uniforms are maintained in an array for each shader stage."
+        },
+        "updateAfterNodes": {
+          "type": "array",
+          "description": "A list of all nodes which Node#updateAfter method should be executed."
+        },
+        "updateBeforeNodes": {
+          "type": "array",
+          "description": "A list of all nodes which Node#updateBefore method should be executed."
+        },
+        "updateNodes": {
+          "type": "array",
+          "description": "A list of all nodes which Node#update method should be executed."
+        },
+        "vars": {
+          "type": "object",
+          "description": "This dictionary holds the node variables of this builder. The variables are maintained in an array for each shader stage. This dictionary is also used to count the number of variables according to their type (const, vars)."
+        },
+        "varyings": {
+          "type": "array",
+          "description": "This array holds the node varyings of this builder."
+        },
+        "vertexShader": {
+          "type": "object",
+          "description": "The generated vertex shader."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "addChain": {
+          "type": "object",
+          "description": "Adds the given node to the internal node chain. This is used to check recursive calls in node-graph.",
+          "properties": {
+            "node": { "type": "object", "description": "The node to add." }
+          }
+        },
+        "addContext": {
+          "type": "object",
+          "description": "Adds context data to the builder's current context.",
+          "properties": {
+            "context": { "type": "object", "description": "The context to add." }
+          }
+        },
+        "addFlow": {
+          "type": "object",
+          "description": "Adds the Node to a target flow so that it can generate code in the 'generate' process.",
+          "properties": {
+            "shaderStage": { "type": "string", "description": "The shader stage." },
+            "node": { "type": "object", "description": "The node to add." }
+          }
+        },
+        "addFlowCode": {
+          "type": "object",
+          "description": "Adds a code to the current code flow.",
+          "properties": {
+            "code": { "type": "string", "description": "Shader code." }
+          }
+        },
+        "addFlowCodeHierarchy": {
+          "type": "object",
+          "description": "Adds a code flow based on the code-block hierarchy. This is used so that code-blocks like If,Else create their variables locally if the Node is only used inside one of these conditionals in the current shader stage.",
+          "properties": {
+            "node": { "type": "object", "description": "The node to add." },
+            "codeBlockNode": { "type": "object", "description": "Node-based code-block. Usually 'ConditionalNode'." }
+          }
+        },
+        "addFlowTab": {
+          "type": "object",
+          "description": "Add tab in the code that will be generated so that other snippets respect the current tabulation. Typically used in codes with If,Else."
+        },
+        "addFunction": {
+          "type": "object",
+          "description": "Includes a node in the current function node.",
+          "properties": {
+            "node": { "type": "object", "description": "The node to include." }
+          }
+        },
+        "addLineFlowCode": {
+          "type": "object",
+          "description": "Add a inline-code to the current flow.",
+          "properties": {
+            "code": { "type": "string", "description": "The code to add." },
+            "node": { "type": "object", "description": "Optional Node, can help the system understand if the Node is part of a code-block.", "default": null }
+          }
+        },
+        "addLineFlowCodeBlock": {
+          "type": "object",
+          "description": "Add a inline-code to the current flow code-block.",
+          "properties": {
+            "node": { "type": "object", "description": "The node to add." },
+            "code": { "type": "string", "description": "The code to add." },
+            "conditionalNode": { "type": "object", "description": "Current ConditionalNode" }
+          }
+        },
+        "addNode": {
+          "type": "object",
+          "description": "Adds a node to this builder.",
+          "properties": {
+            "node": { "type": "object", "description": "The node to add." }
+          }
+        },
+        "addSequentialNode": {
+          "type": "object",
+          "description": "It is used to add Nodes that will be used as FRAME and RENDER events, and need to follow a certain sequence in the calls to work correctly. This function should be called after 'setup()' in the 'build()' process to ensure that the child nodes are processed first.",
+          "properties": {
+            "node": { "type": "object", "description": "The node to add." }
+          }
+        },
+        "addStack": {
+          "type": "object",
+          "description": "Adds a stack node to the internal stack."
+        },
+        "addSubBuild": {
+          "type": "object",
+          "description": "Adds a sub-build layer to the node builder.",
+          "properties": {
+            "subBuildLayer": { "type": "object", "description": "The sub-build layer to add." }
+          }
+        },
+        "build": {
+          "type": "object",
+          "description": "Central build method which controls the build for the given object."
+        },
+        "buildCode": {
+          "type": "object",
+          "description": "Controls the code build of the shader stages."
+        },
+        "buildFunctionNode": {
+          "type": "object",
+          "description": "Builds the given shader node.",
+          "properties": {
+            "shaderNode": { "type": "object", "description": "The shader node." }
+          }
+        },
+        "buildFunctionCode": {
+          "type": "object",
+          "description": "Returns the native shader operator name for a given generic name. It is a similar type of method like NodeBuilder#getMethod.",
+          "properties": {
+            "shaderNode": { "type": "object", "description": "The shader node to build the function node with." }
+          }
+        },
+        "checkIntegrity": {
+          "type": "object",
+          "description": "Checks the update types of nodes"
+        },
+        "changeComponentType": {
+          "type": "object",
+          "description": "For a given type this method changes the component type to the given value. E.g. vec4 should be changed to the new component type uint which results in uvec4.",
+          "properties": {
+            "newComponentType": { "type": "string", "description": "The new component type." }
+          }
+        },
+        "createCubeRenderTarget": {
+          "type": "object",
+          "description": "Factory method for creating an instance of CubeRenderTarget with the given dimensions and options.",
+          "properties": {
+            "size": { "type": "number", "description": "The size of the cube render target." },
+            "options": { "type": "object", "description": "The options of the cube render target." }
+          }
+        },
+        "createRenderTarget": {
+          "type": "object",
+          "description": "Factory method for creating an instance of RenderTarget with the given dimensions and options.",
+          "properties": {
+            "width": { "type": "number", "description": "The width of the render target." },
+            "height": { "type": "number", "description": "The height of the render target." },
+            "options": { "type": "object", "description": "The options of the render target." }
+          }
+        },
+        "execute": {
+          "type": "object",
+          "description": "Executes the node in a specific build stage."
+        },
+        "flowBuildStage": {
+          "type": "object",
+          "description": "This function can be used to arbitrarily execute the specified build stage outside of the standard build process. For instance, if a node's type depends on properties created by the 'setup' stage, then flowBuildStage(node, 'setup') can be used to execute the setup build stage and access its generated nodes before the standard build process begins.",
+          "properties": {
+            "node": { "type": "object", "description": "The node to execute." },
+            "buildStage": { "type": "string", "description": "The build stage to execute the node in." },
+            "output": { "type": "string", "description": "Expected output type. For example 'vec3'.", "default": null }
+          }
+        },
+        "flowChild": {
+          "type": "object",
+          "description": "Generates a code flow based on a child Node.",
+          "properties": {
+            "node": { "type": "object", "description": "The node to execute." },
+            "output": { "type": "string", "description": "Expected output type. For example 'vec3'.", "default": null }
+          }
+        },
+        "flowNode": {
+          "type": "object",
+          "description": "Executes the node flow based on a root node to generate the final shader code.",
+          "properties": {
+            "node": { "type": "object", "description": "The node to execute." }
+          }
+        },
+        "flowNodeFromShaderStage": {
+          "type": "object",
+          "description": "Executes a flow of code in a different stage. Some nodes like varying() have the ability to compute code in vertex-stage and return the value in fragment-stage even if it is being executed in an input fragment.",
+          "properties": {
+            "shaderStage": { "type": "string", "description": "The shader stage." },
+            "node": { "type": "object", "description": "The node to execute." },
+            "output": { "type": "string", "description": "Expected output type. For example 'vec3'.", "default": null },
+            "propertyName": { "type": "string", "description": "The property name to assign the result.", "default": null }
+          }
+        },
+        "flowShaderNode": {
+          "type": "object",
+          "description": "Generates a code flow based on a TSL function: Fn(). A function code will be generated based on the input."
+        },
+        "flowStagesNode": {
+          "type": "object",
+          "description": "Runs the node flow through all the steps of creation, 'setup', 'analyze', 'generate'.",
+          "properties": {
+            "node": { "type": "object", "description": "The node to execute." },
+            "output": { "type": "string", "description": "Expected output type. For example 'vec3'.", "default": null }
+          }
+        },
+        "format": {
+          "type": "object",
+          "description": "Formats the given shader snippet from a given type into another one. E.g. this method might be used to convert a simple float string \"1.0\" into a vec3 representation: \"vec3<f32>( 1.0 )\".",
+          "properties": {
+            "snippet": { "type": "string", "description": "The shader snippet." },
+            "fromType": { "type": "string", "description": "The source type." },
+            "toType": { "type": "string", "description": "The target type." }
+          }
+        },
+        "generateArray": {
+          "type": "object",
+          "description": "Generates the array shader string for the given type and value.",
+          "properties": {
+            "defaultValues": { "type": "array", "description": "The default values.", "default": null }
+          }
+        },
+        "generateArrayDeclaration": {
+          "type": "object",
+          "description": "Generates the array declaration string."
+        },
+        "generateConst": {
+          "type": "object",
+          "description": "Generates the shader string for the given type and value.",
+          "properties": {
+            "defaultValues": { "type": "array", "description": "The default values.", "default": null }
+          }
+        },
+        "generateStruct": {
+          "type": "object",
+          "description": "Generates the struct shader string.",
+          "properties": {
+            "defaultValues": { "type": "array", "description": "The default values.", "default": null }
+          }
+        },
+        "generateTexture": {
+          "type": "object",
+          "description": "Generates a texture sample shader string for the given texture data.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture." },
+            "textureProperty": { "type": "string", "description": "The texture property name." },
+            "uvSnippet": { "type": "string", "description": "Snippet defining the texture coordinates." }
+          }
+        },
+        "generateTextureLod": {
+          "type": "object",
+          "description": "Generates a texture LOD shader string for the given texture data.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture." },
+            "textureProperty": { "type": "string", "description": "The texture property name." },
+            "uvSnippet": { "type": "string", "description": "Snippet defining the texture coordinates." },
+            "depthSnippet": { "type": "string", "description": "Snippet defining the 0-based texture array index to sample." },
+            "levelSnippet": { "type": "string", "description": "Snippet defining the mip level." }
+          }
+        },
+        "getActiveStack": {
+          "type": "object",
+          "description": "Returns the active stack.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "getAttribute": {
+          "type": "object",
+          "description": "Returns a node attribute for the given name and type.",
+          "properties": {
+            "name": { "type": "string", "description": "The attribute's name." },
+            "type": { "type": "string", "description": "The attribute's type." },
+            "returns": { "$ref": "#/$defs/NodeAttribute" }
+          }
+        },
+        "getAttributes": {
+          "type": "object",
+          "description": "Returns the attribute definitions as a shader string for the given shader stage.",
+          "properties": {
+            "shaderStage": { "type": "string", "description": "The shader stage." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getAttributesArray": {
+          "type": "object",
+          "description": "Returns an array holding all node attributes of this node builder.",
+          "properties": {
+            "returns": { "type": "array" }
+          }
+        },
+        "getBaseStack": {
+          "type": "object",
+          "description": "Returns the base stack.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "getBindGroup": {
+          "type": "object",
+          "description": "Returns an array of node uniform groups for the given group name and shader stage.",
+          "properties": {
+            "groupName": { "type": "string", "description": "The group name." },
+            "shaderStage": { "type": "string", "description": "The shader stage." },
+            "returns": { "type": "array" }
+          }
+        },
+        "getBindGroups": {
+          "type": "object",
+          "description": "Returns the bind groups of the current renderer.",
+          "properties": {
+            "returns": { "type": "array" }
+          }
+        },
+        "getBindings": {
+          "type": "object",
+          "description": "Returns a list bindings of all shader stages separated by groups.",
+          "properties": {
+            "returns": { "type": "array" }
+          }
+        },
+        "getBufferAttribute": {
+          "type": "object",
+          "description": "Returns an instance of NodeAttribute for the given buffer attribute node.",
+          "properties": {
+            "node": { "type": "object", "description": "The buffer attribute node." },
+            "type": { "type": "string", "description": "The node type." },
+            "returns": { "$ref": "#/$defs/NodeAttribute" }
+          }
+        },
+        "getBuildStage": {
+          "type": "object",
+          "description": "Returns the current build stage.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        },
+        "getCache": {
+          "type": "object",
+          "description": "Returns the builder's current cache.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "getCacheFromNode": {
+          "type": "object",
+          "description": "Returns a cache for the given node.",
+          "properties": {
+            "useParentCache": { "type": "boolean", "description": "Whether this node refers to a shared parent cache or not.", "default": true },
+            "returns": { "type": "object" }
+          }
+        },
+        "getClosestSubBuild": {
+          "type": "object",
+          "description": "Returns the closest sub-build layer for the given data.",
+          "properties": {
+            "data": { "type": "object", "description": "The data to get the closest sub-build layer from." }
+          }
+        },
+        "getCode": {
+          "type": "object",
+          "description": "Returns an instance of NodeCode for the given code node.",
+          "properties": {
+            "node": { "type": "object", "description": "The code node." },
+            "type": { "type": "string", "description": "The node type." },
+            "shaderStage": { "type": "string", "description": "The shader stage.", "default": "this.shaderStage" },
+            "returns": { "$ref": "#/$defs/NodeCode" }
+          }
+        },
+        "getCodeArray": {
+          "type": "object",
+          "description": "Returns the native code definitions as a shader string for the given shader stage.",
+          "properties": {
+            "shaderStage": { "type": "string", "description": "The shader stage." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getComponentType": {
+          "type": "object",
+          "description": "Returns the component type for a given type.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        },
+        "getComponentTypeFromTexture": {
+          "type": "object",
+          "description": "Returns the component type of a given texture.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getContext": {
+          "type": "object",
+          "description": "Returns the builder's current context.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "getDataFromNode": {
+          "type": "object",
+          "description": "The builder maintains (cached) data for each node during the building process. This method can be used to get these data for a specific shader stage and cache.",
+          "properties": {
+            "node": { "type": "object", "description": "The node to get the data for." },
+            "shaderStage": { "type": "string", "description": "The shader stage.", "default": "this.shaderStage" },
+            "cache": { "type": "object", "description": "An optional cache.", "default": null }
+          }
+        },
+        "getDrawIndex": {
+          "type": "object",
+          "description": "Returns the drawIndex input variable as a native shader string. Only relevant for WebGL and its WEBGL_multi_draw extension.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        },
+        "getElementType": {
+          "type": "object",
+          "description": "Returns the element type for a given type.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        },
+        "getFlowData": {
+          "type": "object",
+          "description": "Gets the current flow data based on a Node.",
+          "properties": {
+            "node": { "type": "object", "description": "Node that the flow was started." },
+            "shaderStage": { "type": "string", "description": "The shader stage." }
+          }
+        },
+        "getFragCoord": {
+          "type": "object",
+          "description": "Returns the fragCoord input variable as a native shader string.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        },
+        "getFrontFacing": {
+          "type": "object",
+          "description": "Returns the frontFacing input variable as a native shader string.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        },
+        "getFunctionOperator": {
+          "type": "object",
+          "description": "Returns the native shader operator name for a given generic name. It is a similar type of method like NodeBuilder#getMethod.",
+          "properties": {
+            "shaderNode": { "type": "object", "description": "The operator name to resolve." }
+          }
+        },
+        "getHash": {
+          "type": "object",
+          "description": "Returns the hash of this node builder.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        },
+        "getInstanceIndex": {
+          "type": "object",
+          "description": "Contextually returns either the vertex stage instance index builtin or the linearized index of an compute invocation within a grid of workgroups.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        },
+        "getIntegerType": {
+          "type": "object",
+          "description": "Returns the integer type pendant for the given type.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        },
+        "getMethod": {
+          "type": "object",
+          "description": "Returns the native shader method name for a given generic name. E.g. the method name textureDimensions matches the WGSL name but must be resolved to textureSize in GLSL.",
+          "properties": {
+            "method": { "type": "string", "description": "The method name to resolve." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getNodeFromHash": {
+          "type": "object",
+          "description": "Returns a node for the given hash, see NodeBuilder#setHashNode.",
+          "properties": {
+            "hash": { "type": "string", "description": "The hash of the node." },
+            "returns": { "type": "object" }
+          }
+        },
+        "getProperties": {
+          "type": "object",
+          "description": "Returns the properties for the given node and shader stage. Properties are typically used within a build stage to reference a node's child node or nodes manually assigned to the properties in a separate build stage. A typical usage pattern for defining nodes manually would be assigning dependency nodes to the current node's properties in the setup stage and building those properties in the generate stage.",
+          "properties": {
+            "node": { "type": "object", "description": "The node to get the properties for." },
+            "shaderStage": { "type": "string", "description": "The shader stage.", "default": "any" }
+          }
+        },
+        "getOutputStructName": {
+          "type": "object",
+          "description": "Returns the output struct name which is required by OutputStructNode.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        },
+        "getOutputStructType": {
+          "type": "object",
+          "description": "Returns an instance of StructType for the given output struct node.",
+          "properties": {
+            "outputStructNode": { "type": "object", "description": "The output struct node." },
+            "outputStructTypes": { "type": "object", "description": "The output struct types." }
+          }
+        },
+        "getPropertyName": {
+          "type": "object",
+          "description": "Returns for the given node and shader stage the property name for the shader.",
+          "properties": {
+            "shaderStage": { "type": "string", "description": "The shader stage." }
+          }
+        },
+        "getShaderStage": {
+          "type": "object",
+          "description": "Returns the current shader stage.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        },
+        "getSharedContext": {
+          "type": "object",
+          "description": "Gets a context used in shader construction that can be shared across different materials. This is necessary since the renderer cache can reuse shaders generated in one material and use them in another.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "getSignature": {
+          "type": "object",
+          "description": "Returns a signature with the engine's current revision.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        },
+        "getStructType": {
+          "type": "object",
+          "description": "Returns an instance of StructType for the given output struct node.",
+          "properties": {
+            "outputStructNode": { "type": "object", "description": "The output struct node." },
+            "outputStructTypes": { "type": "object", "description": "The output struct types." },
+            "name": { "type": "string", "description": "The name of the struct.", "default": null },
+            "shaderStage": { "type": "string", "description": "The shader stage.", "default": "this.shaderStage" }
+          }
+        },
+        "getStructTypeFromName": {
+          "type": "object",
+          "description": "Returns an instance of StructType for the given struct name and shader stage or null if not found.",
+          "properties": {
+            "name": { "type": "string", "description": "The name of the struct." },
+            "shaderStage": { "type": "string", "description": "The shader stage.", "default": "this.shaderStage" }
+          }
+        },
+        "getSubBuildOutput": {
+          "type": "object",
+          "description": "Returns the output node of a sub-build layer.",
+          "properties": {
+            "node": { "type": "object", "description": "The node to get the output from." }
+          }
+        },
+        "getSubBuildPropertyName": {
+          "type": "object",
+          "description": "Returns the sub-build property name for the given property and node.",
+          "properties": {
+            "propertyName": { "type": "string", "description": "The property name.", "default": "" },
+            "node": { "type": "object", "description": "The node to get the sub-build from.", "default": null }
+          }
+        },
+        "getTernary": {
+          "type": "object",
+          "description": "Returns the native snippet for a ternary operation. E.g. GLSL would output a ternary op as cond ? x : y whereas WGSL would output it as select(y, x, cond)",
+          "properties": {
+            "cond": { "type": "string", "description": "The condition determining which expression gets resolved." },
+            "left": { "type": "string", "description": "The expression to resolve to if the condition is true." },
+            "right": { "type": "string", "description": "The expression to resolve to if the condition is false." }
+          }
+        },
+        "getType": {
+          "type": "object",
+          "description": "It might be necessary to convert certain data types to different ones so this method can be used to hide the conversion."
+        },
+        "getTypeFromArray": {
+          "type": "object",
+          "description": "Returns the type for a given typed array.",
+          "properties": {
+            "array": { "type": "object", "description": "The typed array." }
+          }
+        },
+        "getTypeFromAttribute": {
+          "type": "object",
+          "description": "Returns the type for a given buffer attribute.",
+          "properties": {
+            "attribute": { "type": "object", "description": "The buffer attribute." }
+          }
+        },
+        "getTypeFromLength": {
+          "type": "object",
+          "description": "Returns the data type for the given the length and component type.",
+          "properties": {
+            "length": { "type": "number", "description": "The length." },
+            "componentType": { "type": "string", "description": "The component type.", "default": "float" }
+          }
+        },
+        "getVectorLength": {
+          "type": "object",
+          "description": "Returns the length for the given data type.",
+          "properties": {
+            "type": { "type": "string", "description": "The data type." }
+          }
+        },
+        "getUniform": {
+          "type": "object",
+          "description": "Returns an instance of NodeUniform for the given uniform node.",
+          "properties": {
+            "uniformNode": { "type": "object", "description": "The uniform node." },
+            "type": { "type": "string", "description": "The uniform type." },
+            "shaderStage": { "type": "string", "description": "The shader stage.", "default": "this.shaderStage" },
+            "name": { "type": "string", "description": "The name of the uniform.", "default": null },
+            "returns": { "$ref": "#/$defs/NodeUniform" }
+          }
+        },
+        "getUniforms": {
+          "type": "object",
+          "description": "Returns the uniform definitions as a shader string for the given shader stage.",
+          "properties": {
+            "shaderStage": { "type": "string", "description": "The shader stage." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getVar": {
+          "type": "object",
+          "description": "Returns a single variable definition as a shader string for the given variable type and name.",
+          "properties": {
+            "type": { "type": "string", "description": "The variable's type." },
+            "name": { "type": "string", "description": "The variable's name." },
+            "arrayLength": { "type": "number", "description": "The array length.", "default": null }
+          }
+        },
+        "getVarFromNode": {
+          "type": "object",
+          "description": "Returns an instance of NodeVar for the given variable node.",
+          "properties": {
+            "node": { "type": "object", "description": "The variable node." },
+            "name": { "type": "string", "description": "The variable's name.", "default": null },
+            "type": { "type": "string", "description": "The variable's type.", "default": "node.getNodeType( this )" },
+            "shaderStage": { "type": "string", "description": "The shader stage.", "default": "this.shaderStage" },
+            "readOnly": { "type": "boolean", "description": "Whether the variable is read-only or not.", "default": false },
+            "returns": { "$ref": "#/$defs/NodeVar" }
+          }
+        },
+        "getVars": {
+          "type": "object",
+          "description": "Returns the variable definitions as a shader string for the given shader stage.",
+          "properties": {
+            "shaderStage": { "type": "string", "description": "The shader stage." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getVaryingFromNode": {
+          "type": "object",
+          "description": "Returns an instance of NodeVarying for the given varying node.",
+          "properties": {
+            "node": { "type": "object", "description": "The varying node." },
+            "name": { "type": "string", "description": "The varying's name.", "default": null },
+            "type": { "type": "string", "description": "The varying's type.", "default": "node.getNodeType( this )" },
+            "interpolation": { "type": "string", "description": "The interpolation type of the varying.", "default": null },
+            "interpolationSampling": { "type": "string", "description": "The interpolation sampling type of the varying.", "default": null },
+            "returns": { "$ref": "#/$defs/NodeVarying" }
+          }
+        },
+        "getVaryings": {
+          "type": "object",
+          "description": "Returns the varying definitions as a shader string for the given shader stage.",
+          "properties": {
+            "shaderStage": { "type": "string", "description": "The shader stage." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getVectorFromMatrix": {
+          "type": "object",
+          "description": "Returns the vector type for a given matrix type.",
+          "properties": {
+            "type": { "type": "string", "description": "The matrix type." }
+          }
+        },
+        "getVectorType": {
+          "type": "object",
+          "description": "Returns the vector type for a given type.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        },
+        "getVertexIndex": {
+          "type": "object",
+          "description": "Returns the vertexIndex input variable as a native shader string.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        },
+        "hasGeometryAttribute": {
+          "type": "object",
+          "description": "Whether the given attribute name is defined in the geometry or not.",
+          "properties": {
+            "name": { "type": "string", "description": "The attribute name." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "hasNode": {
+          "type": "object",
+          "description": "Whether the given node is included in the internal array of nodes or not.",
+          "properties": {
+            "node": { "type": "object", "description": "The node to test." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "increaseUsage": {
+          "type": "object",
+          "description": "Calling this method increases the usage count for the given node by one.",
+          "properties": {
+            "node": { "type": "object", "description": "The node to increase the usage count for." }
+          }
+        },
+        "isAvailable": {
+          "type": "object",
+          "description": "Whether the requested feature is available or not.",
+          "properties": {
+            "name": { "type": "string", "description": "The requested feature." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "isDeterministic": {
+          "type": "object",
+          "description": "Returns whether a Node or its flow is deterministic, useful for use in const.",
+          "properties": {
+            "node": { "type": "object", "description": "The varying node." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "isFilteredTexture": {
+          "type": "object",
+          "description": "Whether the given texture is filtered or not.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture to check." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "isFlipY": {
+          "type": "object",
+          "description": "Whether to flip texture data along its vertical axis or not. WebGL needs this method evaluate to true, WebGPU to false.",
+          "properties": {
+            "returns": { "type": "boolean" }
+          }
+        },
+        "isInteger": {
+          "type": "object",
+          "description": "Returns the type is an integer type.",
+          "properties": {
+            "returns": { "type": "boolean" }
+          }
+        },
+        "isMatrix": {
+          "type": "object",
+          "description": "Whether the given type is a matrix type or not.",
+          "properties": {
+            "type": { "type": "string", "description": "The type to check." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "isOpaque": {
+          "type": "object",
+          "description": "Whether the material is opaque or not.",
+          "properties": {
+            "returns": { "type": "boolean" }
+          }
+        },
+        "isReference": {
+          "type": "object",
+          "description": "Whether the given type is a reference type or not.",
+          "properties": {
+            "type": { "type": "string", "description": "The type to check." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "isVector": {
+          "type": "object",
+          "description": "Whether the given type is a vector type or not.",
+          "properties": {
+            "type": { "type": "string", "description": "The type to check." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "needsColorSpaceToLinear": {
+          "type": "object",
+          "description": "Checks if the given texture requires a manual conversion to the working color space.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture to check." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "registerNode": {
+          "type": "object",
+          "description": "Registers a node declaration in the current shader stage.",
+          "properties": {
+            "node": { "type": "object", "description": "The node to be registered." }
+          }
+        },
+        "removeActiveStack": {
+          "type": "object",
+          "description": "Removes the active stack from the internal stack.",
+          "properties": {
+            "stackNode": { "type": "object", "description": "The stack node to remove." }
+          }
+        },
+        "removeChain": {
+          "type": "object",
+          "description": "Removes the given node from the internal node chain.",
+          "properties": {
+            "node": { "type": "object", "description": "The node to remove." }
+          }
+        },
+        "removeFlowTab": {
+          "type": "object",
+          "description": "Removes a tab."
+        },
+        "removeStack": {
+          "type": "object",
+          "description": "Removes the last stack node from the internal stack."
+        },
+        "removeSubBuild": {
+          "type": "object",
+          "description": "Removes the last sub-build layer from the node builder."
+        },
+        "setActiveStack": {
+          "type": "object",
+          "description": "Adds an active stack to the internal stack.",
+          "properties": {
+            "stackNode": { "type": "object", "description": "The stack node to add." }
+          }
+        },
+        "setBuildStage": {
+          "type": "object",
+          "description": "Sets the current build stage.",
+          "properties": {
+            "buildStage": { "type": "string", "description": "The build stage to set." }
+          }
+        },
+        "setCache": {
+          "type": "object",
+          "description": "Sets builder's cache.",
+          "properties": {
+            "cache": { "type": "object", "description": "The cache to set." }
+          }
+        },
+        "setContext": {
+          "type": "object",
+          "description": "Sets builder's context.",
+          "properties": {
+            "context": { "type": "object", "description": "The context to set." }
+          }
+        },
+        "setHashNode": {
+          "type": "object",
+          "description": "The builder maintains each node in a hash-based dictionary. This method sets the given node (value) with the given hash (key) into this dictionary.",
+          "properties": {
+            "node": { "type": "object", "description": "The node to add." },
+            "hash": { "type": "string", "description": "The hash of the node." }
+          }
+        },
+        "setShaderStage": {
+          "type": "object",
+          "description": "Sets the current shader stage.",
+          "properties": {
+            "shaderStage": { "type": "string", "description": "The shader stage to set." }
+          }
+        },
+        "sortBindingGroups": {
+          "type": "object",
+          "description": "Sorts the bind groups and updates NodeBuilder#bindingsIndexes."
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "NodeAttribute": {
+      "type": "object",
+      "description": "Represents the final shader attributes that are going to be generated by the builder."
+    },
+    "NodeCode": {
+      "type": "object",
+      "description": "Represents user-defined, native shader code portions that are going to be injected by the builder."
+    },
+    "NodeUniform": {
+      "type": "object",
+      "description": "Represents the final shader uniforms that are going to be generated by the builder."
+    },
+    "NodeVar": {
+      "type": "object",
+      "description": "Represents the final shader variables that are going to be generated by the builder."
+    },
+    "NodeVarying": {
+      "type": "object",
+      "description": "Represents the final shader varyings that are going to be generated by the builder."
+    }
+  }
+}

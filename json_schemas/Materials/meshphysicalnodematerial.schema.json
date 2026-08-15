@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Materials/MeshPhysicalNodeMaterial.schema.json",
+  "title": "MeshPhysicalNodeMaterial",
+  "description": "Node material version of MeshPhysicalMaterial.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "MeshPhysicalNodeMaterial" },
+    "extends": { "const": "MeshStandardNodeMaterial" },
+    "source": { "const": "src/materials/nodes/MeshPhysicalNodeMaterial.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new mesh physical node material.",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "The configuration parameter."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "anisotropyNode": {
+          "type": "object",
+          "description": "The anisotropy of physical materials is by default inferred from the anisotropy property. This node property allows to overwrite the default and define the anisotropy with a node instead. If you don't want to overwrite the anisotropy but modify the existing value instead, use materialAnisotropy.",
+          "default": null
+        },
+        "attenuationColorNode": {
+          "type": "object",
+          "description": "The attenuation color of physical materials is by default inferred from the attenuationColor property. This node property allows to overwrite the default and define the attenuation color with a node instead. If you don't want to overwrite the attenuation color but modify the existing value instead, use materialAttenuationColor.",
+          "default": null
+        },
+        "attenuationDistanceNode": {
+          "type": "object",
+          "description": "The attenuation distance of physical materials is by default inferred from the attenuationDistance property. This node property allows to overwrite the default and define the attenuation distance with a node instead. If you don't want to overwrite the attenuation distance but modify the existing value instead, use materialAttenuationDistance.",
+          "default": null
+        },
+        "clearcoatNode": {
+          "type": "object",
+          "description": "The clearcoat of physical materials is by default inferred from the clearcoat and clearcoatMap properties. This node property allows to overwrite the default and define the clearcoat with a node instead. If you don't want to overwrite the clearcoat but modify the existing value instead, use materialClearcoat.",
+          "default": null
+        },
+        "clearcoatNormalNode": {
+          "type": "object",
+          "description": "The clearcoat normal of physical materials is by default inferred from the clearcoatNormalMap property. This node property allows to overwrite the default and define the clearcoat normal with a node instead. If you don't want to overwrite the clearcoat normal but modify the existing value instead, use materialClearcoatNormal.",
+          "default": null
+        },
+        "clearcoatRoughnessNode": {
+          "type": "object",
+          "description": "The clearcoat roughness of physical materials is by default inferred from the clearcoatRoughness and clearcoatRoughnessMap properties. This node property allows to overwrite the default and define the clearcoat roughness with a node instead. If you don't want to overwrite the clearcoat roughness but modify the existing value instead, use materialClearcoatRoughness.",
+          "default": null
+        },
+        "dispersionNode": {
+          "type": "object",
+          "description": "The dispersion of physical materials is by default inferred from the dispersion property. This node property allows to overwrite the default and define the dispersion with a node instead. If you don't want to overwrite the dispersion but modify the existing value instead, use materialDispersion.",
+          "default": null
+        },
+        "iorNode": {
+          "type": "object",
+          "description": "The ior of physical materials is by default inferred from the ior property. This node property allows to overwrite the default and define the ior with a node instead. If you don't want to overwrite the ior but modify the existing value instead, use materialIOR.",
+          "default": null
+        },
+        "iridescenceIORNode": {
+          "type": "object",
+          "description": "The iridescence IOR of physical materials is by default inferred from the iridescenceIOR property. This node property allows to overwrite the default and define the iridescence IOR with a node instead. If you don't want to overwrite the iridescence IOR but modify the existing value instead, use materialIridescenceIOR.",
+          "default": null
+        },
+        "iridescenceNode": {
+          "type": "object",
+          "description": "The iridescence of physical materials is by default inferred from the iridescence property. This node property allows to overwrite the default and define the iridescence with a node instead. If you don't want to overwrite the iridescence but modify the existing value instead, use materialIridescence.",
+          "default": null
+        },
+        "iridescenceThicknessNode": {
+          "type": "object",
+          "description": "The iridescence thickness of physical materials is by default inferred from the iridescenceThicknessRange and iridescenceThicknessMap properties. This node property allows to overwrite the default and define the iridescence thickness with a node instead. If you don't want to overwrite the iridescence thickness but modify the existing value instead, use materialIridescenceThickness.",
+          "default": null
+        },
+        "isMeshPhysicalNodeMaterial": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "sheenNode": {
+          "type": "object",
+          "description": "The sheen of physical materials is by default inferred from the sheen, sheenColor and sheenColorMap properties. This node property allows to overwrite the default and define the sheen with a node instead. If you don't want to overwrite the sheen but modify the existing value instead, use materialSheen.",
+          "default": null
+        },
+        "sheenRoughnessNode": {
+          "type": "object",
+          "description": "The sheen roughness of physical materials is by default inferred from the sheenRoughness and sheenRoughnessMap properties. This node property allows to overwrite the default and define the sheen roughness with a node instead. If you don't want to overwrite the sheen roughness but modify the existing value instead, use materialSheenRoughness.",
+          "default": null
+        },
+        "specularColorNode": {
+          "type": "object",
+          "description": "The specular color of physical materials is by default inferred from the specularColor and specularColorMap properties. This node property allows to overwrite the default and define the specular color with a node instead. If you don't want to overwrite the specular color but modify the existing value instead, use materialSpecularColor.",
+          "default": null
+        },
+        "specularIntensityNode": {
+          "type": "object",
+          "description": "The specular intensity of physical materials is by default inferred from the specularIntensity and specularIntensityMap properties. This node property allows to overwrite the default and define the specular intensity with a node instead. If you don't want to overwrite the specular intensity but modify the existing value instead, use materialSpecularIntensity.",
+          "default": null
+        },
+        "thicknessNode": {
+          "type": "object",
+          "description": "The thickness of physical materials is by default inferred from the thickness and thicknessMap properties. This node property allows to overwrite the default and define the thickness with a node instead. If you don't want to overwrite the thickness but modify the existing value instead, use materialThickness.",
+          "default": null
+        },
+        "transmissionNode": {
+          "type": "object",
+          "description": "The transmission of physical materials is by default inferred from the transmission and transmissionMap properties. This node property allows to overwrite the default and define the transmission with a node instead. If you don't want to overwrite the transmission but modify the existing value instead, use materialTransmission.",
+          "default": null
+        },
+        "useAnisotropy": {
+          "type": "boolean",
+          "description": "Whether the lighting model should use anisotropy or not.",
+          "default": true
+        },
+        "useClearcoat": {
+          "type": "boolean",
+          "description": "Whether the lighting model should use clearcoat or not.",
+          "default": true
+        },
+        "useDispersion": {
+          "type": "boolean",
+          "description": "Whether the lighting model should use dispersion or not.",
+          "default": true
+        },
+        "useIridescence": {
+          "type": "boolean",
+          "description": "Whether the lighting model should use iridescence or not.",
+          "default": true
+        },
+        "useSheen": {
+          "type": "boolean",
+          "description": "Whether the lighting model should use sheen or not.",
+          "default": true
+        },
+        "useTransmission": {
+          "type": "boolean",
+          "description": "Whether the lighting model should use transmission or not.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "setupClearcoatNormal": {
+          "type": "object",
+          "description": "Setups the clearcoat normal node."
+        },
+        "setupLightingModel": {
+          "type": "object",
+          "description": "Setups the lighting model."
+        },
+        "setupSpecular": {
+          "type": "object",
+          "description": "Setups the specular related node variables."
+        },
+        "setup": {
+          "type": "object",
+          "description": "Setups the physical specific node variables.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

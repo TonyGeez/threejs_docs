@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/BufferAttributeNode.schema.json",
+  "title": "BufferAttributeNode",
+  "description": "In earlier three.js versions it was only possible to define attribute data on geometry level. With BufferAttributeNode, it is also possible to do this on the node level.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "BufferAttributeNode" },
+    "extends": { "const": "InputNode" },
+    "source": { "const": "src/nodes/accessors/BufferAttributeNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new buffer attribute node.",
+      "properties": {
+        "value": {
+          "type": "object",
+          "description": "The attribute data."
+        },
+        "bufferType": {
+          "type": "string",
+          "description": "The buffer type (e.g. 'vec3').",
+          "default": null
+        },
+        "bufferStride": {
+          "type": "number",
+          "description": "The buffer stride.",
+          "default": 0
+        },
+        "bufferOffset": {
+          "type": "number",
+          "description": "The buffer offset.",
+          "default": 0
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "bufferAttribute": {
+          "type": "object",
+          "description": "A reference to the buffer attribute.",
+          "default": null
+        },
+        "bufferOffset": {
+          "type": "number",
+          "description": "The buffer offset.",
+          "default": 0
+        },
+        "bufferStride": {
+          "type": "number",
+          "description": "The buffer stride.",
+          "default": 0
+        },
+        "bufferType": {
+          "type": "string",
+          "description": "The buffer type (e.g. 'vec3').",
+          "default": null
+        },
+        "global": {
+          "type": "boolean",
+          "description": "BufferAttributeNode sets this property to true by default.",
+          "default": true
+        },
+        "instance": {
+          "type": "boolean",
+          "description": "Whether the attribute is instanced or not.",
+          "default": false
+        },
+        "isBufferAttributeNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "usage": {
+          "type": "string",
+          "description": "The usage property. Set this to THREE.DynamicDrawUsage via .setUsage(), if you are planning to update the attribute data per frame.",
+          "default": "StaticDrawUsage"
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "generate": {
+          "type": "object",
+          "description": "Generates the code snippet of the buffer attribute node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getHash": {
+          "type": "object",
+          "description": "This method is overwritten since the attribute data might be shared and thus the hash should be shared as well.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getInputType": {
+          "type": "object",
+          "description": "Overwrites the default implementation to return a fixed value 'bufferAttribute'.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getNodeType": {
+          "type": "object",
+          "description": "This method is overwritten since the node type is inferred from the buffer attribute.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "setInstance": {
+          "type": "object",
+          "description": "Sets the instanced property to the given value.",
+          "properties": {
+            "value": { "type": "boolean", "description": "The value to set." }
+          }
+        },
+        "setUsage": {
+          "type": "object",
+          "description": "Sets the usage property to the given value.",
+          "properties": {
+            "value": { "type": "string", "description": "The usage to set." }
+          }
+        },
+        "setup": {
+          "type": "object",
+          "description": "Depending on which value was passed to the node, setup() behaves differently. If no instance of BufferAttribute was passed, the method creates an internal attribute and configures it respectively.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

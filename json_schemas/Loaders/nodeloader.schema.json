@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/NodeLoader.schema.json",
+  "title": "NodeLoader",
+  "description": "A loader for loading node objects in the three.js JSON Object/Scene format.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "NodeLoader" },
+    "extends": { "const": "Loader" },
+    "source": { "const": "src/loaders/nodes/NodeLoader.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new node loader.",
+      "properties": {
+        "manager": { "type": "object", "description": "A reference to a loading manager." },
+        "library": { "type": "object", "description": "Represents a dictionary of node types." },
+        "textures": { "type": "object", "description": "Represents a dictionary of textures." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "createNodeFromType": {
+          "type": "object",
+          "description": "Creates a node object from the given type.",
+          "properties": {
+            "type": { "type": "string", "description": "The node type." },
+            "returns": { "type": "object" }
+          }
+        },
+        "load": {
+          "type": "object",
+          "description": "Loads the node definitions from the given URL.",
+          "properties": {
+            "url": { "type": "string", "description": "The path/URL of the file to be loaded." },
+            "onLoad": { "type": "object", "description": "Will be called when load completes." },
+            "onProgress": { "type": "object", "description": "Will be called while load progresses." },
+            "onError": { "type": "object", "description": "Will be called when errors are thrown during the loading process." }
+          }
+        },
+        "parse": {
+          "type": "object",
+          "description": "Parses the node from the given JSON.",
+          "properties": {
+            "json": { "type": "object", "description": "The JSON definition" },
+            "type": { "type": "string", "description": "The node type." },
+            "uuid": { "type": "string", "description": "The node UUID." },
+            "dependencies": { "type": "array", "description": "The node dependencies." },
+            "meta": { "type": "object", "description": "The meta data." },
+            "returns": { "type": "object" }
+          }
+        },
+        "parseDependencies": {
+          "type": "object",
+          "description": "Parse the node dependencies for the loaded node.",
+          "properties": {
+            "json": { "type": "object", "description": "The JSON definition" }
+          }
+        },
+        "setLibrary": {
+          "type": "object",
+          "description": "Defines the dictionary of node types.",
+          "properties": {
+            "library": { "type": "object", "description": "The node library defined as <classname,class>." }
+          }
+        },
+        "setTextures": {
+          "type": "object",
+          "description": "Defines the dictionary of textures.",
+          "properties": {
+            "textures": { "type": "object", "description": "The texture library defines as <uuid,texture>." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

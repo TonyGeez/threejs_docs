@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Geometries/SphereGeometry.serialization.schema.json",
+  "title": "SphereGeometry (Serialization)",
+  "description": "JSON serialization format produced by SphereGeometry.toJSON().",
+  "type": "object",
+  "required": ["type", "uuid"],
+  "properties": {
+    "type": { "type": "string", "description": "The class name." },
+    "uuid": { "type": "string", "description": "The UUID of the geometry." },
+    "name": { "type": "string", "description": "The name of the geometry." },
+    "data": {
+      "type": "object",
+      "description": "The serialized geometry data.",
+      "properties": {
+        "radius": { "type": "number", "description": "The sphere radius." },
+        "widthSegments": { "type": "number", "description": "The number of horizontal segments. Minimum value is 3." },
+        "heightSegments": { "type": "number", "description": "The number of vertical segments. Minimum value is 2." },
+        "phiStart": { "type": "number", "description": "The horizontal starting angle in radians." },
+        "phiLength": { "type": "number", "description": "The horizontal sweep angle size." },
+        "thetaStart": { "type": "number", "description": "The vertical starting angle in radians." },
+        "thetaLength": { "type": "number", "description": "The vertical sweep angle size." }
+      }
+    }
+  },
+  "$defs": {}
+}

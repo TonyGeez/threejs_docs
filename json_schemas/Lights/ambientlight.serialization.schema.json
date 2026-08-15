@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Lights/AmbientLight.serialization.schema.json",
+  "title": "AmbientLight (Serialization)",
+  "description": "JSON serialization format produced by AmbientLight.toJSON().",
+  "type": "object",
+  "required": ["color", "intensity"],
+  "properties": {
+    "color": { "type": "number", "description": "The light's color.", "default": "0xffffff" },
+    "intensity": { "type": "number", "description": "The light's strength/intensity.", "default": 1 }
+  },
+  "$defs": {}
+}

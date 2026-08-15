@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ViewportDepthNode.schema.json",
+  "title": "ViewportDepthNode",
+  "description": "This node offers a collection of features in context of the depth logic in the fragment shader. Depending on ViewportDepthNode#scope, it can be used to define a depth value for the current fragment or for depth evaluation purposes.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ViewportDepthNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/display/ViewportDepthNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new viewport depth node.",
+      "properties": {
+        "scope": {
+          "type": "string",
+          "description": "The node's scope."
+        },
+        "valueNode": {
+          "type": "object",
+          "description": "The value node.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isViewportDepthNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "scope": {
+          "type": "string",
+          "description": "The node behaves differently depending on which scope is selected."
+        },
+        "valueNode": {
+          "type": "object",
+          "description": "Can be used to define a custom depth value. The property is ignored in the ViewportDepthNode.DEPTH scope.",
+          "default": null
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

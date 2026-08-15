@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ConstNode.schema.json",
+  "title": "ConstNode",
+  "description": "Class for representing a constant value in the shader.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ConstNode" },
+    "extends": { "const": "InputNode" },
+    "source": { "const": "src/nodes/core/ConstNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new input node.",
+      "properties": {
+        "value": {
+          "type": "object",
+          "description": "The value of this node. Usually a JS primitive or three.js object (vector, matrix, color)."
+        },
+        "nodeType": {
+          "type": "string",
+          "description": "The node type. If no explicit type is defined, the node tries to derive the type from its value.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isConstNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "generateConst": {
+          "type": "object",
+          "description": "Generates the shader string of the value with the current node builder.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

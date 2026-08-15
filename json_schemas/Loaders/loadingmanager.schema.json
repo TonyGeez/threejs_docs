@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/LoadingManager.schema.json",
+  "title": "LoadingManager",
+  "description": "Handles and keeps track of loaded and pending data. A default global instance of this class is created and used by loaders if not supplied manually.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "LoadingManager" },
+    "extends": { "const": null },
+    "source": { "const": "src/loaders/LoadingManager.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new loading manager.",
+      "properties": {
+        "onLoad": { "type": "object", "description": "Executes when all items have been loaded." },
+        "onProgress": { "type": "object", "description": "Executes when single items have been loaded." },
+        "onError": { "type": "object", "description": "Executes when an error occurs." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "onError": {
+          "type": "object",
+          "description": "Executes when an error occurs.",
+          "default": "undefined"
+        },
+        "onLoad": {
+          "type": "object",
+          "description": "Executes when all items have been loaded.",
+          "default": "undefined"
+        },
+        "onProgress": {
+          "type": "object",
+          "description": "Executes when single items have been loaded.",
+          "default": "undefined"
+        },
+        "onStart": {
+          "type": "object",
+          "description": "Executes when an item starts loading.",
+          "default": "undefined"
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "abort": {
+          "type": "object",
+          "description": "Can be used to abort ongoing loading requests in loaders using this manager. The abort only works if the loaders implement Loader#abort and AbortSignal.any() is supported in the browser."
+        },
+        "addHandler": {
+          "type": "object",
+          "description": "Registers a loader with the given regular expression. Can be used to define what loader should be used in order to load specific files. A typical use case is to overwrite the default loader for textures.",
+          "properties": {
+            "regex": { "type": "string", "description": "A regular expression." },
+            "loader": { "type": "object", "description": "A loader that should handle matched cases." }
+          }
+        },
+        "getHandler": {
+          "type": "object",
+          "description": "Can be used to retrieve the registered loader for the given file path.",
+          "properties": {
+            "file": { "type": "string", "description": "The file path." },
+            "returns": { "type": "object" }
+          }
+        },
+        "itemEnd": {
+          "type": "object",
+          "description": "This should be called by any loader using the manager when the loader ended loading an item.",
+          "properties": {
+            "url": { "type": "string", "description": "The URL of the loaded item." }
+          }
+        },
+        "itemError": {
+          "type": "object",
+          "description": "This should be called by any loader using the manager when the loader encounters an error when loading an item.",
+          "properties": {
+            "url": { "type": "string", "description": "The URL of the item that produces an error." }
+          }
+        },
+        "itemStart": {
+          "type": "object",
+          "description": "This should be called by any loader using the manager when the loader starts loading an item.",
+          "properties": {
+            "url": { "type": "string", "description": "The URL to load." }
+          }
+        },
+        "removeHandler": {
+          "type": "object",
+          "description": "Removes the loader for the given regular expression.",
+          "properties": {
+            "regex": { "type": "string", "description": "A regular expression." }
+          }
+        },
+        "resolveURL": {
+          "type": "object",
+          "description": "Given a URL, uses the URL modifier callback (if any) and returns a resolved URL. If no URL modifier is set, returns the original URL.",
+          "properties": {
+            "url": { "type": "string", "description": "The URL to load." },
+            "returns": { "type": "string" }
+          }
+        },
+        "setURLModifier": {
+          "type": "object",
+          "description": "If provided, the callback will be passed each resource URL before a request is sent. The callback may return the original URL, or a new URL to override loading behavior. This behavior can be used to load assets from .ZIP files, drag-and-drop APIs, and Data URIs.",
+          "properties": {
+            "callback": { "type": "object", "description": "URL modifier callback. Called with an URL and must return a resolved URL." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

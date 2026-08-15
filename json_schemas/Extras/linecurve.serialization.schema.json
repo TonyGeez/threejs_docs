@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/LineCurve.serialization.schema.json",
+  "title": "LineCurve (Serialization)",
+  "description": "JSON serialization format produced by LineCurve.toJSON().",
+  "type": "object",
+  "required": ["type", "v1", "v2"],
+  "properties": {
+    "type": { "type": "string", "description": "The type property is used for detecting the object type in context of serialization/deserialization." },
+    "v1": { "$ref": "#/$defs/Vector2", "description": "The start point." },
+    "v2": { "$ref": "#/$defs/Vector2", "description": "The end point." }
+  },
+  "$defs": {
+    "Vector2": {
+      "type": "object",
+      "description": "A 2D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    }
+  }
+}

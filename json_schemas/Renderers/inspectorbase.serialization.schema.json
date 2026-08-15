@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/InspectorBase.serialization.schema.json",
+  "title": "InspectorBase (Serialization)",
+  "description": "JSON serialization format produced by InspectorBase.toJSON().",
+  "type": "object",
+  "required": [],
+  "properties": {
+    "frame": { "type": "object", "description": "The current frame being processed." }
+  },
+  "$defs": {}
+}

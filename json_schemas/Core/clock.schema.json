@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/Clock.schema.json",
+  "title": "Clock",
+  "description": "Class for keeping track of time.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Clock" },
+    "extends": { "const": null },
+    "source": { "const": "src/core/Clock.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new clock.",
+      "properties": {
+        "autoStart": { "type": "boolean", "description": "Whether to automatically start the clock when getDelta() is called for the first time.", "default": true }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "autoStart": { "type": "boolean", "description": "If set to true, the clock starts automatically when getDelta() is called for the first time.", "default": true },
+        "elapsedTime": { "type": "number", "description": "Keeps track of the total time that the clock has been running.", "default": 0 },
+        "oldTime": { "type": "number", "description": "Holds the time at which the clock's start(), getElapsedTime() or getDelta() methods were last called.", "default": 0 },
+        "running": { "type": "boolean", "description": "Whether the clock is running or not.", "default": true },
+        "startTime": { "type": "number", "description": "Holds the time at which the clock's start() method was last called.", "default": 0 }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getDelta": {
+          "type": "object",
+          "description": "Returns the delta time in seconds.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "getElapsedTime": {
+          "type": "object",
+          "description": "Returns the elapsed time in seconds.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "start": {
+          "type": "object",
+          "description": "Starts the clock. When autoStart is set to true, the method is automatically called by the class."
+        },
+        "stop": {
+          "type": "object",
+          "description": "Stops the clock."
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

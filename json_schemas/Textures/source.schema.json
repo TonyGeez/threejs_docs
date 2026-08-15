@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Textures/Source.schema.json",
+  "title": "Source",
+  "description": "Represents the data source of a texture.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Source" },
+    "extends": { "const": null },
+    "source": { "const": "src/textures/Source.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new video texture.",
+      "properties": {
+        "data": {
+          "type": "object",
+          "description": "The data definition of a texture.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "description": "The data definition of a texture."
+        },
+        "dataReady": {
+          "type": "boolean",
+          "description": "This property is only relevant when Source#needsUpdate is set to true and provides more control on how texture data should be processed. When dataReady is set to false, the engine performs the memory allocation (if necessary) but does not transfer the data into the GPU memory.",
+          "default": true
+        },
+        "id": {
+          "type": "number",
+          "description": "The ID of the source."
+        },
+        "isSource": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "needsUpdate": {
+          "type": "boolean",
+          "description": "When the property is set to true, the engine allocates the memory for the texture (if necessary) and triggers the actual texture upload to the GPU next time the source is used.",
+          "default": false
+        },
+        "uuid": {
+          "type": "string",
+          "description": "The UUID of the source."
+        },
+        "version": {
+          "type": "number",
+          "description": "This starts at 0 and counts how many times Source#needsUpdate is set to true.",
+          "default": 0
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getDimensions": {
+          "type": "object",
+          "description": "Returns the dimensions of the source into the given target vector.",
+          "properties": {
+            "target": { "type": "object", "description": "The target object the result is written into." }
+          }
+        },
+        "toJSON": {
+          "type": "object",
+          "description": "Serializes the source into JSON.",
+          "properties": {
+            "meta": { "type": "object", "description": "An optional value holding meta information about the serialization." },
+            "returns": { "type": "object" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

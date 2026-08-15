@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/CubeRenderTarget.schema.json",
+  "title": "CubeRenderTarget",
+  "description": "This class represents a cube render target. It is a special version of WebGLCubeRenderTarget which is compatible with WebGPURenderer.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "CubeRenderTarget" },
+    "extends": { "const": "WebGLCubeRenderTarget" },
+    "source": { "const": "src/renderers/common/CubeRenderTarget.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new cube render target.",
+      "properties": {
+        "size": { "type": "number", "description": "The size of the render target.", "default": 1 },
+        "options": { "type": "object", "description": "The configuration object." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isCubeRenderTarget": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "fromEquirectangularTexture": {
+          "type": "object",
+          "description": "Converts the given equirectangular texture to a cube map.",
+          "properties": {
+            "renderer": { "type": "object", "description": "The renderer." },
+            "texture": { "type": "object", "description": "The equirectangular texture." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

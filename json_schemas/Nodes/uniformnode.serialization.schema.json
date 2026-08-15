@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/UniformNode.serialization.schema.json",
+  "title": "UniformNode (Serialization)",
+  "description": "JSON serialization format produced by UniformNode.toJSON().",
+  "type": "object",
+  "required": ["value"],
+  "properties": {
+    "value": { "type": "object", "description": "The value of this node. Usually a JS primitive or three.js object (vector, matrix, color, texture)." },
+    "nodeType": { "type": "string", "description": "The node type. If no explicit type is defined, the node tries to derive the type from its value.", "default": null },
+    "name": { "type": "string", "description": "The name or label of the uniform.", "default": "" }
+  },
+  "$defs": {}
+}

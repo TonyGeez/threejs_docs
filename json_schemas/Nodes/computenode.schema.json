@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ComputeNode.schema.json",
+  "title": "ComputeNode",
+  "description": "Constructs a new compute node.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ComputeNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/gpgpu/ComputeNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new compute node.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "dispatchCount": {
+          "type": "array",
+          "description": "Array with [ x, y, z ] values for dispatch or a single number for the count",
+          "default": [64]
+        },
+        "isComputeNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "name": {
+          "type": "string",
+          "description": "The name or label of the uniform.",
+          "default": ""
+        },
+        "updateBeforeType": {
+          "type": "string",
+          "description": "The updateBeforeType is set to NodeUpdateType.OBJECT since ComputeNode#updateBefore is executed once per object by default.",
+          "default": "object"
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "dispose": {
+          "type": "object",
+          "description": "Executes the dispose event for this node."
+        },
+        "setDispatchCount": {
+          "type": "object",
+          "description": "Sets the ComputeNode#name property.",
+          "properties": {
+            "dispatchCount": { "type": ["array", "number"], "description": "Array with [ x, y, z ] values for dispatch or a single number for the count" }
+          }
+        },
+        "setName": {
+          "type": "object",
+          "description": "Sets the ComputeNode#name property.",
+          "properties": {
+            "name": { "type": "string", "description": "The name of the uniform." }
+          }
+        },
+        "update": {
+          "type": "object",
+          "description": "The method execute the compute for this node.",
+          "properties": {
+            "frame": { "type": "object", "description": "A reference to the current node frame." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

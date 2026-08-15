@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Matrix3.schema.json",
+  "title": "Matrix3",
+  "description": "Represents a 3x3 matrix.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Matrix3" },
+    "extends": { "const": null },
+    "source": { "const": "src/math/Matrix3.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new 3x3 matrix. The arguments are supposed to be in row-major order. If no arguments are provided, the constructor initializes the matrix as an identity matrix.",
+      "properties": {
+        "n11": { "type": "number", "description": "1-1 matrix element." },
+        "n12": { "type": "number", "description": "1-2 matrix element." },
+        "n13": { "type": "number", "description": "1-3 matrix element." },
+        "n21": { "type": "number", "description": "2-1 matrix element." },
+        "n22": { "type": "number", "description": "2-2 matrix element." },
+        "n23": { "type": "number", "description": "2-3 matrix element." },
+        "n31": { "type": "number", "description": "3-1 matrix element." },
+        "n32": { "type": "number", "description": "3-2 matrix element." },
+        "n33": { "type": "number", "description": "3-3 matrix element." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "elements": {
+          "type": "array",
+          "items": { "type": "number" },
+          "description": "A column-major list of matrix values."
+        },
+        "isMatrix3": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "clone": {
+          "type": "object",
+          "description": "Returns a matrix with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the values of the given matrix to this instance.",
+          "properties": {
+            "m": { "$ref": "#", "description": "The matrix to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "determinant": {
+          "type": "object",
+          "description": "Computes and returns the determinant of this matrix.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "equals": {
+          "type": "object",
+          "description": "Returns true if this matrix is equal with the given one.",
+          "properties": {
+            "matrix": { "$ref": "#", "description": "The matrix to test for equality." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "extractBasis": {
+          "type": "object",
+          "description": "Extracts the basis of this matrix into the three axis vectors provided.",
+          "properties": {
+            "xAxis": { "$ref": "#/$defs/Vector3", "description": "The basis's x axis." },
+            "yAxis": { "$ref": "#/$defs/Vector3", "description": "The basis's y axis." },
+            "zAxis": { "$ref": "#/$defs/Vector3", "description": "The basis's z axis." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "fromArray": {
+          "type": "object",
+          "description": "Sets the elements of the matrix from the given array.",
+          "properties": {
+            "array": { "type": "array", "description": "The matrix elements in column-major order." },
+            "offset": { "type": "number", "description": "Index of the first element in the array.", "default": 0 },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "getNormalMatrix": {
+          "type": "object",
+          "description": "Computes the normal matrix which is the inverse transpose of the upper left 3x3 portion of the given 4x4 matrix.",
+          "properties": {
+            "matrix4": { "$ref": "#/$defs/Matrix4", "description": "The 4x4 matrix." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "identity": {
+          "type": "object",
+          "description": "Sets this matrix to the 3x3 identity matrix.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "invert": {
+          "type": "object",
+          "description": "Inverts this matrix, using the analytic method. You can not invert with a determinant of zero. If you attempt this, the method produces a zero matrix instead.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "makeRotation": {
+          "type": "object",
+          "description": "Sets this matrix as a 2D rotational transformation.",
+          "properties": {
+            "theta": { "type": "number", "description": "The rotation in radians." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "makeScale": {
+          "type": "object",
+          "description": "Sets this matrix as a 2D scale transform.",
+          "properties": {
+            "x": { "type": "number", "description": "The amount to scale in the X axis." },
+            "y": { "type": "number", "description": "The amount to scale in the Y axis." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "makeTranslation": {
+          "type": "object",
+          "description": "Sets this matrix as a 2D translation transform.",
+          "properties": {
+            "x": { "type": "number", "description": "The amount to translate in the X axis or alternatively a translation vector." },
+            "y": { "type": "number", "description": "The amount to translate in the Y axis." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "multiply": {
+          "type": "object",
+          "description": "Post-multiplies this matrix by the given 3x3 matrix.",
+          "properties": {
+            "m": { "$ref": "#", "description": "The matrix to multiply with." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "multiplyMatrices": {
+          "type": "object",
+          "description": "Multiples the given 3x3 matrices and stores the result in this matrix.",
+          "properties": {
+            "a": { "$ref": "#", "description": "The first matrix." },
+            "b": { "$ref": "#", "description": "The second matrix." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "multiplyScalar": {
+          "type": "object",
+          "description": "Multiplies every component of the matrix by the given scalar.",
+          "properties": {
+            "s": { "type": "number", "description": "The scalar." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "premultiply": {
+          "type": "object",
+          "description": "Pre-multiplies this matrix by the given 3x3 matrix.",
+          "properties": {
+            "m": { "$ref": "#", "description": "The matrix to multiply with." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "rotate": {
+          "type": "object",
+          "description": "Rotates this matrix by the given angle.",
+          "properties": {
+            "theta": { "type": "number", "description": "The rotation in radians." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "scale": {
+          "type": "object",
+          "description": "Scales this matrix with the given scalar values.",
+          "properties": {
+            "sx": { "type": "number", "description": "The amount to scale in the X axis." },
+            "sy": { "type": "number", "description": "The amount to scale in the Y axis." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "set": {
+          "type": "object",
+          "description": "Sets the elements of the matrix.The arguments are supposed to be in row-major order.",
+          "properties": {
+            "n11": { "type": "number", "description": "1-1 matrix element." },
+            "n12": { "type": "number", "description": "1-2 matrix element." },
+            "n13": { "type": "number", "description": "1-3 matrix element." },
+            "n21": { "type": "number", "description": "2-1 matrix element." },
+            "n22": { "type": "number", "description": "2-2 matrix element." },
+            "n23": { "type": "number", "description": "2-3 matrix element." },
+            "n31": { "type": "number", "description": "3-1 matrix element." },
+            "n32": { "type": "number", "description": "3-2 matrix element." },
+            "n33": { "type": "number", "description": "3-3 matrix element." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromMatrix4": {
+          "type": "object",
+          "description": "Set this matrix to the upper 3x3 matrix of the given 4x4 matrix.",
+          "properties": {
+            "m": { "$ref": "#/$defs/Matrix4", "description": "The 4x4 matrix." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setUvTransform": {
+          "type": "object",
+          "description": "Sets the UV transform matrix from offset, repeat, rotation, and center.",
+          "properties": {
+            "rotation": { "type": "number", "description": "Rotation, in radians. Positive values rotate counterclockwise." },
+            "cx": { "type": "number", "description": "Center x of rotation." },
+            "cy": { "type": "number", "description": "Center y of rotation" },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "toArray": {
+          "type": "object",
+          "description": "Writes the elements of this matrix to the given array. If no array is provided, the method returns a new instance.",
+          "properties": {
+            "array": { "type": "array", "description": "The target array holding the matrix elements in column-major order.", "default": [] },
+            "offset": { "type": "number", "description": "Index of the first element in the array.", "default": 0 },
+            "returns": { "type": "array" }
+          }
+        },
+        "translate": {
+          "type": "object",
+          "description": "Translates this matrix by the given scalar values.",
+          "properties": {
+            "tx": { "type": "number", "description": "The amount to translate in the X axis." },
+            "ty": { "type": "number", "description": "The amount to translate in the Y axis." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "transpose": {
+          "type": "object",
+          "description": "Transposes this matrix in place.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "transposeIntoArray": {
+          "type": "object",
+          "description": "Transposes this matrix into the supplied array, and returns itself unchanged.",
+          "properties": {
+            "r": { "type": "array", "description": "An array to store the transposed matrix elements." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "description": "A 3D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
+    "Matrix4": {
+      "type": "object",
+      "description": "A 4x4 matrix."
+    }
+  }
+}

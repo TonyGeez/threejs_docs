@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/RenderTarget.schema.json",
+  "title": "RenderTarget",
+  "description": "A render target is a buffer where the video card draws pixels for a scene that is being rendered in the background. It is used in different effects, such as applying postprocessing to a rendered image before displaying it on the screen.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "RenderTarget" },
+    "extends": { "const": "EventDispatcher" },
+    "source": { "const": "src/core/RenderTarget.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new render target.",
+      "properties": {
+        "width": { "type": "number", "description": "The width of the render target.", "default": 1 },
+        "height": { "type": "number", "description": "The height of the render target.", "default": 1 },
+        "options": { "type": "object", "description": "The configuration object." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "depth": { "type": "number", "description": "The depth of the render target.", "default": 1 },
+        "depthBuffer": { "type": "boolean", "description": "Whether to allocate a depth buffer or not.", "default": true },
+        "depthTexture": { "type": "object", "description": "Instead of saving the depth in a renderbuffer, a texture can be used instead which is useful for further processing e.g. in context of post-processing.", "default": null },
+        "height": { "type": "number", "description": "The height of the render target.", "default": 1 },
+        "isRenderTarget": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "isMultiview": { "type": "boolean", "description": "Whether to this target is used in multiview rendering.", "default": false },
+        "resolveDepthBuffer": { "type": "boolean", "description": "Whether to resolve the depth buffer or not.", "default": true },
+        "resolveStencilBuffer": { "type": "boolean", "description": "Whether to resolve the stencil buffer or not.", "default": true },
+        "samples": { "type": "number", "description": "The number of MSAA samples. A value of 0 disables MSAA.", "default": 0 },
+        "scissor": { "type": "object", "description": "A rectangular area inside the render target's viewport. Fragments that are outside the area will be discarded.", "default": "(0,0,width,height)" },
+        "scissorTest": { "type": "boolean", "description": "Indicates whether the scissor test should be enabled when rendering into this render target or not.", "default": false },
+        "stencilBuffer": { "type": "boolean", "description": "Whether to allocate a stencil buffer or not.", "default": false },
+        "texture": { "type": "object", "description": "The texture representing the default color attachment." },
+        "textures": { "type": "array", "description": "An array of textures. Each color attachment is represented as a separate texture. Has at least a single entry for the default color attachment." },
+        "viewport": { "type": "object", "description": "A rectangular area representing the render target's viewport.", "default": "(0,0,width,height)" },
+        "width": { "type": "number", "description": "The width of the render target.", "default": 1 }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "clone": {
+          "type": "object",
+          "description": "Returns a new render target with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the settings of the given render target. This is a structural copy so no resources are shared between render targets after the copy. That includes all MRT textures and the depth texture.",
+          "properties": {
+            "source": { "$ref": "#", "description": "The render target to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "dispose": {
+          "type": "object",
+          "description": "Frees the GPU-related resources allocated by this instance. Call this method whenever this instance is no longer used in your app."
+        },
+        "setSize": {
+          "type": "object",
+          "description": "Sets the size of this render target.",
+          "properties": {
+            "width": { "type": "number", "description": "The width of the render target." },
+            "height": { "type": "number", "description": "The height.", "default": 1 }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

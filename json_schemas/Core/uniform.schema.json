@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/Uniform.schema.json",
+  "title": "Uniform",
+  "description": "Represents a uniform which is a global shader variable. They are passed to shader programs.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Uniform" },
+    "extends": { "const": null },
+    "source": { "const": "src/core/Uniform.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new uniform.",
+      "properties": {
+        "value": { "type": "object", "description": "The uniform value." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "boundUniformBuffer": { "type": "object", "description": "Used to build the uniform buffer according to the STD140 layout. Derived uniforms will set this property to a data type specific value." },
+        "itemSize": { "type": "number", "description": "The item size. Derived uniforms will set this property to a data type specific value." },
+        "name": { "type": "string", "description": "The uniform's name." },
+        "offset": { "type": "number", "description": "This property is set by UniformsGroup and marks the start position in the uniform buffer." },
+        "value": { "type": "object", "description": "The uniform value." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "clone": {
+          "type": "object",
+          "description": "Returns a new uniform with copied values from this instance. If the value has a clone() method, the value is cloned as well.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "getValue": {
+          "type": "object",
+          "description": "Returns the uniform's value.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "setValue": {
+          "type": "object",
+          "description": "Sets the uniform's value.",
+          "properties": {
+            "value": { "type": "object", "description": "The value to set." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

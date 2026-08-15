@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Cameras/StereoCamera.schema.json",
+  "title": "StereoCamera",
+  "description": "A special type of camera that uses two perspective cameras with stereoscopic projection. Can be used for rendering stereo effects like 3D Anaglyph or Parallax Barrier.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "StereoCamera" },
+    "extends": { "const": null },
+    "source": { "const": "src/cameras/StereoCamera.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new stereo camera.",
+      "properties": {
+        "aspect": {
+          "type": "number",
+          "description": "The aspect.",
+          "default": 1
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "cameraL": {
+          "type": "object",
+          "description": "The camera representing the left eye. This is added to layer 1 so objects to be rendered by the left camera must also be added to this layer."
+        },
+        "cameraR": {
+          "type": "object",
+          "description": "The camera representing the right eye. This is added to layer 2 so objects to be rendered by the right camera must also be added to this layer."
+        },
+        "eyeSep": {
+          "type": "number",
+          "description": "The eye separation which represents the distance between the left and right camera.",
+          "default": 0.064
+        },
+        "type": {
+          "type": "string",
+          "description": "The type property is used for detecting the object type in context of serialization/deserialization."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "update": {
+          "type": "object",
+          "description": "Updates the stereo camera based on the given perspective camera.",
+          "properties": {
+            "camera": { "type": "object", "description": "The perspective camera." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

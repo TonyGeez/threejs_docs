@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/DataTextureLoader.schema.json",
+  "title": "DataTextureLoader",
+  "description": "Abstract base class for loading binary texture formats RGBE, EXR or TGA. Textures are internally loaded via FileLoader.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "DataTextureLoader" },
+    "extends": { "const": "Loader" },
+    "source": { "const": "src/loaders/DataTextureLoader.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new data texture loader.",
+      "properties": {
+        "manager": { "type": "object", "description": "The loading manager." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "load": {
+          "type": "object",
+          "description": "Starts loading from the given URL and passes the loaded data texture to the onLoad() callback. The method also returns a new texture object which can directly be used for material creation. If you do it this way, the texture may pop up in your scene once the respective loading process is finished.",
+          "properties": {
+            "url": { "type": "string", "description": "The path/URL of the file to be loaded. This can also be a data URI." },
+            "onLoad": { "type": "object", "description": "Executed when the loading process has been finished." },
+            "onProgress": { "type": "object", "description": "Executed while the loading is in progress." },
+            "onError": { "type": "object", "description": "Executed when errors occur." }
+          }
+        },
+        "parse": {
+          "type": "object",
+          "description": "Represents the result object type of the parse() method.",
+          "properties": {
+            "data": { "type": "object", "description": "An object holding width, height and the texture data." },
+            "width": { "type": "number", "description": "The width of the base mip." },
+            "height": { "type": "number", "description": "The width of the base mip." },
+            "textureData": { "type": "object", "description": "The texture data." },
+            "format": { "type": "string", "description": "The texture format." },
+            "type": { "type": "string", "description": "The texture type." },
+            "flipY": { "type": "boolean", "description": "If set to true, the texture is flipped along the vertical axis when uploaded to the GPU." },
+            "wrapS": { "type": "string", "description": "The wrapS value.", "default": "ClampToEdgeWrapping" },
+            "wrapT": { "type": "string", "description": "The wrapT value.", "default": "ClampToEdgeWrapping" },
+            "anisotropy": { "type": "number", "description": "The anisotropy value.", "default": 1 },
+            "generateMipmaps": { "type": "boolean", "description": "Whether to generate mipmaps or not." },
+            "colorSpace": { "type": "string", "description": "The color space." },
+            "magFilter": { "type": "string", "description": "The mag filter." },
+            "minFilter": { "type": "string", "description": "The min filter." },
+            "mipmaps": { "type": "array", "description": "The mipmaps." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

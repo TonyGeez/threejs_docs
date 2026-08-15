@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Lights/PointLight.serialization.schema.json",
+  "title": "PointLight (Serialization)",
+  "description": "JSON serialization format produced by PointLight.toJSON().",
+  "type": "object",
+  "required": ["color", "intensity", "distance", "decay"],
+  "properties": {
+    "color": { "type": "number", "description": "The light's color.", "default": "0xffffff" },
+    "intensity": { "type": "number", "description": "The light's strength/intensity measured in candela (cd).", "default": 1 },
+    "distance": { "type": "number", "description": "Maximum range of the light. 0 means no limit.", "default": 0 },
+    "decay": { "type": "number", "description": "The amount the light dims along the distance of the light.", "default": 2 },
+    "shadow": { "$ref": "#/$defs/PointLightShadow", "description": "This property holds the light's shadow configuration." }
+  },
+  "$defs": {
+    "PointLightShadow": {
+      "type": "object",
+      "description": "Represents the shadow configuration of point lights."
+    }
+  }
+}

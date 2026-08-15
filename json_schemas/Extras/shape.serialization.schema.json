@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/Shape.serialization.schema.json",
+  "title": "Shape (Serialization)",
+  "description": "JSON serialization format produced by Shape.toJSON().",
+  "type": "object",
+  "required": ["type", "curves", "autoClose", "uuid", "holes"],
+  "properties": {
+    "type": { "type": "string", "description": "The type property is used for detecting the object type in context of serialization/deserialization." },
+    "curves": { "type": "array", "description": "An array of curves defining the path.", "items": { "$ref": "#/$defs/Curve" } },
+    "autoClose": { "type": "boolean", "description": "Whether the path should automatically be closed by a line curve." },
+    "uuid": { "type": "string", "description": "The UUID of the shape." },
+    "holes": { "type": "array", "description": "Defines the holes in the shape.", "items": { "$ref": "#/$defs/Path" } }
+  },
+  "$defs": {
+    "Curve": {
+      "type": "object",
+      "description": "An abstract base class for creating an analytic curve object that contains methods for interpolation."
+    },
+    "Path": {
+      "type": "object",
+      "description": "A 2D path representation."
+    }
+  }
+}

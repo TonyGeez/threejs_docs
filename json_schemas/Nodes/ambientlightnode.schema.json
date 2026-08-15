@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/AmbientLightNode.schema.json",
+  "title": "AmbientLightNode",
+  "description": "Module for representing ambient lights as nodes.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "AmbientLightNode" },
+    "extends": { "const": "AnalyticLightNode" },
+    "source": { "const": "src/nodes/lighting/AmbientLightNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new ambient light node.",
+      "properties": {
+        "light": {
+          "type": "object",
+          "description": "The ambient light source.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "light": {
+          "type": "object",
+          "description": "The ambient light source.",
+          "default": null
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

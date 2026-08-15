@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/StructNode.schema.json",
+  "title": "StructNode",
+  "description": "StructNode allows to create custom structures with multiple members. This can also be used to define structures in attribute and uniform data.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "StructNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/core/StructNode.js" }
+  },
+  "$defs": {}
+}

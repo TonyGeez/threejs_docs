@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Audio/PositionalAudio.schema.json",
+  "title": "PositionalAudio",
+  "description": "Represents a positional audio object.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PositionalAudio" },
+    "extends": { "const": "Audio" },
+    "source": { "const": "src/audio/PositionalAudio.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a positional audio.",
+      "properties": {
+        "listener": {
+          "type": "object",
+          "description": "The global audio listener.",
+          "$ref": "#/$defs/AudioListener"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "panner": {
+          "type": "object",
+          "description": "The panner node represents the location, direction, and behavior of an audio source in 3D space."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getDistanceModel": {
+          "type": "object",
+          "description": "Returns the current distance model.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        },
+        "getMaxDistance": {
+          "type": "object",
+          "description": "Returns the current max distance.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "getRefDistance": {
+          "type": "object",
+          "description": "Returns the current reference distance.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "getRolloffFactor": {
+          "type": "object",
+          "description": "Returns the current rolloff factor.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "setDirectionalCone": {
+          "type": "object",
+          "description": "Sets the directional cone in which the audio can be listened.",
+          "properties": {
+            "coneInnerAngle": {
+              "type": "number",
+              "description": "An angle, in degrees, of a cone inside of which there will be no volume reduction."
+            },
+            "coneOuterAngle": {
+              "type": "number",
+              "description": "An angle, in degrees, of a cone outside of which the volume will be reduced by a constant value, defined by the coneOuterGain parameter."
+            },
+            "coneOuterGain": {
+              "type": "number",
+              "description": "The amount of volume reduction outside the cone defined by the coneOuterAngle. When set to 0, no sound can be heard."
+            }
+          }
+        },
+        "setDistanceModel": {
+          "type": "object",
+          "description": "Defines which algorithm to use to reduce the volume of the audio source as it moves away from the listener. Read the spec for more details.",
+          "properties": {
+            "value": {
+              "type": "string",
+              "description": "The distance model to set."
+            }
+          }
+        },
+        "setMaxDistance": {
+          "type": "object",
+          "description": "Defines the maximum distance between the audio source and the listener, after which the volume is not reduced any further. This value is used only by the linear distance model.",
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "The max distance."
+            }
+          }
+        },
+        "setRefDistance": {
+          "type": "object",
+          "description": "Defines the reference distance for reducing volume as the audio source moves further from the listener – i.e. the distance at which the volume reduction starts taking effect.",
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "The reference distance to set."
+            }
+          }
+        },
+        "setRolloffFactor": {
+          "type": "object",
+          "description": "Defines how quickly the volume is reduced as the source moves away from the listener.",
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "The rolloff factor."
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "AudioListener": {
+      "type": "object",
+      "description": "The class represents a virtual listener of the all positional and non-positional audio effects in the scene."
+    }
+  }
+}

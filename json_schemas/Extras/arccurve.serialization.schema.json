@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/ArcCurve.serialization.schema.json",
+  "title": "ArcCurve (Serialization)",
+  "description": "JSON serialization format produced by ArcCurve.toJSON().",
+  "type": "object",
+  "required": ["type", "aX", "aY", "aRadius", "aStartAngle", "aEndAngle", "aClockwise"],
+  "properties": {
+    "type": { "type": "string", "description": "The type property is used for detecting the object type in context of serialization/deserialization." },
+    "aX": { "type": "number", "description": "The X center of the ellipse." },
+    "aY": { "type": "number", "description": "The Y center of the ellipse." },
+    "aRadius": { "type": "number", "description": "The radius of the ellipse in the x direction." },
+    "aStartAngle": { "type": "number", "description": "The start angle of the curve in radians starting from the positive X axis." },
+    "aEndAngle": { "type": "number", "description": "The end angle of the curve in radians starting from the positive X axis." },
+    "aClockwise": { "type": "boolean", "description": "Whether the ellipse is drawn clockwise or not." }
+  },
+  "$defs": {}
+}

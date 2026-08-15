@@ -1,0 +1,327 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/Node.schema.json",
+  "title": "Node",
+  "description": "Base class for all nodes.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Node" },
+    "extends": { "const": "EventDispatcher" },
+    "source": { "const": "src/nodes/core/Node.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new node.",
+      "properties": {
+        "nodeType": {
+          "type": "string",
+          "description": "The node type.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "global": {
+          "type": "boolean",
+          "description": "Whether this node is global or not. This property is relevant for the internal node caching system. All nodes which should be declared just once should set this flag to true (a typical example is AttributeNode).",
+          "default": false
+        },
+        "isNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the node.",
+          "default": ""
+        },
+        "needsUpdate": {
+          "type": "boolean",
+          "description": "Set this property to true when the node should be regenerated.",
+          "default": false
+        },
+        "nodeType": {
+          "type": "string",
+          "description": "The node type. This represents the result type of the node (e.g. float or vec3).",
+          "default": null
+        },
+        "parentNodes": {
+          "type": "array",
+          "description": "Create a list of parents for this node during the build process.",
+          "default": false
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of the class. The value is usually the constructor name."
+        },
+        "updateAfterType": {
+          "type": "string",
+          "description": "The update type of the node's Node#updateAfter method. Possible values are listed in NodeUpdateType.",
+          "default": "none"
+        },
+        "updateBeforeType": {
+          "type": "string",
+          "description": "The update type of the node's Node#updateBefore method. Possible values are listed in NodeUpdateType.",
+          "default": "none"
+        },
+        "updateType": {
+          "type": "string",
+          "description": "The update type of the node's Node#update method. Possible values are listed in NodeUpdateType.",
+          "default": "none"
+        },
+        "uuid": {
+          "type": "string",
+          "description": "The UUID of the node."
+        },
+        "version": {
+          "type": "number",
+          "description": "The version of the node. The version automatically is increased when Node#needsUpdate is set to true.",
+          "default": 0
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "analyze": {
+          "type": "object",
+          "description": "Represents the analyze stage which is the second step of the build process, see Node#build method. This stage analyzes the node hierarchy and ensures descendent nodes are built.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "output": { "type": "object", "description": "The target output node.", "default": null }
+          }
+        },
+        "build": {
+          "type": "object",
+          "description": "This method performs the build of a node. The behavior and return value depend on the current build stage:",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "output": { "type": "object", "description": "Can be used to define the output type.", "default": null }
+          }
+        },
+        "customCacheKey": {
+          "type": "object",
+          "description": "Generate a custom cache key for this node."
+        },
+        "deserialize": {
+          "type": "object",
+          "description": "Deserializes the node from the given JSON.",
+          "properties": {
+            "json": { "type": "object", "description": "The JSON object." }
+          }
+        },
+        "dispose": {
+          "type": "object",
+          "description": "Calling this method dispatches the dispose event. This event can be used to register event listeners for clean up tasks."
+        },
+        "generate": {
+          "type": "object",
+          "description": "Represents the generate stage which is the third step of the build process, see Node#build method. This state builds the output node and returns the resulting shader string.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "output": { "type": "object", "description": "Can be used to define the output type." }
+          }
+        },
+        "getArrayElementCount": {
+          "type": "object",
+          "description": "Returns the number of elements in the node array.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "returns": { "type": "number" }
+          }
+        },
+        "getCacheKey": {
+          "type": "object",
+          "description": "Returns the cache key for this node.",
+          "properties": {
+            "force": { "type": "boolean", "description": "When set to true, a recomputation of the cache key is forced.", "default": false },
+            "ignoredNodes": { "type": "array", "description": "A set of nodes to ignore during the computation of the cache key.", "default": null },
+            "returns": { "type": "string" }
+          }
+        },
+        "getChildren": {
+          "type": "object",
+          "description": "Generator function that can be used to iterate over the child nodes."
+        },
+        "getElementType": {
+          "type": "object",
+          "description": "Certain types are composed of multiple elements. For example a vec3 is composed of three float values. This method returns the type of these elements.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getHash": {
+          "type": "object",
+          "description": "Returns the hash of the node which is used to identify the node. By default it's the Node#uuid however derived node classes might have to overwrite this method depending on their implementation.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getMemberType": {
+          "type": "object",
+          "description": "Returns the node member type for the given name.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "name": { "type": "string", "description": "The name of the member." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getNodeType": {
+          "type": "object",
+          "description": "Returns the node's type.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getReference": {
+          "type": "object",
+          "description": "Returns the references to this node which is by default this."
+        },
+        "getSerializeChildren": {
+          "type": "object",
+          "description": "Returns the child nodes as a JSON object.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "getSharedCacheKey": {
+          "type": "object",
+          "description": "This method is used during the build process of a node and ensures equal nodes are not built multiple times but just once. For example if attribute( 'uv' ) is used multiple times by the user, the build process makes sure to process just the first node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getUpdateAfterType": {
+          "type": "object",
+          "description": "Returns the update type of Node#updateAfter.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        },
+        "getUpdateBeforeType": {
+          "type": "object",
+          "description": "Returns the update type of Node#updateBefore.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        },
+        "getUpdateType": {
+          "type": "object",
+          "description": "Returns the update type of Node#update.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        },
+        "isGlobal": {
+          "type": "object",
+          "description": "By default this method returns the value of the Node#global flag. This method can be overwritten in derived classes if an analytical way is required to determine the global cache referring to the current shader-stage.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "onFrame": {
+          "type": "object",
+          "description": "Convenient method for defining Node#update. Similar to Node#onUpdate, but this method automatically sets the update type to FRAME.",
+          "properties": {
+            "callback": { "type": "object", "description": "The update method." }
+          }
+        },
+        "onObject": {
+          "type": "object",
+          "description": "Convenient method for defining Node#update. Similar to Node#onUpdate, but this method automatically sets the update type to OBJECT.",
+          "properties": {
+            "callback": { "type": "object", "description": "The update method." }
+          }
+        },
+        "onReference": {
+          "type": "object",
+          "description": "Convenient method for defining Node#updateReference.",
+          "properties": {
+            "callback": { "type": "object", "description": "The update method." }
+          }
+        },
+        "onRender": {
+          "type": "object",
+          "description": "Convenient method for defining Node#update. Similar to Node#onUpdate, but this method automatically sets the update type to RENDER.",
+          "properties": {
+            "callback": { "type": "object", "description": "The update method." }
+          }
+        },
+        "onUpdate": {
+          "type": "object",
+          "description": "Convenient method for defining Node#update.",
+          "properties": {
+            "callback": { "type": "object", "description": "The update method." },
+            "updateType": { "type": "string", "description": "The update type." }
+          }
+        },
+        "serialize": {
+          "type": "object",
+          "description": "Serializes the node to JSON.",
+          "properties": {
+            "json": { "type": "object", "description": "The output JSON object." }
+          }
+        },
+        "setup": {
+          "type": "object",
+          "description": "Represents the setup stage which is the first step of the build process, see Node#build method. This method is often overwritten in derived modules to prepare the node which is used as a node's output/result. If an output node is prepared, then it must be returned in the return statement of the derived module's setup function.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "toJSON": {
+          "type": "object",
+          "description": "Serializes the node into the three.js JSON Object/Scene format.",
+          "properties": {
+            "meta": { "type": "object", "description": "An optional JSON object that already holds serialized data from other scene objects." },
+            "returns": { "type": "object" }
+          }
+        },
+        "traverse": {
+          "type": "object",
+          "description": "Can be used to traverse through the node's hierarchy.",
+          "properties": {
+            "callback": { "type": "object", "description": "A callback that is executed per node." }
+          }
+        },
+        "update": {
+          "type": "object",
+          "description": "The method can be implemented to update the node's internal state when it is used to render an object. The Node#updateType property defines how often the update is executed.",
+          "properties": {
+            "frame": { "type": "object", "description": "A reference to the current node frame." }
+          }
+        },
+        "updateAfter": {
+          "type": "object",
+          "description": "The method can be implemented to update the node's internal state after it was used to render an object. The Node#updateAfterType property defines how often the update is executed.",
+          "properties": {
+            "frame": { "type": "object", "description": "A reference to the current node frame." }
+          }
+        },
+        "updateBefore": {
+          "type": "object",
+          "description": "The method can be implemented to update the node's internal state before it is used to render an object. The Node#updateBeforeType property defines how often the update is executed.",
+          "properties": {
+            "frame": { "type": "object", "description": "A reference to the current node frame." }
+          }
+        },
+        "updateReference": {
+          "type": "object",
+          "description": "Nodes might refer to other objects like materials. This method allows to dynamically update the reference to such objects based on a given state (e.g. the current node frame or builder). This method can be invocated in different contexts so state can refer to any object type."
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

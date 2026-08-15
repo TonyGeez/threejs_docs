@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Audio/Audio.serialization.schema.json",
+  "title": "Audio (Serialization)",
+  "description": "JSON serialization format produced by Audio.toJSON().",
+  "type": "object",
+  "required": ["uuid", "type"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the audio object." },
+    "type": { "type": "string", "description": "The class type name." },
+    "name": { "type": "string", "description": "The name of the audio object." },
+    "autoplay": { "type": "boolean", "description": "Whether to start playback automatically or not.", "default": false },
+    "detune": { "type": "number", "description": "Modify pitch, measured in cents.", "default": 0 },
+    "loop": { "type": "boolean", "description": "Whether the audio should loop or not.", "default": false },
+    "loopStart": { "type": "number", "description": "Defines where in the audio buffer the replay should start, in seconds.", "default": 0 },
+    "loopEnd": { "type": "number", "description": "Defines where in the audio buffer the replay should stop, in seconds.", "default": 0 },
+    "offset": { "type": "number", "description": "An offset to the time within the audio buffer the playback should begin, in seconds.", "default": 0 },
+    "playbackRate": { "type": "number", "description": "The playback speed.", "default": 1 },
+    "sourceType": { "type": "string", "description": "Defines the source type.", "default": "empty" }
+  },
+  "$defs": {}
+}

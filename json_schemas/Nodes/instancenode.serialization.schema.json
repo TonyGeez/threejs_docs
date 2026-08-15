@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/InstanceNode.serialization.schema.json",
+  "title": "InstanceNode (Serialization)",
+  "description": "JSON serialization format produced by InstanceNode.toJSON().",
+  "type": "object",
+  "required": ["count", "instanceMatrix"],
+  "properties": {
+    "count": { "type": "number", "description": "The number of instances." },
+    "instanceMatrix": { "type": "object", "description": "Instanced buffer attribute representing the instance transformations." },
+    "instanceColor": { "type": "object", "description": "Instanced buffer attribute representing the instance colors." }
+  },
+  "$defs": {}
+}

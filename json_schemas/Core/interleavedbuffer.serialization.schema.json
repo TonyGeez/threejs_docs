@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/InterleavedBuffer.serialization.schema.json",
+  "title": "InterleavedBuffer (Serialization)",
+  "description": "JSON serialization format produced by InterleavedBuffer.toJSON().",
+  "type": "object",
+  "required": ["uuid", "type", "array", "stride"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the interleaved buffer." },
+    "type": { "type": "string", "description": "The value type name." },
+    "array": { "type": "array", "description": "A typed array with a shared buffer storing attribute data." },
+    "stride": { "type": "number", "description": "The number of typed-array elements per vertex." },
+    "usage": { "type": "number", "description": "Defines the intended usage pattern of the data store for optimization purposes." }
+  }
+}

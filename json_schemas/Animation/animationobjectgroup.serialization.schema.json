@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Animation/AnimationObjectGroup.serialization.schema.json",
+  "title": "AnimationObjectGroup (Serialization)",
+  "description": "JSON serialization format produced by AnimationObjectGroup.toJSON().",
+  "type": "object",
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the 3D object." },
+    "isAnimationObjectGroup": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true }
+  }
+}

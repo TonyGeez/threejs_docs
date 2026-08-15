@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/VolumetricLightingModel.schema.json",
+  "title": "VolumetricLightingModel",
+  "description": "VolumetricLightingModel class extends the LightingModel to implement volumetric lighting effects. This model calculates the scattering and transmittance of light through a volumetric medium. It dynamically adjusts the direction of the ray based on the camera and object positions. The model supports custom scattering and depth nodes to enhance the lighting effects.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "VolumetricLightingModel" },
+    "extends": { "const": "LightingModel" },
+    "source": { "const": "src/nodes/functions/VolumetricLightingModel.js" },
+    "constructor": {
+      "type": "object",
+      "description": "VolumetricLightingModel class extends the LightingModel to implement volumetric lighting effects.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Objects/ClippingGroup.schema.json",
+  "title": "ClippingGroup",
+  "description": "This special version of THREE.Group allows to encode the clipping state into the scene graph.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ClippingGroup" },
+    "extends": { "const": "Group" },
+    "source": { "const": "src/objects/ClippingGroup.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new clipping group.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "clipIntersection": {
+          "type": "boolean",
+          "description": "Whether the intersection of the clipping planes is used to clip objects, rather than their union.",
+          "default": false
+        },
+        "clipShadows": {
+          "type": "boolean",
+          "description": "Whether shadows should be clipped or not.",
+          "default": false
+        },
+        "clippingPlanes": {
+          "type": "array",
+          "description": "An array with clipping planes."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether clipping should be enabled or not.",
+          "default": true
+        },
+        "isClippingGroup": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

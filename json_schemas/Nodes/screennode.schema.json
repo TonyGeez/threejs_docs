@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ScreenNode.schema.json",
+  "title": "ScreenNode",
+  "description": "This node provides a collection of screen related metrics. Depending on ScreenNode#scope, the nodes can represent resolution or viewport data as well as fragment or uv coordinates.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ScreenNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/display/ScreenNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new screen node.",
+      "properties": {
+        "scope": { "type": "string", "description": "The node's scope." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "outputNode": { "type": "object", "description": "This output node.", "default": null },
+        "isScreenNode": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "scope": { "type": "string", "description": "The node represents different metric depending on which scope is selected." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getNodeType": {
+          "type": "object",
+          "description": "This method is overwritten since the node type depends on the selected scope."
+        },
+        "getUpdateType": {
+          "type": "object",
+          "description": "This method is overwritten since the node's update type depends on the selected scope."
+        },
+        "update": {
+          "type": "object",
+          "description": "ScreenNode implements Node#update to retrieve viewport and size information from the current renderer.",
+          "properties": {
+            "frame": { "type": "object", "description": "A reference to the current node frame." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

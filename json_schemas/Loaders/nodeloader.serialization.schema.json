@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/NodeLoader.serialization.schema.json",
+  "title": "NodeLoader (Serialization)",
+  "description": "JSON serialization format produced by NodeLoader.toJSON().",
+  "type": "object",
+  "required": [],
+  "properties": {},
+  "$defs": {}
+}

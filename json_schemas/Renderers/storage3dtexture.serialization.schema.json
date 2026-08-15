@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/Storage3DTexture.serialization.schema.json",
+  "title": "Storage3DTexture (Serialization)",
+  "description": "JSON serialization format produced by Storage3DTexture.toJSON().",
+  "type": "object",
+  "required": ["isStorageTexture"],
+  "properties": {
+    "isStorageTexture": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+    "is3DTexture": { "type": "boolean", "description": "Indicates whether this texture is a 3D texture." }
+  },
+  "$defs": {}
+}

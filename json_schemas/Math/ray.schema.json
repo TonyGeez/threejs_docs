@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Ray.schema.json",
+  "title": "Ray",
+  "description": "A ray that emits from an origin in a certain direction. The class is used by Raycaster to assist with raycasting. Raycasting is used for mouse picking (working out what objects in the 3D space the mouse is over) amongst other things.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Ray" },
+    "extends": { "const": null },
+    "source": { "const": "src/math/Ray.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new ray.",
+      "properties": {
+        "origin": { "$ref": "#/$defs/Vector3", "description": "The origin of the ray.", "default": "(0,0,0)" },
+        "direction": { "$ref": "#/$defs/Vector3", "description": "The (normalized) direction of the ray.", "default": "(0,0,-1)" }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "$ref": "#/$defs/Vector3",
+          "description": "The (normalized) direction of the ray."
+        },
+        "origin": {
+          "$ref": "#/$defs/Vector3",
+          "description": "The origin of the ray."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "applyMatrix4": {
+          "type": "object",
+          "description": "Transforms this ray with the given 4x4 transformation matrix.",
+          "properties": {
+            "matrix4": { "$ref": "#/$defs/Matrix4", "description": "The transformation matrix." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "at": {
+          "type": "object",
+          "description": "Returns a vector that is located at a given distance along this ray.",
+          "properties": {
+            "t": { "type": "number", "description": "The distance along the ray to retrieve a position for." },
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "clone": {
+          "type": "object",
+          "description": "Returns a new ray with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "closestPointToPoint": {
+          "type": "object",
+          "description": "Returns the point along this ray that is closest to the given point.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "A point in 3D space to get the closet location on the ray for." },
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the values of the given ray to this instance.",
+          "properties": {
+            "ray": { "$ref": "#", "description": "The ray to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "distanceSqToPoint": {
+          "type": "object",
+          "description": "Returns the squared distance of the closest approach between this ray and the given point.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "A point in 3D space to compute the distance to." },
+            "returns": { "type": "number" }
+          }
+        },
+        "distanceSqToSegment": {
+          "type": "object",
+          "description": "Returns the squared distance between this ray and the given line segment.",
+          "properties": {
+            "v0": { "$ref": "#/$defs/Vector3", "description": "The start point of the line segment." },
+            "v1": { "$ref": "#/$defs/Vector3", "description": "The end point of the line segment." },
+            "optionalPointOnRay": { "$ref": "#/$defs/Vector3", "description": "When provided, it receives the point on this ray that is closest to the segment." },
+            "optionalPointOnSegment": { "$ref": "#/$defs/Vector3", "description": "When provided, it receives the point on the line segment that is closest to this ray." },
+            "returns": { "type": "number" }
+          }
+        },
+        "distanceToPlane": {
+          "type": "object",
+          "description": "Computes the distance from the ray's origin to the given plane. Returns null if the ray does not intersect with the plane.",
+          "properties": {
+            "plane": { "$ref": "#/$defs/Plane", "description": "The plane to compute the distance to." },
+            "returns": { "type": "number" }
+          }
+        },
+        "distanceToPoint": {
+          "type": "object",
+          "description": "Returns the distance of the closest approach between this ray and the given point.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "A point in 3D space to compute the distance to." },
+            "returns": { "type": "number" }
+          }
+        },
+        "equals": {
+          "type": "object",
+          "description": "Returns true if this ray is equal with the given one.",
+          "properties": {
+            "ray": { "$ref": "#", "description": "The ray to test for equality." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "intersectBox": {
+          "type": "object",
+          "description": "Intersects this ray with the given bounding box, returning the intersection point or null if there is no intersection.",
+          "properties": {
+            "box": { "$ref": "#/$defs/Box3", "description": "The box to intersect." },
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "intersectPlane": {
+          "type": "object",
+          "description": "Intersects this ray with the given plane, returning the intersection point or null if there is no intersection.",
+          "properties": {
+            "plane": { "$ref": "#/$defs/Plane", "description": "The plane to intersect." },
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "intersectSphere": {
+          "type": "object",
+          "description": "Intersects this ray with the given sphere, returning the intersection point or null if there is no intersection.",
+          "properties": {
+            "sphere": { "$ref": "#/$defs/Sphere", "description": "The sphere to intersect." },
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "intersectTriangle": {
+          "type": "object",
+          "description": "Intersects this ray with the given triangle, returning the intersection point or null if there is no intersection.",
+          "properties": {
+            "a": { "$ref": "#/$defs/Vector3", "description": "The first vertex of the triangle." },
+            "b": { "$ref": "#/$defs/Vector3", "description": "The second vertex of the triangle." },
+            "c": { "$ref": "#/$defs/Vector3", "description": "The third vertex of the triangle." },
+            "backfaceCulling": { "type": "boolean", "description": "Whether to use backface culling or not." },
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "intersectsBox": {
+          "type": "object",
+          "description": "Returns true if this ray intersects with the given box.",
+          "properties": {
+            "box": { "$ref": "#/$defs/Box3", "description": "The box to intersect." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "intersectsPlane": {
+          "type": "object",
+          "description": "Returns true if this ray intersects with the given plane.",
+          "properties": {
+            "plane": { "$ref": "#/$defs/Plane", "description": "The plane to intersect." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "intersectsSphere": {
+          "type": "object",
+          "description": "Returns true if this ray intersects with the given sphere.",
+          "properties": {
+            "sphere": { "$ref": "#/$defs/Sphere", "description": "The sphere to intersect." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "lookAt": {
+          "type": "object",
+          "description": "Adjusts the direction of the ray to point at the given vector in world space.",
+          "properties": {
+            "v": { "$ref": "#/$defs/Vector3", "description": "The target position." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "recast": {
+          "type": "object",
+          "description": "Shift the origin of this ray along its direction by the given distance.",
+          "properties": {
+            "t": { "type": "number", "description": "The distance along the ray to interpolate." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "set": {
+          "type": "object",
+          "description": "Sets the ray's components by copying the given values.",
+          "properties": {
+            "origin": { "$ref": "#/$defs/Vector3", "description": "The origin." },
+            "direction": { "$ref": "#/$defs/Vector3", "description": "The direction." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "description": "A 3D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
+    "Matrix4": {
+      "type": "object",
+      "description": "A 4x4 matrix."
+    },
+    "Plane": {
+      "type": "object",
+      "description": "A two dimensional surface that extends infinitely in 3D space."
+    },
+    "Box3": {
+      "type": "object",
+      "description": "An axis-aligned bounding box in 3D space."
+    },
+    "Sphere": {
+      "type": "object",
+      "description": "An analytical 3D sphere defined by a center and radius."
+    }
+  }
+}

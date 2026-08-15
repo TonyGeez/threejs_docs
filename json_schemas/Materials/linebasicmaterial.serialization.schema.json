@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Materials/LineBasicMaterial.serialization.schema.json",
+  "title": "LineBasicMaterial (Serialization)",
+  "description": "JSON serialization format produced by LineBasicMaterial.toJSON().",
+  "type": "object",
+  "required": ["uuid", "type"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the material." },
+    "type": { "type": "string", "description": "The type property is used for detecting the object type in context of serialization/deserialization." },
+    "name": { "type": "string", "description": "The name of the material." },
+    "color": { "type": "object", "description": "Color of the material.", "default": "(1,1,1)" },
+    "fog": { "type": "boolean", "description": "Whether the material is affected by fog or not.", "default": true },
+    "linecap": { "type": "string", "description": "Defines appearance of line ends.", "default": "round" },
+    "linejoin": { "type": "string", "description": "Defines appearance of line joints.", "default": "round" },
+    "linewidth": { "type": "number", "description": "Controls line thickness or lines.", "default": 1 },
+    "map": { "type": "object", "description": "Sets the color of the lines using data from a texture.", "default": null }
+  },
+  "$defs": {}
+}

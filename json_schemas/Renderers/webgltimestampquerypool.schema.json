@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/WebGLTimestampQueryPool.schema.json",
+  "title": "WebGLTimestampQueryPool",
+  "description": "Manages a pool of WebGL timestamp queries for performance measurement. Handles creation, execution, and resolution of timer queries using WebGL extensions.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "WebGLTimestampQueryPool" },
+    "extends": { "const": "TimestampQueryPool" },
+    "source": { "const": "src/renderers/webgl-fallback/utils/WebGLTimestampQueryPool.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Creates a new WebGL timestamp query pool.",
+      "properties": {
+        "context": { "type": "object", "description": "The WebGL context." },
+        "type": { "type": "string", "description": "The type identifier for this query pool." },
+        "maxQueries": { "type": "number", "description": "Maximum number of queries this pool can hold.", "default": 2048 }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "allocateQueriesForContext": {
+          "type": "object",
+          "description": "Allocates a pair of queries for a given render context.",
+          "properties": {
+            "renderContext": { "type": "string", "description": "A unique identifier for the render context." }
+          }
+        },
+        "beginQuery": {
+          "type": "object",
+          "description": "Begins a timestamp query for the specified render context.",
+          "properties": {
+            "renderContext": { "type": "string", "description": "A unique identifier for the render context." }
+          }
+        },
+        "dispose": {
+          "type": "object",
+          "description": "Releases all resources held by this query pool. This includes deleting all query objects and clearing internal state."
+        },
+        "endQuery": {
+          "type": "object",
+          "description": "Ends the active timestamp query for the specified render context.",
+          "properties": {
+            "renderContext": { "type": "string", "description": "A unique identifier for the render context." }
+          }
+        },
+        "resolveTimestampsAsync": {
+          "type": "object",
+          "description": "Asynchronously resolves all completed queries and returns the total duration.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "resolveQuery": {
+          "type": "object",
+          "description": "Resolves a single query, checking for completion and disjoint operation.",
+          "properties": {
+            "query": { "type": "object", "description": "The query object to resolve." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

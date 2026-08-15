@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PassMultipleTextureNode.schema.json",
+  "title": "PassMultipleTextureNode",
+  "description": "An extension of PassTextureNode which allows to manage more than one internal texture. Relevant for the getPreviousTexture() related API.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PassMultipleTextureNode" },
+    "extends": { "const": "PassTextureNode" },
+    "source": { "const": "src/nodes/display/PassNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new pass texture node.",
+      "properties": {
+        "passNode": { "type": "object", "description": "The pass node." },
+        "textureName": { "type": "string", "description": "The output texture name." },
+        "previousTexture": { "type": "boolean", "description": "Whether previous frame data should be used or not.", "default": false }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "previousTexture": { "type": "boolean", "description": "Whether previous frame data should be used or not." },
+        "textureName": { "type": "string", "description": "The output texture name." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "updateTexture": {
+          "type": "object",
+          "description": "Updates the texture reference of this node."
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

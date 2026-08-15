@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/TextureSizeNode.serialization.schema.json",
+  "title": "TextureSizeNode (Serialization)",
+  "description": "JSON serialization format produced by TextureSizeNode.toJSON().",
+  "type": "object",
+  "required": ["textureNode"],
+  "properties": {
+    "textureNode": { "type": "object", "description": "A texture node which size should be retrieved." },
+    "levelNode": { "type": "object", "description": "A level node which defines the requested mip.", "default": null }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/Curve.schema.json",
+  "title": "Curve",
+  "description": "An abstract base class for creating an analytic curve object that contains methods for interpolation.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Curve" },
+    "extends": { "const": null },
+    "source": { "const": "src/extras/core/Curve.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new curve.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "arcLengthDivisions": {
+          "type": "number",
+          "description": "This value determines the amount of divisions when calculating the cumulative segment lengths of a curve via Curve#getLengths. To ensure precision when using methods like Curve#getSpacedPoints, it is recommended to increase the value of this property if the curve is very large.",
+          "default": 200
+        },
+        "needsUpdate": {
+          "type": "boolean",
+          "description": "Must be set to true if the curve parameters have changed.",
+          "default": false
+        },
+        "type": {
+          "type": "string",
+          "description": "The type property is used for detecting the object type in context of serialization/deserialization."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "clone": {
+          "type": "object",
+          "description": "Returns a new curve with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "computeFrenetFrames": {
+          "type": "object",
+          "description": "Generates the Frenet Frames. Requires a curve definition in 3D space. Used in geometries like TubeGeometry or ExtrudeGeometry.",
+          "properties": {
+            "segments": { "type": "number", "description": "The number of segments." },
+            "closed": { "type": "boolean", "description": "Whether the curve is closed or not.", "default": false }
+          }
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the values of the given curve to this instance.",
+          "properties": {
+            "source": { "$ref": "#", "description": "The curve to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "fromJSON": {
+          "type": "object",
+          "description": "Deserializes the curve from the given JSON.",
+          "properties": {
+            "json": { "type": "object", "description": "The JSON holding the serialized curve." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "getLength": {
+          "type": "object",
+          "description": "Returns the total arc length of the curve.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "getLengths": {
+          "type": "object",
+          "description": "Returns an array of cumulative segment lengths of the curve.",
+          "properties": {
+            "divisions": { "type": "number", "description": "The number of divisions.", "default": "this.arcLengthDivisions" },
+            "returns": { "type": "array", "items": { "type": "number" } }
+          }
+        },
+        "getPoint": {
+          "type": "object",
+          "description": "This method returns a vector in 2D or 3D space (depending on the curve definition) for the given interpolation factor.",
+          "properties": {
+            "t": { "type": "number", "description": "A interpolation factor representing a position on the curve. Must be in the range [0,1]." },
+            "optionalTarget": { "type": "object", "description": "The optional target vector the result is written to." },
+            "returns": { "type": "object" }
+          }
+        },
+        "getPointAt": {
+          "type": "object",
+          "description": "This method returns a vector in 2D or 3D space (depending on the curve definition) for the given interpolation factor. Unlike Curve#getPoint, this method honors the length of the curve which equidistant samples.",
+          "properties": {
+            "u": { "type": "number", "description": "A interpolation factor representing a position on the curve. Must be in the range [0,1]." },
+            "optionalTarget": { "type": "object", "description": "The optional target vector the result is written to." },
+            "returns": { "type": "object" }
+          }
+        },
+        "getPoints": {
+          "type": "object",
+          "description": "This method samples the curve via Curve#getPoint and returns an array of points representing the curve shape.",
+          "properties": {
+            "divisions": { "type": "number", "description": "The number of divisions.", "default": 5 },
+            "returns": { "type": "array", "items": { "type": "object" } }
+          }
+        },
+        "getSpacedPoints": {
+          "type": "object",
+          "description": "This method samples the curve via Curve#getPointAt and returns an array of points representing the curve shape. Unlike Curve#getPoints, this method returns equi-spaced points across the entire curve.",
+          "properties": {
+            "divisions": { "type": "number", "description": "The number of divisions.", "default": 5 },
+            "returns": { "type": "array", "items": { "type": "object" } }
+          }
+        },
+        "getTangent": {
+          "type": "object",
+          "description": "Returns a unit vector tangent for the given interpolation factor. If the derived curve does not implement its tangent derivation, two points a small delta apart will be used to find its gradient which seems to give a reasonable approximation.",
+          "properties": {
+            "t": { "type": "number", "description": "The interpolation factor." },
+            "optionalTarget": { "type": "object", "description": "The optional target vector the result is written to." },
+            "returns": { "type": "object" }
+          }
+        },
+        "getTangentAt": {
+          "type": "object",
+          "description": "Same as Curve#getTangent but with equidistant samples.",
+          "properties": {
+            "u": { "type": "number", "description": "The interpolation factor." },
+            "optionalTarget": { "type": "object", "description": "The optional target vector the result is written to." },
+            "returns": { "type": "object" }
+          }
+        },
+        "getUtoTmapping": {
+          "type": "object",
+          "description": "Given an interpolation factor in the range [0,1], this method returns an updated interpolation factor in the same range that can be ued to sample equidistant points from a curve.",
+          "properties": {
+            "u": { "type": "number", "description": "The interpolation factor." },
+            "distance": { "type": "number", "description": "An optional distance on the curve.", "default": null },
+            "returns": { "type": "number" }
+          }
+        },
+        "toJSON": {
+          "type": "object",
+          "description": "Serializes the curve into JSON.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "updateArcLengths": {
+          "type": "object",
+          "description": "Update the cumulative segment distance cache. The method must be called every time curve parameters are changed. If an updated curve is part of a composed curve like CurvePath, this method must be called on the composed curve, too."
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

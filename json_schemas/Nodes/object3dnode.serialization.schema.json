@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/Object3DNode.serialization.schema.json",
+  "title": "Object3DNode (Serialization)",
+  "description": "JSON serialization format produced by Object3DNode.toJSON().",
+  "type": "object",
+  "required": ["scope"],
+  "properties": {
+    "scope": { "type": "string", "description": "The node reports a different type of transformation depending on the scope." },
+    "object3d": { "type": "object", "description": "The 3D object." }
+  },
+  "$defs": {}
+}

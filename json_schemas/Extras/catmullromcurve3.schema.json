@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/CatmullRomCurve3.schema.json",
+  "title": "CatmullRomCurve3",
+  "description": "A curve representing a Catmull-Rom spline.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "CatmullRomCurve3" },
+    "extends": { "const": "Curve" },
+    "source": { "const": "src/extras/curves/CatmullRomCurve3.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new Catmull-Rom curve.",
+      "properties": {
+        "points": { "type": "array", "description": "An array of 3D points defining the curve.", "items": { "$ref": "#/$defs/Vector3" } },
+        "closed": { "type": "boolean", "description": "Whether the curve is closed or not.", "default": false },
+        "curveType": { "type": "string", "description": "The curve type.", "default": "centripetal" },
+        "tension": { "type": "number", "description": "Tension of the curve.", "default": 0.5 }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "closed": { "type": "boolean", "description": "Whether the curve is closed or not.", "default": false },
+        "curveType": { "type": "string", "description": "The curve type.", "default": "centripetal" },
+        "isCatmullRomCurve3": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "points": { "type": "array", "description": "An array of 3D points defining the curve.", "items": { "$ref": "#/$defs/Vector3" } },
+        "tension": { "type": "number", "description": "Tension of the curve.", "default": 0.5 }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getPoint": {
+          "type": "object",
+          "description": "Returns a point on the curve.",
+          "properties": {
+            "t": { "type": "number", "description": "A interpolation factor representing a position on the curve. Must be in the range [0,1]." },
+            "optionalTarget": { "$ref": "#/$defs/Vector3", "description": "The optional target vector the result is written to." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "description": "A 3D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    }
+  }
+}

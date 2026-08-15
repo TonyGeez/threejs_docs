@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Textures/VideoFrameTexture.schema.json",
+  "title": "VideoFrameTexture",
+  "description": "This class can be used as an alternative way to define video data. Instead of using an instance of HTMLVideoElement like with VideoTexture, VideoFrameTexture expects each frame is defined manually via VideoFrameTexture#setFrame. A typical use case for this module is when video frames are decoded with the WebCodecs API.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "VideoFrameTexture" },
+    "extends": { "const": "VideoTexture" },
+    "source": { "const": "src/textures/VideoFrameTexture.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new video frame texture.",
+      "properties": {
+        "mapping": {
+          "type": "number",
+          "description": "The texture mapping.",
+          "default": "Texture.DEFAULT_MAPPING"
+        },
+        "wrapS": {
+          "type": "number",
+          "description": "The wrapS value.",
+          "default": "ClampToEdgeWrapping"
+        },
+        "wrapT": {
+          "type": "number",
+          "description": "The wrapT value.",
+          "default": "ClampToEdgeWrapping"
+        },
+        "magFilter": {
+          "type": "number",
+          "description": "The mag filter value.",
+          "default": "LinearFilter"
+        },
+        "minFilter": {
+          "type": "number",
+          "description": "The min filter value.",
+          "default": "LinearFilter"
+        },
+        "format": {
+          "type": "number",
+          "description": "The texture format.",
+          "default": "RGBAFormat"
+        },
+        "type": {
+          "type": "number",
+          "description": "The texture type.",
+          "default": "UnsignedByteType"
+        },
+        "anisotropy": {
+          "type": "number",
+          "description": "The anisotropy value.",
+          "default": "Texture.DEFAULT_ANISOTROPY"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isVideoFrameTexture": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "setFrame": {
+          "type": "object",
+          "description": "Sets the current frame of the video. This will automatically update the texture so the data can be used for rendering.",
+          "properties": {
+            "frame": { "type": "object", "description": "The video frame." }
+          }
+        },
+        "update": {
+          "type": "object",
+          "description": "This method overwritten with an empty implementation since this type of texture is updated via setFrame()."
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

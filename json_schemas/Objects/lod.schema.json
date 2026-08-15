@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Objects/LOD.schema.json",
+  "title": "LOD",
+  "description": "A component for providing a basic Level of Detail (LOD) mechanism.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "LOD" },
+    "extends": { "const": "Object3D" },
+    "source": { "const": "src/objects/LOD.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new LOD.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "autoUpdate": {
+          "type": "boolean",
+          "description": "Whether the LOD object is updated automatically by the renderer per frame or not. If set to false, you have to call LOD#update in the render loop by yourself.",
+          "default": true
+        },
+        "isLOD": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "levels": {
+          "type": "array",
+          "description": "This array holds the LOD levels."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "addLevel": {
+          "type": "object",
+          "description": "Adds a mesh that will display at a certain distance and greater. Typically the further away the distance, the lower the detail on the mesh.",
+          "properties": {
+            "object": { "type": "object", "description": "The 3D object to display at this level." },
+            "distance": { "type": "number", "description": "The distance at which to display this level of detail.", "default": 0 },
+            "hysteresis": { "type": "number", "description": "Threshold used to avoid flickering at LOD boundaries, as a fraction of distance.", "default": 0 },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "getCurrentLevel": {
+          "type": "object",
+          "description": "Returns the currently active LOD level index.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "getObjectForDistance": {
+          "type": "object",
+          "description": "Returns a reference to the first 3D object that is greater than the given distance.",
+          "properties": {
+            "distance": { "type": "number", "description": "The LOD distance." },
+            "returns": { "type": "object" }
+          }
+        },
+        "raycast": {
+          "type": "object",
+          "description": "Computes intersection points between a casted ray and this LOD.",
+          "properties": {
+            "raycaster": { "type": "object", "description": "The raycaster." },
+            "intersects": { "type": "array", "description": "The target array that holds the intersection points." }
+          }
+        },
+        "removeLevel": {
+          "type": "object",
+          "description": "Removes an existing level, based on the distance from the camera. Returns true when the level has been removed. Otherwise false.",
+          "properties": {
+            "distance": { "type": "number", "description": "Distance of the level to remove." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "update": {
+          "type": "object",
+          "description": "Updates the LOD by computing which LOD level should be visible according to the current distance of the given camera.",
+          "properties": {
+            "camera": { "type": "object", "description": "The camera the scene is rendered with." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

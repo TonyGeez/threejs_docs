@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Geometries/TubeGeometry.schema.json",
+  "title": "TubeGeometry",
+  "description": "Creates a tube that extrudes along a 3D curve.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "TubeGeometry" },
+    "extends": { "const": "BufferGeometry" },
+    "source": { "const": "src/geometries/TubeGeometry.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new tube geometry.",
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/Curve",
+          "description": "A 3D curve defining the path of the tube.",
+          "default": "QuadraticBezierCurve3"
+        },
+        "tubularSegments": {
+          "type": "number",
+          "description": "The number of segments that make up the tube.",
+          "default": 64
+        },
+        "radius": {
+          "type": "number",
+          "description": "The radius of the tube.",
+          "default": 1
+        },
+        "radialSegments": {
+          "type": "number",
+          "description": "The number of segments that make up the cross-section.",
+          "default": 8
+        },
+        "closed": {
+          "type": "boolean",
+          "description": "Whether the tube is closed or not.",
+          "default": false
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "Holds the constructor parameters that have been used to generate the geometry. Any modification after instantiation does not change the geometry."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "fromJSON": {
+          "type": "object",
+          "description": "Factory method for creating an instance of this class from the given JSON object.",
+          "properties": {
+            "data": { "type": "object", "description": "A JSON object representing the serialized geometry." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Curve": {
+      "type": "object",
+      "description": "A 3D curve defining the path of the tube."
+    }
+  }
+}

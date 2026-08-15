@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/BufferGeometry.schema.json",
+  "title": "BufferGeometry",
+  "description": "A representation of mesh, line, or point geometry. Includes vertex positions, face indices, normals, colors, UVs, and custom attributes within buffers, reducing the cost of passing all this data to the GPU.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "BufferGeometry" },
+    "extends": { "const": "EventDispatcher" },
+    "source": { "const": "src/core/BufferGeometry.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new geometry.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "attributes": { "type": "object", "description": "This dictionary has as id the name of the attribute to be set and as value the buffer attribute to set it to. Rather than accessing this property directly, use setAttribute() and getAttribute() to access attributes of this geometry." },
+        "boundingBox": { "type": "object", "description": "Bounding box for the geometry which can be calculated with computeBoundingBox().", "default": null },
+        "boundingSphere": { "type": "object", "description": "Bounding sphere for the geometry which can be calculated with computeBoundingSphere().", "default": null },
+        "drawRange": { "type": "object", "description": "Determines the part of the geometry to render. This should not be set directly, instead use setDrawRange()." },
+        "groups": { "type": "array", "description": "Split the geometry into groups, each of which will be rendered in a separate draw call. This allows an array of materials to be used with the geometry. Use addGroup() and clearGroups() to edit groups, rather than modifying this array directly. Every vertex and index must belong to exactly one group — groups must not share vertices or indices, and must not leave vertices or indices unused." },
+        "id": { "type": "number", "description": "The ID of the geometry." },
+        "index": { "type": "object", "description": "Allows for vertices to be re-used across multiple triangles; this is called using \"indexed triangles\". Each triangle is associated with the indices of three vertices. This attribute therefore stores the index of each vertex for each triangular face. If this attribute is not set, the renderer assumes that each three contiguous positions represent a single triangle.", "default": null },
+        "indirect": { "type": "object", "description": "A (storage) buffer attribute which was generated with a compute shader and now defines indirect draw calls. Can only be used with WebGPURenderer and a WebGPU backend.", "default": null },
+        "isBufferGeometry": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "morphAttributes": { "type": "object", "description": "This dictionary holds the morph targets of the geometry. Note: Once the geometry has been rendered, the morph attribute data cannot be changed. You will have to call `dispose()?, and create a new geometry instance." },
+        "morphTargetsRelative": { "type": "boolean", "description": "Used to control the morph target behavior; when set to true, the morph target data is treated as relative offsets, rather than as absolute positions/normals.", "default": false },
+        "name": { "type": "string", "description": "The name of the geometry." },
+        "userData": { "type": "object", "description": "An object that can be used to store custom data about the geometry. It should not hold references to functions as these will not be cloned." },
+        "uuid": { "type": "string", "description": "The UUID of the geometry." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "addGroup": {
+          "type": "object",
+          "description": "Adds a group to this geometry.",
+          "properties": {
+            "start": { "type": "number", "description": "The first element in this draw call. That is the first vertex for non-indexed geometry, otherwise the first triangle index." },
+            "count": { "type": "number", "description": "Specifies how many vertices (or indices) are part of this group." },
+            "materialIndex": { "type": "number", "description": "The material array index to use.", "default": 0 }
+          }
+        },
+        "applyMatrix4": {
+          "type": "object",
+          "description": "Applies the given 4x4 transformation matrix to the geometry.",
+          "properties": {
+            "matrix": { "$ref": "#/$defs/Matrix4", "description": "The matrix to apply." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "applyQuaternion": {
+          "type": "object",
+          "description": "Applies the rotation represented by the Quaternion to the geometry.",
+          "properties": {
+            "quaternion": { "$ref": "#/$defs/Quaternion", "description": "The Quaternion to apply." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "center": {
+          "type": "object",
+          "description": "Center the geometry based on its bounding box.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "clearGroups": {
+          "type": "object",
+          "description": "Clears all groups."
+        },
+        "clone": {
+          "type": "object",
+          "description": "Returns a new geometry with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "computeBoundingBox": {
+          "type": "object",
+          "description": "Computes the bounding box of the geometry, and updates the boundingBox member. The bounding box is not computed by the engine; it must be computed by your app. You may need to recompute the bounding box if the geometry vertices are modified."
+        },
+        "computeBoundingSphere": {
+          "type": "object",
+          "description": "Computes the bounding sphere of the geometry, and updates the boundingSphere member. The engine automatically computes the bounding sphere when it is needed, e.g., for ray casting or view frustum culling. You may need to recompute the bounding sphere if the geometry vertices are modified."
+        },
+        "computeTangents": {
+          "type": "object",
+          "description": "Calculates and adds a tangent attribute to this geometry. The computation is only supported for indexed geometries and if position, normal, and uv attributes are defined. When using a tangent space normal map, prefer the MikkTSpace algorithm provided by BufferGeometryUtils#computeMikkTSpaceTangents instead."
+        },
+        "computeVertexNormals": {
+          "type": "object",
+          "description": "Computes vertex normals for the given vertex data. For indexed geometries, the method sets each vertex normal to be the average of the face normals of the faces that share that vertex. For non-indexed geometries, vertices are not shared, and the method sets each vertex normal to be the same as the face normal."
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the values of the given geometry to this instance.",
+          "properties": {
+            "source": { "$ref": "#", "description": "The geometry to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "deleteAttribute": {
+          "type": "object",
+          "description": "Deletes the attribute for the given name.",
+          "properties": {
+            "name": { "type": "string", "description": "The attribute name to delete." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "dispose": {
+          "type": "object",
+          "description": "Frees the GPU-related resources allocated by this instance. Call this method whenever this instance is no longer used in your app."
+        },
+        "getAttribute": {
+          "type": "object",
+          "description": "Returns the buffer attribute for the given name.",
+          "properties": {
+            "name": { "type": "string", "description": "The attribute name." },
+            "returns": { "$ref": "#/$defs/BufferAttribute" }
+          }
+        },
+        "getIndex": {
+          "type": "object",
+          "description": "Returns the index of this geometry.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "getIndirect": {
+          "type": "object",
+          "description": "Returns the indirect attribute of this geometry.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "hasAttribute": {
+          "type": "object",
+          "description": "Returns true if this geometry has an attribute for the given name.",
+          "properties": {
+            "name": { "type": "string", "description": "The attribute name." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "lookAt": {
+          "type": "object",
+          "description": "Rotates the geometry to face a point in 3D space. This is typically done as a one time operation, and not during a loop. Use Object3D#lookAt for typical real-time mesh rotation.",
+          "properties": {
+            "vector": { "$ref": "#/$defs/Vector3", "description": "The target point." }
+          }
+        },
+        "normalizeNormals": {
+          "type": "object",
+          "description": "Ensures every normal vector in a geometry will have a magnitude of 1. This will correct lighting on the geometry surfaces."
+        },
+        "rotateX": {
+          "type": "object",
+          "description": "Rotates the geometry about the X axis. This is typically done as a one time operation, and not during a loop. Use Object3D#rotation for typical real-time mesh rotation.",
+          "properties": {
+            "angle": { "type": "number", "description": "The angle in radians." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "rotateY": {
+          "type": "object",
+          "description": "Rotates the geometry about the Y axis. This is typically done as a one time operation, and not during a loop. Use Object3D#rotation for typical real-time mesh rotation.",
+          "properties": {
+            "angle": { "type": "number", "description": "The angle in radians." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "rotateZ": {
+          "type": "object",
+          "description": "Rotates the geometry about the Z axis. This is typically done as a one time operation, and not during a loop. Use Object3D#rotation for typical real-time mesh rotation.",
+          "properties": {
+            "angle": { "type": "number", "description": "The angle in radians." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "scale": {
+          "type": "object",
+          "description": "Scales the geometry. This is typically done as a one time operation, and not during a loop. Use Object3D#scale for typical real-time mesh rotation.",
+          "properties": {
+            "x": { "type": "number", "description": "The x scale." },
+            "y": { "type": "number", "description": "The y scale." },
+            "z": { "type": "number", "description": "The z scale." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setAttribute": {
+          "type": "object",
+          "description": "Sets the given attribute for the given name.",
+          "properties": {
+            "name": { "type": "string", "description": "The attribute name." },
+            "attribute": { "$ref": "#/$defs/BufferAttribute", "description": "The attribute to set." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setDrawRange": {
+          "type": "object",
+          "description": "Sets the draw range for this geometry.",
+          "properties": {
+            "start": { "type": "number", "description": "The first vertex for non-indexed geometry, otherwise the first triangle index." },
+            "count": { "type": "number", "description": "For non-indexed BufferGeometry, count is the number of vertices to render. For indexed BufferGeometry, count is the number of indices to render." }
+          }
+        },
+        "setFromPoints": {
+          "type": "object",
+          "description": "Defines a geometry by creating a position attribute based on the given array of points. The array can hold 2D or 3D vectors. When using two-dimensional data, the z coordinate for all vertices is set to 0. If the method is used with an existing position attribute, the vertex data are overwritten with the data from the array. The length of the array must match the vertex count.",
+          "properties": {
+            "points": { "type": "array", "description": "The points." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setIndex": {
+          "type": "object",
+          "description": "Sets the given index to this geometry.",
+          "properties": {
+            "index": { "type": "object", "description": "The index to set." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setIndirect": {
+          "type": "object",
+          "description": "Sets the given indirect attribute to this geometry.",
+          "properties": {
+            "indirect": { "type": "object", "description": "The attribute holding indirect draw calls." }
+          }
+        },
+        "toJSON": {
+          "type": "object",
+          "description": "Serializes the geometry into JSON.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "toNonIndexed": {
+          "type": "object",
+          "description": "Return a new non-index version of this indexed geometry. If the geometry is already non-indexed, the method is a NOOP.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "translate": {
+          "type": "object",
+          "description": "Translates the geometry. This is typically done as a one time operation, and not during a loop. Use Object3D#position for typical real-time mesh rotation.",
+          "properties": {
+            "x": { "type": "number", "description": "The x offset." },
+            "y": { "type": "number", "description": "The y offset." },
+            "z": { "type": "number", "description": "The z offset." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "BufferAttribute": { "type": "object", "description": "This class stores data for an attribute associated with a geometry." },
+    "Matrix4": { "type": "object", "description": "A 4x4 matrix." },
+    "Quaternion": { "type": "object", "description": "A quaternion." },
+    "Vector3": { "type": "object", "description": "A 3D vector." }
+  }
+}

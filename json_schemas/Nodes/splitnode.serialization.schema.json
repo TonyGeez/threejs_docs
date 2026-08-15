@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/SplitNode.serialization.schema.json",
+  "title": "SplitNode (Serialization)",
+  "description": "JSON serialization format produced by SplitNode.toJSON().",
+  "type": "object",
+  "required": ["node", "components"],
+  "properties": {
+    "node": { "type": "object", "description": "The node that should be accessed." },
+    "components": { "type": "string", "description": "The components that should be accessed." }
+  },
+  "$defs": {}
+}

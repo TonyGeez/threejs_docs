@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/SubBuildNode.schema.json",
+  "title": "SubBuildNode",
+  "description": "This node is used to build a sub-build in the node system.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "SubBuildNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/core/SubBuildNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new sub build node.",
+      "properties": {
+        "node": { "type": "object", "description": "The node to be built in the sub-build." },
+        "name": { "type": "string", "description": "The name of the sub-build." },
+        "nodeType": { "type": "string", "description": "The type of the node, if known.", "default": null }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isSubBuildNode": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "name": { "type": "string", "description": "The name of the sub-build." },
+        "node": { "type": "object", "description": "The node to be built in the sub-build." }
+      }
+    }
+  },
+  "$defs": {}
+}

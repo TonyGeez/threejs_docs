@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/OutputStructNode.serialization.schema.json",
+  "title": "OutputStructNode (Serialization)",
+  "description": "JSON serialization format produced by OutputStructNode.toJSON().",
+  "type": "object",
+  "required": ["members"],
+  "properties": {
+    "members": { "type": "array", "description": "An array of nodes which defines the output." }
+  },
+  "$defs": {}
+}

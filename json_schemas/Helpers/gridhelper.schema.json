@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Helpers/GridHelper.schema.json",
+  "title": "GridHelper",
+  "description": "The helper is an object to define grids. Grids are two-dimensional arrays of lines.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "GridHelper" },
+    "extends": { "const": "LineSegments" },
+    "source": { "const": "src/helpers/GridHelper.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new grid helper.",
+      "properties": {
+        "size": {
+          "type": "number",
+          "description": "The size of the grid.",
+          "default": 10
+        },
+        "divisions": {
+          "type": "number",
+          "description": "The number of divisions across the grid.",
+          "default": 10
+        },
+        "colorCenterLine": {
+          "type": "number",
+          "description": "The color of the center line.",
+          "default": "0x444444"
+        },
+        "colorGrid": {
+          "type": "number",
+          "description": "The color of the lines of the grid.",
+          "default": "0x888888"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "dispose": {
+          "type": "object",
+          "description": "Frees the GPU-related resources allocated by this instance. Call this method whenever this instance is no longer used in your app."
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

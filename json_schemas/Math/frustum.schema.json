@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Frustum.schema.json",
+  "title": "Frustum",
+  "description": "Frustums are used to determine what is inside the camera's field of view. They help speed up the rendering process - objects which lie outside a camera's frustum can safely be excluded from rendering. This class is mainly intended for use internally by a renderer.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Frustum" },
+    "extends": { "const": null },
+    "source": { "const": "src/math/Frustum.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new frustum.",
+      "properties": {
+        "p0": { "$ref": "#/$defs/Plane", "description": "The first plane that encloses the frustum." },
+        "p1": { "$ref": "#/$defs/Plane", "description": "The second plane that encloses the frustum." },
+        "p2": { "$ref": "#/$defs/Plane", "description": "The third plane that encloses the frustum." },
+        "p3": { "$ref": "#/$defs/Plane", "description": "The fourth plane that encloses the frustum." },
+        "p4": { "$ref": "#/$defs/Plane", "description": "The fifth plane that encloses the frustum." },
+        "p5": { "$ref": "#/$defs/Plane", "description": "The sixth plane that encloses the frustum." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "planes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Plane" },
+          "description": "This array holds the planes that enclose the frustum."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "clone": {
+          "type": "object",
+          "description": "Returns a new frustum with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "containsPoint": {
+          "type": "object",
+          "description": "Returns true if the given point lies within the frustum.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "The point to test." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the values of the given frustum to this instance.",
+          "properties": {
+            "frustum": { "$ref": "#", "description": "The frustum to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "intersectsBox": {
+          "type": "object",
+          "description": "Returns true if the given bounding box is intersecting this frustum.",
+          "properties": {
+            "box": { "$ref": "#/$defs/Box3", "description": "The bounding box to test." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "intersectsObject": {
+          "type": "object",
+          "description": "Returns true if the 3D object's bounding sphere is intersecting this frustum. Note that the 3D object must have a geometry so that the bounding sphere can be calculated.",
+          "properties": {
+            "object": { "type": "object", "description": "The 3D object to test." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "intersectsSphere": {
+          "type": "object",
+          "description": "Returns true if the given bounding sphere is intersecting this frustum.",
+          "properties": {
+            "sphere": { "$ref": "#/$defs/Sphere", "description": "The bounding sphere to test." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "intersectsSprite": {
+          "type": "object",
+          "description": "Returns true if the given sprite is intersecting this frustum.",
+          "properties": {
+            "sprite": { "type": "object", "description": "The sprite to test." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "set": {
+          "type": "object",
+          "description": "Sets the frustum planes by copying the given planes.",
+          "properties": {
+            "p0": { "$ref": "#/$defs/Plane", "description": "The first plane that encloses the frustum." },
+            "p1": { "$ref": "#/$defs/Plane", "description": "The second plane that encloses the frustum." },
+            "p2": { "$ref": "#/$defs/Plane", "description": "The third plane that encloses the frustum." },
+            "p3": { "$ref": "#/$defs/Plane", "description": "The fourth plane that encloses the frustum." },
+            "p4": { "$ref": "#/$defs/Plane", "description": "The fifth plane that encloses the frustum." },
+            "p5": { "$ref": "#/$defs/Plane", "description": "The sixth plane that encloses the frustum." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromProjectionMatrix": {
+          "type": "object",
+          "description": "Sets the frustum planes from the given projection matrix.",
+          "properties": {
+            "m": { "$ref": "#/$defs/Matrix4", "description": "The projection matrix." },
+            "coordinateSystem": { "type": "number", "description": "The coordinate system." },
+            "reversedDepth": { "type": "boolean", "description": "Whether to use a reversed depth.", "default": false },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "Plane": {
+      "type": "object",
+      "description": "A two dimensional surface that extends infinitely in 3D space."
+    },
+    "Vector3": {
+      "type": "object",
+      "description": "A 3D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
+    "Box3": {
+      "type": "object",
+      "description": "An axis-aligned bounding box in 3D space."
+    },
+    "Sphere": {
+      "type": "object",
+      "description": "An analytical 3D sphere defined by a center and radius."
+    },
+    "Matrix4": {
+      "type": "object",
+      "description": "A 4x4 matrix."
+    }
+  }
+}

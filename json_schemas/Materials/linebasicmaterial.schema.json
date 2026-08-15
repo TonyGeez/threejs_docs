@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Materials/LineBasicMaterial.schema.json",
+  "title": "LineBasicMaterial",
+  "description": "A material for rendering line primitives.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "LineBasicMaterial" },
+    "extends": { "const": "Material" },
+    "source": { "const": "src/materials/LineBasicMaterial.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new line basic material.",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "An object with one or more properties defining the material's appearance. Any property of the material (including any property from inherited materials) can be passed in here. Color values can be passed any type of value accepted by Color#set."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "object",
+          "description": "Color of the material.",
+          "default": "(1,1,1)"
+        },
+        "fog": {
+          "type": "boolean",
+          "description": "Whether the material is affected by fog or not.",
+          "default": true
+        },
+        "isLineBasicMaterial": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "linecap": {
+          "type": "string",
+          "description": "Defines appearance of line ends. Can only be used with SVGRenderer.",
+          "default": "round"
+        },
+        "linejoin": {
+          "type": "string",
+          "description": "Defines appearance of line joints. Can only be used with SVGRenderer.",
+          "default": "round"
+        },
+        "linewidth": {
+          "type": "number",
+          "description": "Controls line thickness or lines. Can only be used with SVGRenderer. WebGL and WebGPU ignore this setting and always render line primitives with a width of one pixel.",
+          "default": 1
+        },
+        "map": {
+          "type": "object",
+          "description": "Sets the color of the lines using data from a texture. The texture map color is modulated by the diffuse color.",
+          "default": null
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ViewportTextureNode.schema.json",
+  "title": "ViewportTextureNode",
+  "description": "A special type of texture node which represents the data of the current viewport as a texture. The module extracts data from the current bound framebuffer with a copy operation so no extra render pass is required to produce the texture data (which is good for performance). ViewportTextureNode can be used as an input for a variety of effects like refractive or transmissive materials.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ViewportTextureNode" },
+    "extends": { "const": "TextureNode" },
+    "source": { "const": "src/nodes/display/ViewportTextureNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new viewport texture node.",
+      "properties": {
+        "uvNode": {
+          "type": "object",
+          "description": "The uv node.",
+          "default": "screenUV"
+        },
+        "levelNode": {
+          "type": "object",
+          "description": "The level node.",
+          "default": null
+        },
+        "framebufferTexture": {
+          "type": "object",
+          "description": "A framebuffer texture holding the viewport data. If not provided, a framebuffer texture is created automatically.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "framebufferTexture": {
+          "type": "object",
+          "description": "The reference framebuffer texture. This is used to store the framebuffer texture for the current render target. If the render target changes, a new framebuffer texture is created automatically.",
+          "default": null
+        },
+        "generateMipmaps": {
+          "type": "boolean",
+          "description": "Whether to generate mipmaps or not.",
+          "default": false
+        },
+        "isViewportTextureNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "updateBeforeType": {
+          "type": "string",
+          "description": "The updateBeforeType is set to NodeUpdateType.FRAME since the node renders the scene once per frame in its ViewportTextureNode#updateBefore method.",
+          "default": "frame"
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getFramebufferTexture": {
+          "type": "object",
+          "description": "This methods returns a texture for the given render target reference. To avoid rendering errors, ViewportTextureNode must use unique framebuffer textures for different render contexts.",
+          "properties": {
+            "renderTarget": { "type": "object", "description": "The render target reference.", "default": null }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

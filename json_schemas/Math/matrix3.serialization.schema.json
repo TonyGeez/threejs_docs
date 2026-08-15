@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Matrix3.serialization.schema.json",
+  "title": "Matrix3 (Serialization)",
+  "description": "JSON serialization format produced by Matrix3.toJSON().",
+  "type": "object",
+  "required": ["elements"],
+  "properties": {
+    "elements": {
+      "type": "array",
+      "items": { "type": "number" },
+      "description": "A column-major list of matrix values."
+    }
+  },
+  "$defs": {}
+}

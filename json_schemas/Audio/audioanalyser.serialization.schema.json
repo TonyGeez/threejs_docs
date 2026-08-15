@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Audio/AudioAnalyser.serialization.schema.json",
+  "title": "AudioAnalyser (Serialization)",
+  "description": "JSON serialization format produced by AudioAnalyser.toJSON().",
+  "type": "object",
+  "required": ["uuid", "type"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the audio analyser." },
+    "type": { "type": "string", "description": "The class type name." },
+    "fftSize": { "type": "number", "description": "The window size in samples that is used when performing a Fast Fourier Transform (FFT) to get frequency domain data.", "default": 2048 }
+  },
+  "$defs": {}
+}

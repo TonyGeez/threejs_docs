@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ParameterNode.schema.json",
+  "title": "ParameterNode",
+  "description": "Special version of PropertyNode which is used for parameters.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ParameterNode" },
+    "extends": { "const": "PropertyNode" },
+    "source": { "const": "src/nodes/core/ParameterNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new parameter node.",
+      "properties": {
+        "nodeType": { "type": "string", "description": "The type of the node." },
+        "name": { "type": "string", "description": "The name of the parameter in the shader.", "default": null }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isParameterNode": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getMemberType": {
+          "type": "object",
+          "description": "Gets the type of a member variable in the parameter node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The node builder." },
+            "name": { "type": "string", "description": "The name of the member variable." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

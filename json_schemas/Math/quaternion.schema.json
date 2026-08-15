@@ -1,0 +1,328 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Quaternion.schema.json",
+  "title": "Quaternion",
+  "description": "Class for representing a Quaternion. Quaternions are used in three.js to represent rotations.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Quaternion" },
+    "extends": { "const": null },
+    "source": { "const": "src/math/Quaternion.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new quaternion.",
+      "properties": {
+        "x": { "type": "number", "description": "The x value of this quaternion.", "default": 0 },
+        "y": { "type": "number", "description": "The y value of this quaternion.", "default": 0 },
+        "z": { "type": "number", "description": "The z value of this quaternion.", "default": 0 },
+        "w": { "type": "number", "description": "The w value of this quaternion.", "default": 1 }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isQuaternion": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "w": {
+          "type": "number",
+          "description": "The w value of this quaternion.",
+          "default": 1
+        },
+        "x": {
+          "type": "number",
+          "description": "The x value of this quaternion.",
+          "default": 0
+        },
+        "y": {
+          "type": "number",
+          "description": "The y value of this quaternion.",
+          "default": 0
+        },
+        "z": {
+          "type": "number",
+          "description": "The z value of this quaternion.",
+          "default": 0
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "angleTo": {
+          "type": "object",
+          "description": "Returns the angle between this quaternion and the given one in radians.",
+          "properties": {
+            "q": { "$ref": "#", "description": "The quaternion to compute the angle with." },
+            "returns": { "type": "number" }
+          }
+        },
+        "clone": {
+          "type": "object",
+          "description": "Returns a new quaternion with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "conjugate": {
+          "type": "object",
+          "description": "Returns the rotational conjugate of this quaternion. The conjugate of a quaternion represents the same rotation in the opposite direction about the rotational axis.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the values of the given quaternion to this instance.",
+          "properties": {
+            "q": { "$ref": "#", "description": "The quaternion to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "dot": {
+          "type": "object",
+          "description": "Calculates the dot product of this quaternion and the given one.",
+          "properties": {
+            "v": { "$ref": "#", "description": "The quaternion to compute the dot product with." },
+            "returns": { "type": "number" }
+          }
+        },
+        "equals": {
+          "type": "object",
+          "description": "Returns true if this quaternion is equal with the given one.",
+          "properties": {
+            "v": { "$ref": "#", "description": "The quaternion to test for equality." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "fromArray": {
+          "type": "object",
+          "description": "Sets this quaternion's components from the given array.",
+          "properties": {
+            "array": { "type": "array", "description": "An array holding the quaternion component values." },
+            "offset": { "type": "number", "description": "The offset into the array.", "default": 0 },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "fromBufferAttribute": {
+          "type": "object",
+          "description": "Sets the components of this quaternion from the given buffer attribute.",
+          "properties": {
+            "attribute": { "type": "object", "description": "The buffer attribute holding quaternion data." },
+            "index": { "type": "number", "description": "The index into the attribute." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "identity": {
+          "type": "object",
+          "description": "Sets this quaternion to the identity quaternion; that is, to the quaternion that represents \"no rotation\".",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "invert": {
+          "type": "object",
+          "description": "Inverts this quaternion via Quaternion#conjugate. The quaternion is assumed to have unit length.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "length": {
+          "type": "object",
+          "description": "Computes the Euclidean length (straight-line length) of this quaternion, considered as a 4 dimensional vector.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "lengthSq": {
+          "type": "object",
+          "description": "Computes the squared Euclidean length (straight-line length) of this quaternion, considered as a 4 dimensional vector. This can be useful if you are comparing the lengths of two quaternions, as this is a slightly more efficient calculation than Quaternion#length.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "multiply": {
+          "type": "object",
+          "description": "Multiplies this quaternion by the given one.",
+          "properties": {
+            "q": { "$ref": "#", "description": "The quaternion." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "multiplyQuaternions": {
+          "type": "object",
+          "description": "Multiplies the given quaternions and stores the result in this instance.",
+          "properties": {
+            "a": { "$ref": "#", "description": "The first quaternion." },
+            "b": { "$ref": "#", "description": "The second quaternion." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "normalize": {
+          "type": "object",
+          "description": "Normalizes this quaternion - that is, calculated the quaternion that performs the same rotation as this one, but has a length equal to 1.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "premultiply": {
+          "type": "object",
+          "description": "Pre-multiplies this quaternion by the given one.",
+          "properties": {
+            "q": { "$ref": "#", "description": "The quaternion." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "random": {
+          "type": "object",
+          "description": "Sets this quaternion to a uniformly random, normalized quaternion.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "rotateTowards": {
+          "type": "object",
+          "description": "Rotates this quaternion by a given angular step to the given quaternion. The method ensures that the final quaternion will not overshoot q.",
+          "properties": {
+            "q": { "$ref": "#", "description": "The target quaternion." },
+            "step": { "type": "number", "description": "The angular step in radians." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "set": {
+          "type": "object",
+          "description": "Sets the quaternion components.",
+          "properties": {
+            "x": { "type": "number", "description": "The x value of this quaternion." },
+            "y": { "type": "number", "description": "The y value of this quaternion." },
+            "z": { "type": "number", "description": "The z value of this quaternion." },
+            "w": { "type": "number", "description": "The w value of this quaternion." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromAxisAngle": {
+          "type": "object",
+          "description": "Sets this quaternion from the given axis and angle.",
+          "properties": {
+            "axis": { "$ref": "#/$defs/Vector3", "description": "The normalized axis." },
+            "angle": { "type": "number", "description": "The angle in radians." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromEuler": {
+          "type": "object",
+          "description": "Sets this quaternion from the rotation specified by the given Euler angles.",
+          "properties": {
+            "euler": { "$ref": "#/$defs/Euler", "description": "The Euler angles." },
+            "update": { "type": "boolean", "description": "Whether the internal onChange callback should be executed or not.", "default": true },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromRotationMatrix": {
+          "type": "object",
+          "description": "Sets this quaternion from the given rotation matrix.",
+          "properties": {
+            "m": { "$ref": "#/$defs/Matrix4", "description": "A 4x4 matrix of which the upper 3x3 of matrix is a pure rotation matrix (i.e. unscaled)." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromUnitVectors": {
+          "type": "object",
+          "description": "Sets this quaternion to the rotation required to rotate the direction vector vFrom to the direction vector vTo.",
+          "properties": {
+            "vFrom": { "$ref": "#/$defs/Vector3", "description": "The first (normalized) direction vector." },
+            "vTo": { "$ref": "#/$defs/Vector3", "description": "The second (normalized) direction vector." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "slerp": {
+          "type": "object",
+          "description": "Performs a spherical linear interpolation between quaternions.",
+          "properties": {
+            "qb": { "$ref": "#", "description": "The target quaternion." },
+            "t": { "type": "number", "description": "The interpolation factor in the closed interval [0, 1]." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "slerpQuaternions": {
+          "type": "object",
+          "description": "Performs a spherical linear interpolation between the given quaternions and stores the result in this quaternion.",
+          "properties": {
+            "qa": { "$ref": "#", "description": "The source quaternion." },
+            "qb": { "$ref": "#", "description": "The target quaternion." },
+            "t": { "type": "number", "description": "The interpolation factor in the closed interval [0, 1]." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "toArray": {
+          "type": "object",
+          "description": "Writes the components of this quaternion to the given array. If no array is provided, the method returns a new instance.",
+          "properties": {
+            "array": { "type": "array", "description": "The target array holding the quaternion components.", "default": [] },
+            "offset": { "type": "number", "description": "Index of the first element in the array.", "default": 0 },
+            "returns": { "type": "array" }
+          }
+        },
+        "toJSON": {
+          "type": "object",
+          "description": "This methods defines the serialization result of this class. Returns the numerical elements of this quaternion in an array of format [x, y, z, w].",
+          "properties": {
+            "returns": { "type": "array" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "multiplyQuaternionsFlat": {
+          "type": "object",
+          "description": "Multiplies two quaternions. This implementation assumes the quaternion data are managed in flat arrays.",
+          "properties": {
+            "dst": { "type": "array", "description": "The destination array." },
+            "dstOffset": { "type": "number", "description": "An offset into the destination array." },
+            "src0": { "type": "array", "description": "The source array of the first quaternion." },
+            "srcOffset0": { "type": "number", "description": "An offset into the first source array." },
+            "src1": { "type": "array", "description": "The source array of the second quaternion." },
+            "srcOffset1": { "type": "number", "description": "An offset into the second source array." }
+          }
+        },
+        "slerpFlat": {
+          "type": "object",
+          "description": "Interpolates between two quaternions via SLERP. This implementation assumes the quaternion data are managed in flat arrays.",
+          "properties": {
+            "dst": { "type": "array", "description": "The destination array." },
+            "dstOffset": { "type": "number", "description": "An offset into the destination array." },
+            "src0": { "type": "array", "description": "The source array of the first quaternion." },
+            "srcOffset0": { "type": "number", "description": "An offset into the first source array." },
+            "src1": { "type": "array", "description": "The source array of the second quaternion." },
+            "srcOffset1": { "type": "number", "description": "An offset into the second source array." },
+            "t": { "type": "number", "description": "The interpolation factor in the range [0,1]." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "description": "A 3D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
+    "Euler": {
+      "type": "object",
+      "description": "A class representing Euler angles."
+    },
+    "Matrix4": {
+      "type": "object",
+      "description": "A 4x4 matrix."
+    }
+  }
+}

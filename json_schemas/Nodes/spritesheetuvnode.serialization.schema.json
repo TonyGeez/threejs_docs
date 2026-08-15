@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/SpriteSheetUVNode.serialization.schema.json",
+  "title": "SpriteSheetUVNode (Serialization)",
+  "description": "JSON serialization format produced by SpriteSheetUVNode.toJSON().",
+  "type": "object",
+  "required": ["countNode", "uvNode", "frameNode"],
+  "properties": {
+    "countNode": { "type": "object", "description": "The node that defines the number of sprites in the x and y direction (e.g 6x6)." },
+    "uvNode": { "type": "object", "description": "The uv node." },
+    "frameNode": { "type": "object", "description": "The node that defines the current frame/sprite." }
+  },
+  "$defs": {}
+}

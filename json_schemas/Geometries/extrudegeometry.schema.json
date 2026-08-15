@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Geometries/ExtrudeGeometry.schema.json",
+  "title": "ExtrudeGeometry",
+  "description": "Creates extruded geometry from a path shape.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ExtrudeGeometry" },
+    "extends": { "const": "BufferGeometry" },
+    "source": { "const": "src/geometries/ExtrudeGeometry.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new extrude geometry.",
+      "properties": {
+        "shapes": {
+          "$ref": "#/$defs/Shape",
+          "description": "A shape or an array of shapes."
+        },
+        "options": {
+          "type": "object",
+          "description": "The extrude settings.",
+          "properties": {
+            "curveSegments": {
+              "type": "number",
+              "description": "Number of points on the curves.",
+              "default": 12
+            },
+            "steps": {
+              "type": "number",
+              "description": "Number of points used for subdividing segments along the depth of the extruded spline.",
+              "default": 1
+            },
+            "depth": {
+              "type": "number",
+              "description": "Depth to extrude the shape.",
+              "default": 1
+            },
+            "bevelEnabled": {
+              "type": "boolean",
+              "description": "Whether to beveling to the shape or not.",
+              "default": true
+            },
+            "bevelThickness": {
+              "type": "number",
+              "description": "How deep into the original shape the bevel goes.",
+              "default": 0.2
+            },
+            "bevelSize": {
+              "type": "number",
+              "description": "Distance from the shape outline that the bevel extends.",
+              "default": "bevelThickness-0.1"
+            },
+            "bevelOffset": {
+              "type": "number",
+              "description": "Distance from the shape outline that the bevel starts.",
+              "default": 0
+            },
+            "bevelSegments": {
+              "type": "number",
+              "description": "Number of bevel layers.",
+              "default": 3
+            },
+            "extrudePath": {
+              "$ref": "#/$defs/Curve",
+              "description": "A 3D spline path along which the shape should be extruded. Bevels not supported for path extrusion.",
+              "default": null
+            },
+            "UVGenerator": {
+              "type": "object",
+              "description": "An object that provides UV generator functions for custom UV generation."
+            }
+          }
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "Holds the constructor parameters that have been used to generate the geometry. Any modification after instantiation does not change the geometry."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "fromJSON": {
+          "type": "object",
+          "description": "Factory method for creating an instance of this class from the given JSON object.",
+          "properties": {
+            "data": { "type": "object", "description": "A JSON object representing the serialized geometry." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Shape": {
+      "type": "object",
+      "description": "A shape or an array of shapes."
+    },
+    "Curve": {
+      "type": "object",
+      "description": "A 3D spline path along which the shape should be extruded."
+    }
+  }
+}

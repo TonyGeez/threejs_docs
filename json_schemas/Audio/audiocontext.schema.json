@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Audio/AudioContext.schema.json",
+  "title": "AudioContext",
+  "description": "Manages the global audio context in the engine.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "AudioContext" },
+    "extends": { "const": null },
+    "source": { "const": "src/audio/AudioContext.js" },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "getContext": {
+          "type": "object",
+          "description": "Returns the global native audio context.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "setContext": {
+          "type": "object",
+          "description": "Allows to set the global native audio context from outside.",
+          "properties": {
+            "value": {
+              "type": "object",
+              "description": "The native context to set."
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

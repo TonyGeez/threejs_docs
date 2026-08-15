@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/NodeCache.schema.json",
+  "title": "NodeCache",
+  "description": "This utility class is used in NodeBuilder as an internal cache data structure for node data.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "NodeCache" },
+    "extends": { "const": null },
+    "source": { "const": "src/nodes/core/NodeCache.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new node cache.",
+      "properties": {
+        "parent": {
+          "type": "object",
+          "description": "A reference to a parent cache.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "number",
+          "description": "The id of the cache."
+        },
+        "nodesData": {
+          "type": "object",
+          "description": "A weak map for managing node data."
+        },
+        "parent": {
+          "type": "object",
+          "description": "Reference to a parent node cache.",
+          "default": null
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getData": {
+          "type": "object",
+          "description": "Returns the data for the given node.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "setData": {
+          "type": "object",
+          "description": "Sets the data for a given node.",
+          "properties": {
+            "data": { "type": "object", "description": "The data that should be cached." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

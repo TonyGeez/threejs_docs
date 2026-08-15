@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Spherical.serialization.schema.json",
+  "title": "Spherical (Serialization)",
+  "description": "JSON serialization format produced by Spherical.toJSON().",
+  "type": "object",
+  "required": ["radius", "phi", "theta"],
+  "properties": {
+    "radius": { "type": "number", "description": "The radius, or the Euclidean distance (straight-line distance) from the point to the origin." },
+    "phi": { "type": "number", "description": "The polar angle in radians from the y (up) axis." },
+    "theta": { "type": "number", "description": "The equator/azimuthal angle in radians around the y (up) axis." }
+  },
+  "$defs": {}
+}

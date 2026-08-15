@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ScriptableNode.schema.json",
+  "title": "ScriptableNode",
+  "description": "This type of node allows to implement nodes with custom scripts. The script section is represented as an instance of CodeNode written with JavaScript. The script itself must adhere to a specific structure.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ScriptableNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/code/ScriptableNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new scriptable node.",
+      "properties": {
+        "codeNode": { "type": "object", "description": "The code node.", "default": null },
+        "parameters": { "type": "object", "description": "The parameters definition.", "default": {} }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "codeNode": { "type": "object", "description": "The code node.", "default": null },
+        "isScriptableNode": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "parameters": { "type": "object", "description": "The parameters definition.", "default": {} },
+        "source": { "type": "string", "description": "The source code of the scriptable node." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "call": {
+          "type": "object",
+          "description": "Calls a function from the script.",
+          "properties": {
+            "name": { "type": "string", "description": "The function name." },
+            "params": { "type": "array", "description": "A list of parameters." }
+          }
+        },
+        "callAsync": {
+          "type": "object",
+          "description": "Asynchronously calls a function from the script.",
+          "properties": {
+            "name": { "type": "string", "description": "The function name." },
+            "params": { "type": "array", "description": "A list of parameters." }
+          }
+        },
+        "clearParameters": {
+          "type": "object",
+          "description": "Deletes all parameters from the script."
+        },
+        "deleteParameter": {
+          "type": "object",
+          "description": "Deletes a parameter from the script.",
+          "properties": {
+            "name": { "type": "string", "description": "The parameter to remove." }
+          }
+        },
+        "dispose": {
+          "type": "object",
+          "description": "Frees all internal resources."
+        },
+        "getDefaultOutput": {
+          "type": "object",
+          "description": "Returns default output of the script."
+        },
+        "getDefaultOutputNode": {
+          "type": "object",
+          "description": "Returns default node output of the script."
+        },
+        "getInput": {
+          "type": "object",
+          "description": "Returns an input from the layout with the given id/name.",
+          "properties": {
+            "id": { "type": "string", "description": "The id/name of the input." }
+          }
+        },
+        "getLayout": {
+          "type": "object",
+          "description": "Returns the layout of the script."
+        },
+        "getLocalVar": {
+          "type": "object",
+          "description": "Gets the value of a local script variable.",
+          "properties": {
+            "name": { "type": "string", "description": "The variable name." }
+          }
+        },
+        "getNodeFunction": {
+          "type": "object",
+          "description": "Returns a function created from the node's script."
+        },
+        "getNodeType": {
+          "type": "object",
+          "description": "Overwritten since the node types is inferred from the script's output.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder" }
+          }
+        },
+        "getObject": {
+          "type": "object",
+          "description": "Returns an object representation of the script."
+        },
+        "getOutput": {
+          "type": "object",
+          "description": "Returns a script output for the given name.",
+          "properties": {
+            "name": { "type": "string", "description": "The name of the output." }
+          }
+        },
+        "getOutputNode": {
+          "type": "object",
+          "description": "Returns an output from the layout with the given id/name.",
+          "properties": {
+            "id": { "type": "string", "description": "The id/name of the output." }
+          }
+        },
+        "getParameter": {
+          "type": "object",
+          "description": "Returns a parameter for the given name",
+          "properties": {
+            "name": { "type": "string", "description": "The name of the parameter." }
+          }
+        },
+        "getValue": {
+          "type": "object",
+          "description": "Returns the value of this node which is the value of the default output."
+        },
+        "onRefresh": {
+          "type": "object",
+          "description": "Event listener for the refresh event."
+        },
+        "refresh": {
+          "type": "object",
+          "description": "Refreshes the script node.",
+          "properties": {
+            "output": { "type": "object", "description": "An optional output.", "default": null }
+          }
+        },
+        "setLocalVar": {
+          "type": "object",
+          "description": "Sets the reference of a local script variable.",
+          "properties": {
+            "name": { "type": "string", "description": "The variable name." },
+            "value": { "type": "object", "description": "The reference to set." }
+          }
+        },
+        "setOutput": {
+          "type": "object",
+          "description": "Defines a script output for the given name and value.",
+          "properties": {
+            "name": { "type": "string", "description": "The name of the output." },
+            "value": { "type": "object", "description": "The node value." }
+          }
+        },
+        "setParameter": {
+          "type": "object",
+          "description": "Sets a value for the given parameter name.",
+          "properties": {
+            "name": { "type": "string", "description": "The parameter name." },
+            "value": { "type": "object", "description": "The parameter value." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Color.serialization.schema.json",
+  "title": "Color (Serialization)",
+  "description": "JSON serialization format produced by Color.toJSON().",
+  "type": "number",
+  "description": "The color as a hexadecimal value."
+}

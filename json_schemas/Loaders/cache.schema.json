@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/Cache.schema.json",
+  "title": "Cache",
+  "description": "A simple caching system, used internally by FileLoader. To enable caching across all loaders that use FileLoader, add THREE.Cache.enabled = true. once in your app.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Cache" },
+    "extends": { "const": null },
+    "source": { "const": "src/loaders/Cache.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new cache.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether caching is enabled or not.",
+          "default": false
+        },
+        "files": {
+          "type": "object",
+          "description": "A dictionary that holds cached files."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "add": {
+          "type": "object",
+          "description": "Adds a cache entry with a key to reference the file. If this key already holds a file, it is overwritten.",
+          "properties": {
+            "key": { "type": "string", "description": "The key to reference the cached file." },
+            "file": { "type": "object", "description": "The file to be cached." }
+          }
+        },
+        "clear": {
+          "type": "object",
+          "description": "Remove all values from the cache."
+        },
+        "get": {
+          "type": "object",
+          "description": "Gets the cached value for the given key.",
+          "properties": {
+            "key": { "type": "string", "description": "The key to reference the cached file." },
+            "returns": { "type": "object" }
+          }
+        },
+        "remove": {
+          "type": "object",
+          "description": "Removes the cached file associated with the given key.",
+          "properties": {
+            "key": { "type": "string", "description": "The key to reference the cached file." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PassTextureNode.schema.json",
+  "title": "PassTextureNode",
+  "description": "Represents the texture of a pass node.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PassTextureNode" },
+    "extends": { "const": "TextureNode" },
+    "source": { "const": "src/nodes/display/PassNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new pass texture node.",
+      "properties": {
+        "passNode": { "type": "object", "description": "The pass node." },
+        "texture": { "type": "object", "description": "The output texture." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "passNode": { "type": "object", "description": "A reference to the pass node." }
+      }
+    }
+  },
+  "$defs": {}
+}

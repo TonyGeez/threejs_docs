@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/LightingContextNode.serialization.schema.json",
+  "title": "LightingContextNode (Serialization)",
+  "description": "JSON serialization format produced by LightingContextNode.toJSON().",
+  "type": "object",
+  "required": ["node"],
+  "properties": {
+    "node": { "type": "object", "description": "The lights node." },
+    "lightingModel": { "type": "object", "description": "The current lighting model." },
+    "backdropNode": { "type": "object", "description": "A backdrop node." },
+    "backdropAlphaNode": { "type": "object", "description": "A backdrop alpha node." }
+  },
+  "$defs": {}
+}

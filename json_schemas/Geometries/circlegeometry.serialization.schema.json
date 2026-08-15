@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Geometries/CircleGeometry.serialization.schema.json",
+  "title": "CircleGeometry (Serialization)",
+  "description": "JSON serialization format produced by CircleGeometry.toJSON().",
+  "type": "object",
+  "required": ["type", "uuid"],
+  "properties": {
+    "type": { "type": "string", "description": "The class name." },
+    "uuid": { "type": "string", "description": "The UUID of the geometry." },
+    "name": { "type": "string", "description": "The name of the geometry." },
+    "data": {
+      "type": "object",
+      "description": "The serialized geometry data.",
+      "properties": {
+        "radius": { "type": "number", "description": "Radius of the circle." },
+        "segments": { "type": "number", "description": "Number of segments (triangles), minimum = 3." },
+        "thetaStart": { "type": "number", "description": "Start angle for first segment in radians." },
+        "thetaLength": { "type": "number", "description": "The central angle, often called theta, of the circular sector in radians. The default value results in a complete circle." }
+      }
+    }
+  },
+  "$defs": {}
+}

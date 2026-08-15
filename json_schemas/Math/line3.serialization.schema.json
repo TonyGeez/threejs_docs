@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Line3.serialization.schema.json",
+  "title": "Line3 (Serialization)",
+  "description": "JSON serialization format produced by Line3.toJSON().",
+  "type": "object",
+  "required": ["start", "end"],
+  "properties": {
+    "start": { "$ref": "#/$defs/Vector3", "description": "Start of the line segment." },
+    "end": { "$ref": "#/$defs/Vector3", "description": "End of the line segment." }
+  },
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    }
+  }
+}

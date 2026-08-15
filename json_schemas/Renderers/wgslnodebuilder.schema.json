@@ -1,0 +1,475 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/WGSLNodeBuilder.schema.json",
+  "title": "WGSLNodeBuilder",
+  "description": "A node builder targeting WGSL.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "WGSLNodeBuilder" },
+    "extends": { "const": "NodeBuilder" },
+    "source": { "const": "src/renderers/webgpu/nodes/WGSLNodeBuilder.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new WGSL node builder renderer.",
+      "properties": {
+        "object": { "type": "object", "description": "The 3D object." },
+        "renderer": { "type": "object", "description": "The renderer." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "builtins": { "type": "object", "description": "A dictionary that holds for each shader stage a Map of builtins." },
+        "directives": { "type": "object", "description": "A dictionary that holds for each shader stage a Set of directives." },
+        "scopeArrays": { "type": "object", "description": "A map for managing scope arrays. Only relevant for when using WorkgroupInfoNode in context of compute shaders." },
+        "uniformsGroup": { "type": "object", "description": "A dictionary that holds for each shader stage ('vertex', 'fragment', 'compute') another dictionary which manages UBOs per group ('render','frame','object')." },
+        "stages": { "type": "object", "description": "Controls the code build of the shader stages." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "build": {
+          "type": "object",
+          "description": "Builds the given shader node.",
+          "properties": {
+            "shaderNode": { "type": "object", "description": "The shader node." }
+          }
+        },
+        "enableClipDistances": {
+          "type": "object",
+          "description": "Enables the 'clip_distances' directive."
+        },
+        "enableDirective": {
+          "type": "object",
+          "description": "Enables the given directive for the given shader stage.",
+          "properties": {
+            "directive": { "type": "string", "description": "The directive name." },
+            "shaderStage": { "type": "string", "description": "The shader stage to enable the directive for.", "default": "this.shaderStage" }
+          }
+        },
+        "enableDualSourceBlending": {
+          "type": "object",
+          "description": "Enables the 'dual_source_blending' directive."
+        },
+        "enableHardwareClipping": {
+          "type": "object",
+          "description": "Enables hardware clipping.",
+          "properties": {
+            "planeCount": { "type": "number", "description": "The clipping plane count." }
+          }
+        },
+        "enableF16": {
+          "type": "object",
+          "description": "Enables the 'f16' directive."
+        },
+        "enableSubgroups": {
+          "type": "object",
+          "description": "Enables the 'subgroups' directive."
+        },
+        "enableSubgroupsF16": {
+          "type": "object",
+          "description": "Enables the 'subgroups-f16' directive."
+        },
+        "generateArrayDeclaration": {
+          "type": "object",
+          "description": "Generates the array declaration string.",
+          "properties": { "returns": { "type": "string" } }
+        },
+        "generateManualTextureFilter": {
+          "type": "object",
+          "description": "Generates the WGSL snippet for a manual filtered texture.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture." },
+            "textureProperty": { "type": "string", "description": "The name of the texture uniform in the shader." },
+            "uvSnippet": { "type": "string", "description": "A WGSL snippet that represents texture coordinates used for sampling." },
+            "offsetSnippet": { "type": "string", "description": "A WGSL snippet that represents the offset that will be applied to the unnormalized texture coordinate before sampling the texture." },
+            "levelSnippet": { "type": "string", "description": "A WGSL snippet that represents the mip level, with level 0 containing a full size version of the texture.", "default": "0u" }
+          }
+        },
+        "generateTexture": {
+          "type": "object",
+          "description": "Generates the WGSL snippet for sampling/loading the given texture.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture." },
+            "textureProperty": { "type": "string", "description": "The name of the texture uniform in the shader." },
+            "uvSnippet": { "type": "string", "description": "A WGSL snippet that represents texture coordinates used for sampling." },
+            "depthSnippet": { "type": "string", "description": "A WGSL snippet that represents 0-based texture array index to sample." },
+            "offsetSnippet": { "type": "string", "description": "A WGSL snippet that represents the offset that will be applied to the unnormalized texture coordinate before sampling the texture." },
+            "shaderStage": { "type": "string", "description": "The shader stage this code snippet is generated for.", "default": "this.shaderStage" }
+          }
+        },
+        "generateTextureBias": {
+          "type": "object",
+          "description": "Generates the WGSL snippet when sampling textures with a bias to the mip level.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture." },
+            "textureProperty": { "type": "string", "description": "The name of the texture uniform in the shader." },
+            "uvSnippet": { "type": "string", "description": "A WGSL snippet that represents texture coordinates used for sampling." },
+            "biasSnippet": { "type": "string", "description": "A WGSL snippet that represents the bias to apply to the mip level before sampling." },
+            "depthSnippet": { "type": "string", "description": "A WGSL snippet that represents 0-based texture array index to sample." },
+            "offsetSnippet": { "type": "string", "description": "A WGSL snippet that represents the offset that will be applied to the unnormalized texture coordinate before sampling the texture." },
+            "shaderStage": { "type": "string", "description": "The shader stage this code snippet is generated for.", "default": "this.shaderStage" }
+          }
+        },
+        "generateTextureCompare": {
+          "type": "object",
+          "description": "Generates the WGSL snippet for sampling a depth texture and comparing the sampled depth values against a reference value.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture." },
+            "textureProperty": { "type": "string", "description": "The name of the texture uniform in the shader." },
+            "uvSnippet": { "type": "string", "description": "A WGSL snippet that represents texture coordinates used for sampling." },
+            "compareSnippet": { "type": "string", "description": "A WGSL snippet that represents the reference value." },
+            "depthSnippet": { "type": "string", "description": "A WGSL snippet that represents 0-based texture array index to sample." },
+            "offsetSnippet": { "type": "string", "description": "A WGSL snippet that represents the offset that will be applied to the unnormalized texture coordinate before sampling the texture." },
+            "shaderStage": { "type": "string", "description": "The shader stage this code snippet is generated for.", "default": "this.shaderStage" }
+          }
+        },
+        "generateTextureDimension": {
+          "type": "object",
+          "description": "Generates a WGSL variable that holds the texture dimension of the given texture. It also returns information about the number of layers (elements) of an arrayed texture as well as the cube face count of cube textures.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture to generate the function for." },
+            "textureProperty": { "type": "string", "description": "The name of the video texture uniform in the shader." },
+            "levelSnippet": { "type": "string", "description": "A WGSL snippet that represents the mip level, with level 0 containing a full size version of the texture." }
+          }
+        },
+        "generateTextureGrad": {
+          "type": "object",
+          "description": "Generates the WGSL snippet for sampling/loading the given texture using explicit gradients.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture." },
+            "textureProperty": { "type": "string", "description": "The name of the texture uniform in the shader." },
+            "uvSnippet": { "type": "string", "description": "A WGSL snippet that represents texture coordinates used for sampling." },
+            "gradSnippet": { "type": "array", "description": "An array holding both gradient WGSL snippets." },
+            "depthSnippet": { "type": "string", "description": "A WGSL snippet that represents 0-based texture array index to sample." },
+            "offsetSnippet": { "type": "string", "description": "A WGSL snippet that represents the offset that will be applied to the unnormalized texture coordinate before sampling the texture." },
+            "shaderStage": { "type": "string", "description": "The shader stage this code snippet is generated for.", "default": "this.shaderStage" }
+          }
+        },
+        "generateTextureLevel": {
+          "type": "object",
+          "description": "Generates the WGSL snippet when sampling textures with explicit mip level.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture." },
+            "textureProperty": { "type": "string", "description": "The name of the texture uniform in the shader." },
+            "uvSnippet": { "type": "string", "description": "A WGSL snippet that represents texture coordinates used for sampling." },
+            "levelSnippet": { "type": "string", "description": "A WGSL snippet that represents the mip level, with level 0 containing a full size version of the texture." },
+            "depthSnippet": { "type": "string", "description": "A WGSL snippet that represents 0-based texture array index to sample." },
+            "offsetSnippet": { "type": "string", "description": "A WGSL snippet that represents the offset that will be applied to the unnormalized texture coordinate before sampling the texture." },
+            "shaderStage": { "type": "string", "description": "The shader stage this code snippet is generated for.", "default": "this.shaderStage" }
+          }
+        },
+        "generateTextureLoad": {
+          "type": "object",
+          "description": "Generates the WGSL snippet that reads a single texel from a texture without sampling or filtering.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture." },
+            "textureProperty": { "type": "string", "description": "The name of the texture uniform in the shader." },
+            "uvSnippet": { "type": "string", "description": "A WGSL snippet that represents texture coordinates used for sampling." },
+            "levelSnippet": { "type": "string", "description": "A WGSL snippet that represents the mip level, with level 0 containing a full size version of the texture." },
+            "depthSnippet": { "type": "string", "description": "A WGSL snippet that represents 0-based texture array index to sample." },
+            "offsetSnippet": { "type": "string", "description": "A WGSL snippet that represents the offset that will be applied to the unnormalized texture coordinate before sampling the texture." }
+          }
+        },
+        "generateTextureLod": {
+          "type": "object",
+          "description": "Generates the WGSL snippet for a texture lookup with explicit level-of-detail. Since it's a lookup, no sampling or filtering is applied.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture." },
+            "textureProperty": { "type": "string", "description": "The name of the texture uniform in the shader." },
+            "uvSnippet": { "type": "string", "description": "A WGSL snippet that represents texture coordinates used for sampling." },
+            "depthSnippet": { "type": "string", "description": "A WGSL snippet that represents 0-based texture array index to sample." },
+            "offsetSnippet": { "type": "string", "description": "A WGSL snippet that represents the offset that will be applied to the unnormalized texture coordinate before sampling the texture." },
+            "levelSnippet": { "type": "string", "description": "A WGSL snippet that represents the mip level, with level 0 containing a full size version of the texture.", "default": "0u" }
+          }
+        },
+        "generateTextureStore": {
+          "type": "object",
+          "description": "Generates the WGSL snippet that writes a single texel to a texture.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture." },
+            "textureProperty": { "type": "string", "description": "The name of the texture uniform in the shader." },
+            "uvSnippet": { "type": "string", "description": "A WGSL snippet that represents texture coordinates used for sampling." },
+            "depthSnippet": { "type": "string", "description": "A WGSL snippet that represents 0-based texture array index to sample." },
+            "valueSnippet": { "type": "string", "description": "A WGSL snippet that represent the new texel value." }
+          }
+        },
+        "generateWrapFunction": {
+          "type": "object",
+          "description": "Generates a wrap function used in context of textures.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture to generate the function for." }
+          }
+        },
+        "getAttributes": {
+          "type": "object",
+          "description": "Returns the shader attributes of the given shader stage as a WGSL string.",
+          "properties": {
+            "shaderStage": { "type": "string", "description": "The shader stage." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getBitcast": {
+          "type": "object",
+          "description": "Returns the bitcast method name for a given input and outputType.",
+          "properties": {
+            "outputType": { "type": "string", "description": "The output type to bitcast to." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getBuiltin": {
+          "type": "object",
+          "description": "This method should be used whenever builtins are required in nodes. The internal builtins data structure will make sure builtins are defined in the WGSL source.",
+          "properties": {
+            "name": { "type": "string", "description": "The builtin name." },
+            "property": { "type": "string", "description": "The property name." },
+            "type": { "type": "string", "description": "The node data type." },
+            "shaderStage": { "type": "string", "description": "The shader stage this code snippet is generated for.", "default": "this.shaderStage" }
+          }
+        },
+        "getBuiltins": {
+          "type": "object",
+          "description": "Returns the builtins of the given shader stage as a WGSL string.",
+          "properties": {
+            "shaderStage": { "type": "string", "description": "The shader stage." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getClipDistance": {
+          "type": "object",
+          "description": "Returns the clip distances builtin."
+        },
+        "getDirectives": {
+          "type": "object",
+          "description": "Returns the directives of the given shader stage as a WGSL string.",
+          "properties": {
+            "shaderStage": { "type": "string", "description": "The shader stage." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getDrawIndex": {
+          "type": "object",
+          "description": "Overwritten as a NOP since this method is intended for the WebGL 2 backend."
+        },
+        "getFragCoord": {
+          "type": "object",
+          "description": "Returns the frag coord builtin."
+        },
+        "getFragDepth": {
+          "type": "object",
+          "description": "Returns the frag depth builtin."
+        },
+        "getFrontFacing": {
+          "type": "object",
+          "description": "Returns the front facing builtin."
+        },
+        "getOperator": {
+          "type": "object",
+          "description": "Returns the native shader operator name for a given generic name.",
+          "properties": {
+            "op": { "type": "string", "description": "The operator name to resolve." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getInstanceIndex": {
+          "type": "object",
+          "description": "Contextually returns either the vertex stage instance index builtin or the linearized index of an compute invocation within a grid of workgroups."
+        },
+        "getInvocationLocalIndex": {
+          "type": "object",
+          "description": "Returns a builtin representing the index of a compute invocation within the scope of a workgroup load."
+        },
+        "getInvocationSubgroupIndex": {
+          "type": "object",
+          "description": "Returns a builtin representing the index of a compute invocation within the scope of a subgroup."
+        },
+        "getMethod": {
+          "type": "object",
+          "description": "Returns the native shader method name for a given generic name.",
+          "properties": {
+            "methodName": { "type": "string", "description": "The method name to resolve." },
+            "output": { "type": "object", "description": "An optional output.", "default": null },
+            "returns": { "type": "string" }
+          }
+        },
+        "getNodeAccess": {
+          "type": "object",
+          "description": "Returns the node access for the given node and shader stage.",
+          "properties": {
+            "node": { "type": "object", "description": "The storage node." },
+            "shaderStage": { "type": "string", "description": "The shader stage." }
+          }
+        },
+        "getOutputStructName": {
+          "type": "object",
+          "description": "Returns the output struct name.",
+          "properties": { "returns": { "type": "string" } }
+        },
+        "getPropertyName": {
+          "type": "object",
+          "description": "Returns a WGSL snippet that represents the property name of the given node.",
+          "properties": {
+            "shaderStage": { "type": "string", "description": "The shader stage this code snippet is generated for.", "default": "this.shaderStage" },
+            "returns": { "type": "string" }
+          }
+        },
+        "registerScopeArray": {
+          "type": "object",
+          "description": "This method should be used when a new scoped buffer is used in context of compute shaders. It adds the array to the internal data structure which is later used to generate the respective WGSL.",
+          "properties": {
+            "name": { "type": "string", "description": "The array name." },
+            "type": { "type": "string", "description": "The buffer type." },
+            "count": { "type": "number", "description": "The buffer count." }
+          }
+        },
+        "getScopedArrays": {
+          "type": "object",
+          "description": "Returns the scoped arrays of the given shader stage as a WGSL string.",
+          "properties": {
+            "shaderStage": { "type": "string", "description": "The shader stage." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getStorageAccess": {
+          "type": "object",
+          "description": "Returns A WGSL snippet representing the storage access.",
+          "properties": {
+            "node": { "type": "object", "description": "The storage node." },
+            "shaderStage": { "type": "string", "description": "The shader stage." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getStructMembers": {
+          "type": "object",
+          "description": "Returns the members of the given struct type node as a WGSL string.",
+          "properties": {
+            "structTypeNode": { "type": "object", "description": "The struct type node." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getStructs": {
+          "type": "object",
+          "description": "Returns the structs of the given shader stage as a WGSL string.",
+          "properties": {
+            "shaderStage": { "type": "string", "description": "The shader stage." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getSubgroupIndex": {
+          "type": "object",
+          "description": "Returns a builtin representing the index of a compute invocation's subgroup within its workgroup."
+        },
+        "getSubgroupSize": {
+          "type": "object",
+          "description": "Returns a builtin representing the size of a subgroup within the current shader."
+        },
+        "getTernary": {
+          "type": "object",
+          "description": "Returns the native snippet for a ternary operation.",
+          "properties": {
+            "cond": { "type": "string", "description": "The condition determining which expression gets resolved." },
+            "ifTrue": { "type": "string", "description": "The expression to resolve to if the condition is true." },
+            "ifFalse": { "type": "string", "description": "The expression to resolve to if the condition is false." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getType": {
+          "type": "object",
+          "description": "Returns the WGSL type of the given node data type.",
+          "properties": {
+            "type": { "type": "string", "description": "The node data type." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getUniformFromNode": {
+          "type": "object",
+          "description": "This method is one of the more important ones since it's responsible for generating a matching binding instance for the given uniform node. These bindings are later used in the renderer to create bind groups and layouts.",
+          "properties": {
+            "uniformNode": { "type": "object", "description": "The uniform node." },
+            "type": { "type": "string", "description": "The node data type." },
+            "shaderStage": { "type": "string", "description": "The shader stage." },
+            "name": { "type": "string", "description": "An optional uniform name.", "default": null }
+          }
+        },
+        "getUniforms": {
+          "type": "object",
+          "description": "Returns the uniforms of the given shader stage as a WGSL string.",
+          "properties": {
+            "shaderStage": { "type": "string", "description": "The shader stage." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getVariable": {
+          "type": "object",
+          "description": "Returns a WGSL string representing a variable.",
+          "properties": {
+            "type": { "type": "string", "description": "The variable's type." },
+            "name": { "type": "string", "description": "The variable's name." },
+            "count": { "type": "number", "description": "The array length.", "default": null },
+            "returns": { "type": "string" }
+          }
+        },
+        "getVariables": {
+          "type": "object",
+          "description": "Returns the variables of the given shader stage as a WGSL string.",
+          "properties": {
+            "shaderStage": { "type": "string", "description": "The shader stage." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getVaryings": {
+          "type": "object",
+          "description": "Returns the varyings of the given shader stage as a WGSL string.",
+          "properties": {
+            "shaderStage": { "type": "string", "description": "The shader stage." },
+            "returns": { "type": "string" }
+          }
+        },
+        "getVertexIndex": {
+          "type": "object",
+          "description": "Returns the vertex index builtin."
+        },
+        "hasBuiltin": {
+          "type": "object",
+          "description": "Returns true if the given builtin is defined in the given shader stage.",
+          "properties": {
+            "name": { "type": "string", "description": "The builtin name." },
+            "shaderStage": { "type": "string", "description": "The shader stage this code snippet is generated for.", "default": "this.shaderStage" },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "isAvailable": {
+          "type": "object",
+          "description": "Whether the requested feature is available or not.",
+          "properties": {
+            "name": { "type": "string", "description": "The requested feature." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "flipY": {
+          "type": "object",
+          "description": "Whether to flip texture data along its vertical axis or not."
+        },
+        "isCompare": {
+          "type": "object",
+          "description": "Returns true if the sampled values of the given texture should be compared against a reference value.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "isUnfilterable": {
+          "type": "object",
+          "description": "Returns true if the given texture is unfilterable.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture." },
+            "returns": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

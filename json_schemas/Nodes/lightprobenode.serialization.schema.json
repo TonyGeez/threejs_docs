@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/LightProbeNode.serialization.schema.json",
+  "title": "LightProbeNode (Serialization)",
+  "description": "JSON serialization format produced by LightProbeNode.toJSON().",
+  "type": "object",
+  "required": ["light"],
+  "properties": {
+    "light": { "type": "object", "description": "The light probe." }
+  },
+  "$defs": {}
+}

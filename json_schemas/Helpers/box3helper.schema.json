@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Helpers/Box3Helper.schema.json",
+  "title": "Box3Helper",
+  "description": "A helper object to visualize an instance of Box3.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Box3Helper" },
+    "extends": { "const": "LineSegments" },
+    "source": { "const": "src/helpers/Box3Helper.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new box3 helper.",
+      "properties": {
+        "box": {
+          "$ref": "#/$defs/Box3",
+          "description": "The box to visualize."
+        },
+        "color": {
+          "type": "number",
+          "description": "The box's color.",
+          "default": "0xffff00"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "box": {
+          "$ref": "#/$defs/Box3",
+          "description": "The box being visualized."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "dispose": {
+          "type": "object",
+          "description": "Frees the GPU-related resources allocated by this instance. Call this method whenever this instance is no longer used in your app."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Box3": {
+      "type": "object",
+      "description": "A box defined by a minimum and maximum point."
+    }
+  }
+}

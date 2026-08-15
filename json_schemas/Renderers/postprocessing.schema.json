@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/PostProcessing.schema.json",
+  "title": "PostProcessing",
+  "description": "This module is responsible to manage the post processing setups in apps. You usually create a single instance of this class and use it to define the output of your post processing effect chain.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PostProcessing" },
+    "extends": { "const": null },
+    "source": { "const": "src/renderers/common/PostProcessing.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new post processing management module.",
+      "properties": {
+        "renderer": { "type": "object", "description": "A reference to the renderer." },
+        "outputNode": { "type": "object", "description": "An optional output node." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "type": "object",
+          "description": "Returns the current context of the post processing stack."
+        },
+        "needsUpdate": {
+          "type": "boolean",
+          "description": "Must be set to true when the output node changes."
+        },
+        "outputColorTransform": {
+          "type": "boolean",
+          "description": "Whether the default output tone mapping and color space transformation should be enabled or not. It is enabled by default by it must be disabled when effects must be executed after tone mapping and color space conversion. A typical example is FXAA which requires sRGB input. When set to false, the app must control the output transformation with RenderOutputNode."
+        },
+        "outputNode": {
+          "type": "object",
+          "description": "A node which defines the final output of the post processing. This is usually the last node in a chain of effect nodes."
+        },
+        "renderer": {
+          "type": "object",
+          "description": "A reference to the renderer."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "dispose": {
+          "type": "object",
+          "description": "Frees internal resources."
+        },
+        "render": {
+          "type": "object",
+          "description": "When PostProcessing is used to apply post processing effects, the application must use this version of render() inside its animation loop (not the one from the renderer)."
+        },
+        "renderAsync": {
+          "type": "object",
+          "description": "When PostProcessing is used to apply post processing effects, the application must use this version of renderAsync() inside its animation loop (not the one from the renderer)."
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

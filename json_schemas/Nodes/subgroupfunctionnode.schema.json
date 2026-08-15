@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/SubgroupFunctionNode.schema.json",
+  "title": "SubgroupFunctionNode",
+  "description": "This class represents a set of built in WGSL shader functions that sync synchronously execute an operation across a subgroup, or 'warp', of compute or fragment shader invocations within a workgroup. Typically, these functions will synchronously execute an operation using data from all active invocations within the subgroup, then broadcast that result to all active invocations. In other graphics APIs, subgroup functions are also referred to as wave intrinsics (DirectX/HLSL) or warp intrinsics (CUDA).",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "SubgroupFunctionNode" },
+    "extends": { "const": "TempNode" },
+    "source": { "const": "src/nodes/gpgpu/SubgroupFunctionNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new function node.",
+      "properties": {
+        "method": { "type": "string", "description": "The subgroup/wave intrinsic method to construct." },
+        "arg1": { "type": "object", "description": "The method's first argument.", "default": null },
+        "arg2": { "type": "object", "description": "The method's second argument.", "default": null }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "arg1": { "type": "object", "description": "The method's first argument." },
+        "arg2": { "type": "object", "description": "The method's second argument." },
+        "method": { "type": "string", "description": "The subgroup/wave intrinsic method to construct." }
+      }
+    }
+  },
+  "$defs": {}
+}

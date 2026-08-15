@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/PostProcessing.serialization.schema.json",
+  "title": "PostProcessing (Serialization)",
+  "description": "JSON serialization format produced by PostProcessing.toJSON().",
+  "type": "object",
+  "required": ["outputColorTransform"],
+  "properties": {
+    "outputColorTransform": { "type": "boolean", "description": "Whether the default output tone mapping and color space transformation should be enabled or not." },
+    "outputNode": { "type": "object", "description": "A node which defines the final output of the post processing." }
+  },
+  "$defs": {}
+}

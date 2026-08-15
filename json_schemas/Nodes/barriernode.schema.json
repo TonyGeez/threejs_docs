@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/BarrierNode.schema.json",
+  "title": "BarrierNode",
+  "description": "Represents a GPU control barrier that synchronizes compute operations within a given scope.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "BarrierNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/gpgpu/BarrierNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new barrier node.",
+      "properties": {
+        "scope": {
+          "type": "string",
+          "description": "The scope defines the behavior of the node."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

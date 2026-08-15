@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/WebGLCubeRenderTarget.schema.json",
+  "title": "WebGLCubeRenderTarget",
+  "description": "A cube render target used in context of WebGLRenderer.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "WebGLCubeRenderTarget" },
+    "extends": { "const": "WebGLRenderTarget" },
+    "source": { "const": "src/renderers/WebGLCubeRenderTarget.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new cube render target.",
+      "properties": {
+        "size": { "type": "number", "description": "The size of the render target.", "default": 1 },
+        "options": { "type": "object", "description": "The configuration object." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isWebGLCubeRenderTarget": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "texture": {
+          "type": "object",
+          "description": "Overwritten with a different texture type."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "clear": {
+          "type": "object",
+          "description": "Clears this cube render target.",
+          "properties": {
+            "renderer": { "type": "object", "description": "The renderer." },
+            "color": { "type": "boolean", "description": "Whether the color buffer should be cleared or not.", "default": true },
+            "depth": { "type": "boolean", "description": "Whether the depth buffer should be cleared or not.", "default": true },
+            "stencil": { "type": "boolean", "description": "Whether the stencil buffer should be cleared or not.", "default": true }
+          }
+        },
+        "fromEquirectangularTexture": {
+          "type": "object",
+          "description": "Converts the given equirectangular texture to a cube map.",
+          "properties": {
+            "renderer": { "type": "object", "description": "The renderer." },
+            "texture": { "type": "object", "description": "The equirectangular texture." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

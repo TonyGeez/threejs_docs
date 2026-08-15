@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/CubeMapNode.schema.json",
+  "title": "CubeMapNode",
+  "description": "This node can be used to automatically convert environment maps in the equirectangular format into the cube map format.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "CubeMapNode" },
+    "extends": { "const": "TempNode" },
+    "source": { "const": "src/nodes/utils/CubeMapNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new cube map node.",
+      "properties": {
+        "envNode": {
+          "type": "object",
+          "description": "The node representing the environment map."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "envNode": {
+          "type": "object",
+          "description": "The node representing the environment map."
+        },
+        "updateBeforeType": {
+          "type": "string",
+          "description": "The updateBeforeType is set to NodeUpdateType.RENDER since the node updates the texture once per render in its CubeMapNode#updateBefore method.",
+          "default": "render"
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

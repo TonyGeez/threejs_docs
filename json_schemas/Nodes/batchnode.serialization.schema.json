@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/BatchNode.serialization.schema.json",
+  "title": "BatchNode (Serialization)",
+  "description": "JSON serialization format produced by BatchNode.toJSON().",
+  "type": "object",
+  "required": ["uuid"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the node." },
+    "batchMesh": { "type": "object", "description": "A reference to batched mesh." },
+    "batchingIdNode": { "type": "object", "description": "The batching index node." }
+  },
+  "$defs": {}
+}

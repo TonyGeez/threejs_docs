@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/CubeTextureNode.schema.json",
+  "title": "CubeTextureNode",
+  "description": "This type of uniform node represents a cube texture.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "CubeTextureNode" },
+    "extends": { "const": "TextureNode" },
+    "source": { "const": "src/nodes/accessors/CubeTextureNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new cube texture node.",
+      "properties": {
+        "value": {
+          "type": "object",
+          "description": "The cube texture."
+        },
+        "uvNode": {
+          "type": "object",
+          "description": "The uv node.",
+          "default": null
+        },
+        "levelNode": {
+          "type": "object",
+          "description": "The level node.",
+          "default": null
+        },
+        "biasNode": {
+          "type": "object",
+          "description": "The bias node.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isCubeTextureNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "generateUV": {
+          "type": "object",
+          "description": "Generates the uv code snippet.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "uvNode": { "type": "object", "description": "The uv node to generate code for." }
+          }
+        },
+        "getDefaultUV": {
+          "type": "object",
+          "description": "Returns a default uvs based on the mapping type of the cube texture."
+        },
+        "getInputType": {
+          "type": "object",
+          "description": "Overwrites the default implementation to return a fixed value 'cubeTexture'.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "setUpdateMatrix": {
+          "type": "object",
+          "description": "Overwritten with an empty implementation since the updateMatrix flag is ignored for cube textures. The uv transformation matrix is not applied to cube textures.",
+          "properties": {
+            "value": { "type": "boolean", "description": "The update toggle." }
+          }
+        },
+        "setupUV": {
+          "type": "object",
+          "description": "Setups the uv node. Depending on the backend as well as the texture type, it might be necessary to modify the uv node for correct sampling.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "uvNode": { "type": "object", "description": "The uv node to setup." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Lights/DirectionalLight.schema.json",
+  "title": "DirectionalLight",
+  "description": "A light that gets emitted in a specific direction. This light will behave as though it is infinitely far away and the rays produced from it are all parallel. The common use case for this is to simulate daylight; the sun is far enough away that its position can be considered to be infinite, and all light rays coming from it are parallel.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "DirectionalLight" },
+    "extends": { "const": "Light" },
+    "source": { "const": "src/lights/DirectionalLight.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new directional light.",
+      "properties": {
+        "color": {
+          "type": "number",
+          "description": "The light's color.",
+          "default": "0xffffff"
+        },
+        "intensity": {
+          "type": "number",
+          "description": "The light's strength/intensity.",
+          "default": 1
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isDirectionalLight": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "shadow": {
+          "$ref": "#/$defs/DirectionalLightShadow",
+          "description": "This property holds the light's shadow configuration."
+        },
+        "target": {
+          "$ref": "#/$defs/Object3D",
+          "description": "The directional light points from its position to the target's position. For the target's position to be changed to anything other than the default, it must be added to the scene. It is also possible to set the target to be another 3D object in the scene. The light will now track the target object."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "DirectionalLightShadow": {
+      "type": "object",
+      "description": "Represents the shadow configuration of directional lights."
+    },
+    "Object3D": {
+      "type": "object",
+      "description": "The base class for most objects in three.js."
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Spherical.schema.json",
+  "title": "Spherical",
+  "description": "This class can be used to represent points in 3D space as Spherical coordinates.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Spherical" },
+    "extends": { "const": null },
+    "source": { "const": "src/math/Spherical.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new spherical.",
+      "properties": {
+        "radius": { "type": "number", "description": "The radius, or the Euclidean distance (straight-line distance) from the point to the origin.", "default": 1 },
+        "phi": { "type": "number", "description": "The polar angle in radians from the y (up) axis.", "default": 0 },
+        "theta": { "type": "number", "description": "The equator/azimuthal angle in radians around the y (up) axis.", "default": 0 }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "phi": {
+          "type": "number",
+          "description": "The polar angle in radians from the y (up) axis.",
+          "default": 0
+        },
+        "radius": {
+          "type": "number",
+          "description": "The radius, or the Euclidean distance (straight-line distance) from the point to the origin.",
+          "default": 1
+        },
+        "theta": {
+          "type": "number",
+          "description": "The equator/azimuthal angle in radians around the y (up) axis.",
+          "default": 0
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "clone": {
+          "type": "object",
+          "description": "Returns a new spherical with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the values of the given spherical to this instance.",
+          "properties": {
+            "other": { "$ref": "#", "description": "The spherical to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "makeSafe": {
+          "type": "object",
+          "description": "Restricts the polar angle [page:.phi phi] to be between 0.000001 and pi - 0.000001.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "set": {
+          "type": "object",
+          "description": "Sets the spherical components by copying the given values.",
+          "properties": {
+            "radius": { "type": "number", "description": "The radius." },
+            "phi": { "type": "number", "description": "The polar angle." },
+            "theta": { "type": "number", "description": "The azimuthal angle." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromCartesianCoords": {
+          "type": "object",
+          "description": "Sets the spherical components from the given Cartesian coordinates.",
+          "properties": {
+            "x": { "type": "number", "description": "The x value." },
+            "y": { "type": "number", "description": "The y value." },
+            "z": { "type": "number", "description": "The z value." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromVector3": {
+          "type": "object",
+          "description": "Sets the spherical components from the given vector which is assumed to hold Cartesian coordinates.",
+          "properties": {
+            "vec3": { "$ref": "#/$defs/Vector3", "description": "The vector to set." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "description": "A 3D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    }
+  }
+}

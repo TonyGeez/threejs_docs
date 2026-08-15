@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/LoaderUtils.schema.json",
+  "title": "LoaderUtils",
+  "description": "A class with loader utility functions.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "LoaderUtils" },
+    "extends": { "const": null },
+    "source": { "const": "src/loaders/LoaderUtils.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new loader utils.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "extractUrlBase": {
+          "type": "object",
+          "description": "Extracts the base URL from the given URL.",
+          "properties": {
+            "url": { "type": "string", "description": "The URL to extract the base URL from." },
+            "returns": { "type": "string" }
+          }
+        },
+        "resolveURL": {
+          "type": "object",
+          "description": "Resolves relative URLs against the given path. Absolute paths, data urls, and blob URLs will be returned as is. Invalid URLs will return an empty string.",
+          "properties": {
+            "url": { "type": "string", "description": "The URL to resolve." },
+            "path": { "type": "string", "description": "The base path for relative URLs to be resolved against." },
+            "returns": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

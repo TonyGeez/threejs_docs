@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Animation/AnimationMixer.serialization.schema.json",
+  "title": "AnimationMixer (Serialization)",
+  "description": "JSON serialization format produced by AnimationMixer.toJSON().",
+  "type": "object",
+  "properties": {
+    "time": { "type": "number", "description": "The global mixer time (in seconds).", "default": 0 },
+    "timeScale": { "type": "number", "description": "A scaling factor for the global time.", "default": 1 }
+  }
+}

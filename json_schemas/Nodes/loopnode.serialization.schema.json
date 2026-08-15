@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/LoopNode.serialization.schema.json",
+  "title": "LoopNode (Serialization)",
+  "description": "JSON serialization format produced by LoopNode.toJSON().",
+  "type": "object",
+  "required": ["params"],
+  "properties": {
+    "params": { "type": "array", "description": "Depending on the loop type, array holds different parameterization values for the loop." }
+  },
+  "$defs": {}
+}

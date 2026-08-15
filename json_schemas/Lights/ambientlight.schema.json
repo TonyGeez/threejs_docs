@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Lights/AmbientLight.schema.json",
+  "title": "AmbientLight",
+  "description": "This light globally illuminates all objects in the scene equally.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "AmbientLight" },
+    "extends": { "const": "Light" },
+    "source": { "const": "src/lights/AmbientLight.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new ambient light.",
+      "properties": {
+        "color": {
+          "type": "number",
+          "description": "The light's color.",
+          "default": "0xffffff"
+        },
+        "intensity": {
+          "type": "number",
+          "description": "The light's strength/intensity.",
+          "default": 1
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isAmbientLight": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

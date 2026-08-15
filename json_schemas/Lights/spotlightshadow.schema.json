@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Lights/SpotLightShadow.schema.json",
+  "title": "SpotLightShadow",
+  "description": "Represents the shadow configuration of directional lights.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "SpotLightShadow" },
+    "extends": { "const": "LightShadow" },
+    "source": { "const": "src/lights/SpotLightShadow.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new spot light shadow.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "aspect": {
+          "type": "number",
+          "description": "Texture aspect ratio.",
+          "default": 1
+        },
+        "focus": {
+          "type": "number",
+          "description": "Used to focus the shadow camera. The camera's field of view is set as a percentage of the spotlight's field-of-view. Range is [0, 1].",
+          "default": 1
+        },
+        "isSpotLightShadow": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ColorSpaceNode.schema.json",
+  "title": "ColorSpaceNode",
+  "description": "This node represents a color space conversion. Meaning it converts a color value from a source to a target color space.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ColorSpaceNode" },
+    "extends": { "const": "TempNode" },
+    "source": { "const": "src/nodes/display/ColorSpaceNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new color space node.",
+      "properties": {
+        "colorNode": {
+          "type": "object",
+          "description": "Represents the color to convert."
+        },
+        "source": {
+          "type": "string",
+          "description": "The source color space."
+        },
+        "target": {
+          "type": "string",
+          "description": "The target color space."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "colorNode": {
+          "type": "object",
+          "description": "Represents the color to convert."
+        },
+        "source": {
+          "type": "string",
+          "description": "The source color space."
+        },
+        "target": {
+          "type": "string",
+          "description": "The target color space."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "resolve": {
+          "type": "object",
+          "description": "This method resolves the constants WORKING_COLOR_SPACE and OUTPUT_COLOR_SPACE based on the current configuration of the color management and renderer.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "colorSpace": { "type": "string", "description": "The color space to resolve." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

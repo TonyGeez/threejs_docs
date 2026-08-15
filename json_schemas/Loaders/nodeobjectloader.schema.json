@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/NodeObjectLoader.schema.json",
+  "title": "NodeObjectLoader",
+  "description": "A special type of object loader for loading 3D objects using node materials.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "NodeObjectLoader" },
+    "extends": { "const": "ObjectLoader" },
+    "source": { "const": "src/loaders/nodes/NodeObjectLoader.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new node object loader.",
+      "properties": {
+        "manager": { "type": "object", "description": "A reference to a loading manager." },
+        "library": { "type": "object", "description": "Represents a dictionary of node material types." },
+        "nodes": { "type": "object", "description": "Represents a dictionary of node types." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "parse": {
+          "type": "object",
+          "description": "Parses the node objects from the given JSON.",
+          "properties": {
+            "json": { "type": "object", "description": "The JSON definition" },
+            "onLoad": { "type": "object", "description": "The onLoad callback function." },
+            "returns": { "type": "object" }
+          }
+        },
+        "parseAsync": {
+          "type": "object",
+          "description": "Parses the node objects from the given JSON and textures.",
+          "properties": {
+            "json": { "type": "object", "description": "The JSON definition" },
+            "textures": { "type": "object", "description": "The texture library." },
+            "returns": { "type": "object" }
+          }
+        },
+        "parseNodes": {
+          "type": "object",
+          "description": "Parses the node objects from the given JSON and textures.",
+          "properties": {
+            "json": { "type": "object", "description": "The JSON definition" },
+            "textures": { "type": "object", "description": "The texture library." },
+            "returns": { "type": "object" }
+          }
+        },
+        "setLibrary": {
+          "type": "object",
+          "description": "Defines the dictionary of node material types.",
+          "properties": {
+            "library": { "type": "object", "description": "The node material library defined as <classname,class>." }
+          }
+        },
+        "setNodes": {
+          "type": "object",
+          "description": "Defines the dictionary of node types.",
+          "properties": {
+            "nodes": { "type": "object", "description": "The node library defined as <classname,class>." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

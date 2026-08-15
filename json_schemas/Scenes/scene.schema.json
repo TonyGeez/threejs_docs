@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Scenes/Scene.schema.json",
+  "title": "Scene",
+  "description": "Scenes allow you to set up what is to be rendered and where by three.js. This is where you place 3D objects like meshes, lines or lights.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Scene" },
+    "extends": { "const": "Object3D" },
+    "source": { "const": "src/scenes/Scene.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new scene.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "type": ["object", "number"],
+          "description": "Defines the background of the scene. Valid inputs are: A color for defining a uniform colored background. A texture for defining a (flat) textured background. Cube textures or equirectangular textures for defining a skybox.",
+          "default": null
+        },
+        "backgroundBlurriness": {
+          "type": "number",
+          "description": "Sets the blurriness of the background. Only influences environment maps assigned to Scene#background. Valid input is a float between 0 and 1.",
+          "default": 0
+        },
+        "backgroundIntensity": {
+          "type": "number",
+          "description": "Attenuates the color of the background. Only applies to background textures.",
+          "default": 1
+        },
+        "backgroundRotation": {
+          "type": "object",
+          "description": "The rotation of the background in radians. Only influences environment maps assigned to Scene#background.",
+          "default": "(0,0,0)"
+        },
+        "environment": {
+          "type": "object",
+          "description": "Sets the environment map for all physical materials in the scene. However, it's not possible to overwrite an existing texture assigned to the envMap material property.",
+          "default": null
+        },
+        "environmentIntensity": {
+          "type": "number",
+          "description": "Attenuates the color of the environment. Only influences environment maps assigned to Scene#environment.",
+          "default": 1
+        },
+        "environmentRotation": {
+          "type": "object",
+          "description": "The rotation of the environment map in radians. Only influences physical materials in the scene when Scene#environment is used.",
+          "default": "(0,0,0)"
+        },
+        "fog": {
+          "type": "object",
+          "description": "A fog instance defining the type of fog that affects everything rendered in the scene.",
+          "default": null
+        },
+        "isScene": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "overrideMaterial": {
+          "type": "object",
+          "description": "Forces everything in the scene to be rendered with the defined material. It is possible to exclude materials from override by setting Material#allowOverride to false.",
+          "default": null
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "Object3D": {
+      "type": "object",
+      "description": "The base class for most objects in three.js."
+    }
+  }
+}

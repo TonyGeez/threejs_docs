@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Audio/AudioAnalyser.schema.json",
+  "title": "AudioAnalyser",
+  "description": "This class can be used to analyse audio data.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "AudioAnalyser" },
+    "extends": { "const": null },
+    "source": { "const": "src/audio/AudioAnalyser.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new audio analyzer.",
+      "properties": {
+        "audio": {
+          "type": "object",
+          "description": "The audio to analyze.",
+          "$ref": "#/$defs/Audio"
+        },
+        "fftSize": {
+          "type": "number",
+          "description": "The window size in samples that is used when performing a Fast Fourier Transform (FFT) to get frequency domain data.",
+          "default": 2048
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "analyser": {
+          "type": "object",
+          "description": "The global audio listener."
+        },
+        "data": {
+          "type": "object",
+          "description": "Holds the analyzed data."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getAverageFrequency": {
+          "type": "object",
+          "description": "Returns the average of the frequencies returned by AudioAnalyser#getFrequencyData.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "getFrequencyData": {
+          "type": "object",
+          "description": "Returns an array with frequency data of the audio. Each item in the array represents the decibel value for a specific frequency. The frequencies are spread linearly from 0 to 1/2 of the sample rate. For example, for 48000 sample rate, the last item of the array will represent the decibel value for 24000 Hz.",
+          "properties": {
+            "returns": { "type": "array", "items": { "type": "number" } }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Audio": {
+      "type": "object",
+      "description": "Represents a non-positional ( global ) audio object."
+    }
+  }
+}

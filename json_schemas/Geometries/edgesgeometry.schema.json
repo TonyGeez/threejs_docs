@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Geometries/EdgesGeometry.schema.json",
+  "title": "EdgesGeometry",
+  "description": "Can be used as a helper object to view the edges of a geometry.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "EdgesGeometry" },
+    "extends": { "const": "BufferGeometry" },
+    "source": { "const": "src/geometries/EdgesGeometry.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new edges geometry.",
+      "properties": {
+        "geometry": {
+          "$ref": "#/$defs/BufferGeometry",
+          "description": "The geometry.",
+          "default": null
+        },
+        "thresholdAngle": {
+          "type": "number",
+          "description": "An edge is only rendered if the angle (in degrees) between the face normals of the adjoining faces exceeds this value.",
+          "default": 1
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "Holds the constructor parameters that have been used to generate the geometry. Any modification after instantiation does not change the geometry."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "BufferGeometry": {
+      "type": "object",
+      "description": "A representation of mesh, line, or point geometry."
+    }
+  }
+}

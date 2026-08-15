@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/StorageTextureNode.serialization.schema.json",
+  "title": "StorageTextureNode (Serialization)",
+  "description": "JSON serialization format produced by StorageTextureNode.toJSON().",
+  "type": "object",
+  "required": ["value", "uvNode"],
+  "properties": {
+    "value": { "type": "object", "description": "The storage texture." },
+    "uvNode": { "type": "object", "description": "The uv node." },
+    "storeNode": { "type": "object", "description": "The value node that should be stored in the texture." }
+  },
+  "$defs": {}
+}

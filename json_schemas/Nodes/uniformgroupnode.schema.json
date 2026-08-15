@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/UniformGroupNode.schema.json",
+  "title": "UniformGroupNode",
+  "description": "This node can be used to group single instances of UniformNode and manage them as a uniform buffer.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "UniformGroupNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/core/UniformGroupNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new uniform group node.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the uniform group node."
+        },
+        "shared": {
+          "type": "boolean",
+          "description": "Whether this uniform group node is shared or not.",
+          "default": false
+        },
+        "order": {
+          "type": "number",
+          "description": "Influences the internal sorting.",
+          "default": 1
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isUniformGroupNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the uniform group node."
+        },
+        "order": {
+          "type": "number",
+          "description": "Influences the internal sorting. TODO: Add details when this property should be changed.",
+          "default": 1
+        },
+        "shared": {
+          "type": "boolean",
+          "description": "Whether this uniform group node is shared or not.",
+          "default": false
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

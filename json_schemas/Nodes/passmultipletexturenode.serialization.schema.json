@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PassMultipleTextureNode.serialization.schema.json",
+  "title": "PassMultipleTextureNode (Serialization)",
+  "description": "JSON serialization format produced by PassMultipleTextureNode.toJSON().",
+  "type": "object",
+  "required": ["textureName"],
+  "properties": {
+    "textureName": { "type": "string", "description": "The output texture name." },
+    "previousTexture": { "type": "boolean", "description": "Whether previous frame data should be used or not." }
+  },
+  "$defs": {}
+}

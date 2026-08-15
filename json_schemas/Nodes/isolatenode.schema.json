@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/IsolateNode.schema.json",
+  "title": "IsolateNode",
+  "description": "This node can be used as a cache management component for another node. Caching is in general used by default in NodeBuilder but this node allows the usage of a shared parent cache during the build process.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "IsolateNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/core/IsolateNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new cache node.",
+      "properties": {
+        "node": {
+          "type": "object",
+          "description": "The node that should be cached."
+        },
+        "useParentCache": {
+          "type": "boolean",
+          "description": "Whether this node refers to a shared parent cache or not.",
+          "default": true
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isIsolateNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "node": {
+          "type": "object",
+          "description": "The node that should be cached."
+        },
+        "useParentCache": {
+          "type": "boolean",
+          "description": "Whether this node refers to a shared parent cache or not.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

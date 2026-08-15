@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Animation/QuaternionKeyframeTrack.serialization.schema.json",
+  "title": "QuaternionKeyframeTrack (Serialization)",
+  "description": "JSON serialization format produced by QuaternionKeyframeTrack.toJSON().",
+  "type": "object",
+  "required": ["name", "times", "values", "type"],
+  "properties": {
+    "name": { "type": "string", "description": "The keyframe track's name." },
+    "times": { "type": "array", "items": { "type": "number" }, "description": "A list of keyframe times." },
+    "values": { "type": "array", "items": { "type": "number" }, "description": "A list of keyframe values." },
+    "type": { "type": "string", "description": "The value type name.", "default": "quaternion" },
+    "interpolation": { "type": "string", "description": "The interpolation type." }
+  }
+}

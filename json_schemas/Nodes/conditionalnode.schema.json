@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ConditionalNode.schema.json",
+  "title": "ConditionalNode",
+  "description": "Represents a logical if/else statement. Can be used as an alternative to the If()/Else() syntax.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ConditionalNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/math/ConditionalNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new conditional node.",
+      "properties": {
+        "condNode": {
+          "type": "object",
+          "description": "The node that defines the condition."
+        },
+        "ifNode": {
+          "type": "object",
+          "description": "The node that is evaluate when the condition ends up true."
+        },
+        "elseNode": {
+          "type": "object",
+          "description": "The node that is evaluate when the condition ends up false.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "condNode": {
+          "type": "object",
+          "description": "The node that defines the condition."
+        },
+        "elseNode": {
+          "type": "object",
+          "description": "The node that is evaluate when the condition ends up false.",
+          "default": null
+        },
+        "ifNode": {
+          "type": "object",
+          "description": "The node that is evaluate when the condition ends up true."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getNodeType": {
+          "type": "object",
+          "description": "This method is overwritten since the node type is inferred from the if/else nodes.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

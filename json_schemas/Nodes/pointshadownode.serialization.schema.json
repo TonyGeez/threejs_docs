@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PointShadowNode.serialization.schema.json",
+  "title": "PointShadowNode (Serialization)",
+  "description": "JSON serialization format produced by PointShadowNode.toJSON().",
+  "type": "object",
+  "required": ["light"],
+  "properties": {
+    "light": { "type": "object", "description": "The shadow casting point light." },
+    "shadow": { "type": "object", "description": "An optional point light shadow." }
+  },
+  "$defs": {}
+}

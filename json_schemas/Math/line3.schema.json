@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Line3.schema.json",
+  "title": "Line3",
+  "description": "An analytical line segment in 3D space represented by a start and end point.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Line3" },
+    "extends": { "const": null },
+    "source": { "const": "src/math/Line3.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new line segment.",
+      "properties": {
+        "start": { "$ref": "#/$defs/Vector3", "description": "Start of the line segment.", "default": "(0,0,0)" },
+        "end": { "$ref": "#/$defs/Vector3", "description": "End of the line segment.", "default": "(0,0,0)" }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "end": {
+          "$ref": "#/$defs/Vector3",
+          "description": "End of the line segment."
+        },
+        "start": {
+          "$ref": "#/$defs/Vector3",
+          "description": "Start of the line segment."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "applyMatrix4": {
+          "type": "object",
+          "description": "Applies a 4x4 transformation matrix to this line segment.",
+          "properties": {
+            "matrix": { "$ref": "#/$defs/Matrix4", "description": "The transformation matrix." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "at": {
+          "type": "object",
+          "description": "Returns a vector at a certain position along the line segment.",
+          "properties": {
+            "t": { "type": "number", "description": "A value between [0,1] to represent a position along the line segment." },
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "clone": {
+          "type": "object",
+          "description": "Returns a new line segment with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "closestPointToPoint": {
+          "type": "object",
+          "description": "Returns the closest point on the line for a given point.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "The point to compute the closest point on the line for." },
+            "clampToLine": { "type": "boolean", "description": "Whether to clamp the result to the range [0,1] or not." },
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "closestPointToPointParameter": {
+          "type": "object",
+          "description": "Returns a point parameter based on the closest point as projected on the line segment.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "The point for which to return a point parameter." },
+            "clampToLine": { "type": "boolean", "description": "Whether to clamp the result to the range [0,1] or not." },
+            "returns": { "type": "number" }
+          }
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the values of the given line segment to this instance.",
+          "properties": {
+            "line": { "$ref": "#", "description": "The line segment to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "delta": {
+          "type": "object",
+          "description": "Returns the delta vector of the line segment's start and end point.",
+          "properties": {
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "distance": {
+          "type": "object",
+          "description": "Returns the Euclidean distance between the line' start and end point.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "distanceSq": {
+          "type": "object",
+          "description": "Returns the squared Euclidean distance between the line' start and end point.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "distanceSqToSegment": {
+          "type": "object",
+          "description": "Returns the closest squared distance between this line segment and the given one.",
+          "properties": {
+            "v0": { "$ref": "#/$defs/Vector3", "description": "The line segment to compute the closest squared distance to." },
+            "v1": { "$ref": "#/$defs/Vector3", "description": "The closest point on this line segment." },
+            "optionalPointOnRay": { "$ref": "#/$defs/Vector3", "description": "The closest point on the given line segment." },
+            "optionalPointOnSegment": { "$ref": "#/$defs/Vector3", "description": "The closest point on the given line segment." },
+            "returns": { "type": "number" }
+          }
+        },
+        "equals": {
+          "type": "object",
+          "description": "Returns true if this line segment is equal with the given one.",
+          "properties": {
+            "line": { "$ref": "#", "description": "The line segment to test for equality." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "getCenter": {
+          "type": "object",
+          "description": "Returns the center of the line segment.",
+          "properties": {
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "set": {
+          "type": "object",
+          "description": "Sets the start and end values by copying the given vectors.",
+          "properties": {
+            "start": { "$ref": "#/$defs/Vector3", "description": "The start point." },
+            "end": { "$ref": "#/$defs/Vector3", "description": "The end point." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "description": "A 3D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
+    "Matrix4": {
+      "type": "object",
+      "description": "A 4x4 matrix."
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/TextureUtils.schema.json",
+  "title": "TextureUtils",
+  "description": "A class containing utility functions for textures.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "TextureUtils" },
+    "extends": { "const": null },
+    "source": { "const": "src/extras/TextureUtils.js" },
+    "constructor": {
+      "type": "object",
+      "description": "A class containing utility functions for textures.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "contain": {
+          "type": "object",
+          "description": "Scales the texture as large as possible within its surface without cropping or stretching the texture. The method preserves the original aspect ratio of the texture. Akin to CSS object-fit: contain",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture." },
+            "aspect": { "type": "number", "description": "The texture's aspect ratio." }
+          }
+        },
+        "cover": {
+          "type": "object",
+          "description": "Scales the texture to the smallest possible size to fill the surface, leaving no empty space. The method preserves the original aspect ratio of the texture. Akin to CSS object-fit: cover.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture." },
+            "aspect": { "type": "number", "description": "The texture's aspect ratio." }
+          }
+        },
+        "fill": {
+          "type": "object",
+          "description": "Configures the texture to the default transformation. Akin to CSS object-fit: fill.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture." }
+          }
+        },
+        "getByteLength": {
+          "type": "object",
+          "description": "Determines how many bytes must be used to represent the texture.",
+          "properties": {
+            "width": { "type": "number", "description": "The width of the texture." },
+            "height": { "type": "number", "description": "The height of the texture." },
+            "format": { "type": "number", "description": "The texture's format." },
+            "type": { "type": "number", "description": "The texture's type." },
+            "returns": { "type": "number" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

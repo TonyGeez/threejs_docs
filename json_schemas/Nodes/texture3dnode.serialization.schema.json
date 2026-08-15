@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/Texture3DNode.serialization.schema.json",
+  "title": "Texture3DNode (Serialization)",
+  "description": "JSON serialization format produced by Texture3DNode.toJSON().",
+  "type": "object",
+  "required": ["value"],
+  "properties": {
+    "value": { "type": "object", "description": "The 3D texture." },
+    "uvNode": { "type": "object", "description": "The uv node.", "default": null },
+    "levelNode": { "type": "object", "description": "The level node.", "default": null }
+  },
+  "$defs": {}
+}

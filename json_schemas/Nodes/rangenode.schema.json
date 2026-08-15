@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/RangeNode.schema.json",
+  "title": "RangeNode",
+  "description": "RangeNode generates random instanced attribute data in a defined range. An exemplary use case for this utility node is to generate random per-instance colors.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "RangeNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/geometry/RangeNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new range node.",
+      "properties": {
+        "minNode": { "type": "object", "description": "A node defining the lower bound of the range.", "default": "float()" },
+        "maxNode": { "type": "object", "description": "A node defining the upper bound of the range.", "default": "float()" }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "maxNode": { "type": "object", "description": "A node defining the upper bound of the range.", "default": "float()" },
+        "minNode": { "type": "object", "description": "A node defining the lower bound of the range.", "default": "float()" }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getConstantNode": {
+          "type": "object",
+          "description": "Returns a constant node from the given node by traversing it.",
+          "properties": {
+            "node": { "type": "object", "description": "The node to traverse." }
+          }
+        },
+        "getNodeType": {
+          "type": "object",
+          "description": "This method is overwritten since the node type is inferred from range definition.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getVectorLength": {
+          "type": "object",
+          "description": "Returns the vector length which is computed based on the range definition.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

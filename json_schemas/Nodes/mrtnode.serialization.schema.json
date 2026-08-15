@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/MRTNode.serialization.schema.json",
+  "title": "MRTNode (Serialization)",
+  "description": "JSON serialization format produced by MRTNode.toJSON().",
+  "type": "object",
+  "required": ["outputNodes"],
+  "properties": {
+    "outputNodes": { "type": "object", "description": "A dictionary representing the MRT outputs. The key is the name of the output, the value the node which produces the output result." }
+  },
+  "$defs": {}
+}

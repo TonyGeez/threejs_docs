@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/GLSLNodeFunction.serialization.schema.json",
+  "title": "GLSLNodeFunction (Serialization)",
+  "description": "JSON serialization format produced by GLSLNodeFunction.toJSON().",
+  "type": "object",
+  "required": ["name"],
+  "properties": {
+    "name": { "type": "string", "description": "The function's name." }
+  },
+  "$defs": {}
+}

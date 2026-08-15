@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Cameras/Camera.serialization.schema.json",
+  "title": "Camera (Serialization)",
+  "description": "JSON serialization format produced by Camera.toJSON().",
+  "type": "object",
+  "required": ["coordinateSystem"],
+  "properties": {
+    "coordinateSystem": {
+      "type": "string",
+      "description": "The coordinate system in which the camera is used."
+    },
+    "isCamera": {
+      "type": "boolean",
+      "description": "This flag can be used for type testing.",
+      "default": true
+    },
+    "useReverseDepthBuffer": {
+      "type": "boolean",
+      "description": "The flag that indicates whether the camera uses a reversed depth buffer.",
+      "default": false
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/BitcastNode.schema.json",
+  "title": "BitcastNode",
+  "description": "This node represents an operation that reinterprets the bit representation of a value in one type as a value in another type.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "BitcastNode" },
+    "extends": { "const": "TempNode" },
+    "source": { "const": "src/nodes/math/BitcastNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new bitcast node.",
+      "properties": {
+        "node": {
+          "type": "object",
+          "description": "The value to convert."
+        },
+        "toType": {
+          "type": "string",
+          "description": "The type to convert to."
+        },
+        "fromType": {
+          "type": "string",
+          "description": "The expected input data type of the bitcast operation.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "fromType": {
+          "type": "string",
+          "description": "The expected input data type of the bitcast operation.",
+          "default": null
+        },
+        "isBitcastNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "node": {
+          "type": "object",
+          "description": "The data to bitcast to a new type."
+        },
+        "toType": {
+          "type": "string",
+          "description": "The type the value will be converted to."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

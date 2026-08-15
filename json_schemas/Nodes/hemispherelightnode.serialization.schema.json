@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/HemisphereLightNode.serialization.schema.json",
+  "title": "HemisphereLightNode (Serialization)",
+  "description": "JSON serialization format produced by HemisphereLightNode.toJSON().",
+  "type": "object",
+  "required": ["light"],
+  "properties": {
+    "light": { "type": "object", "description": "The hemisphere light source." }
+  },
+  "$defs": {}
+}

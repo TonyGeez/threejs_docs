@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Animation/AnimationMixer.schema.json",
+  "title": "AnimationMixer",
+  "description": "AnimationMixer is a player for animations on a particular object in the scene. When multiple objects in the scene are animated independently, one AnimationMixer may be used for each object.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "AnimationMixer" },
+    "extends": { "const": null },
+    "source": { "const": "src/animation/AnimationMixer.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new animation mixer.",
+      "properties": {
+        "root": { "type": "object", "description": "The object whose animations shall be played by this mixer." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "time": {
+          "type": "number",
+          "description": "The global mixer time (in seconds; starting with 0 on the mixer's creation).",
+          "default": 0
+        },
+        "timeScale": {
+          "type": "number",
+          "description": "A scaling factor for the global time. Note: Setting this member to 0 and later back to 1 is a possibility to pause/unpause all actions that are controlled by this mixer.",
+          "default": 1
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "clipAction": {
+          "type": "object",
+          "description": "Returns an instance of AnimationAction for the passed clip. If an action fitting the clip and root parameters doesn't yet exist, it will be created by this method. Calling this method several times with the same clip and root parameters always returns the same action.",
+          "properties": {
+            "clip": { "type": ["object", "string"], "description": "An animation clip or alternatively the name of the animation clip." },
+            "optionalRoot": { "type": "object", "description": "An alternative root object." },
+            "blendMode": { "type": "number", "description": "The blend mode." },
+            "returns": { "$ref": "#/$defs/AnimationAction" }
+          }
+        },
+        "existingAction": {
+          "type": "object",
+          "description": "Returns an existing animation action for the passed clip.",
+          "properties": {
+            "clip": { "type": ["object", "string"], "description": "An animation clip or alternatively the name of the animation clip." },
+            "optionalRoot": { "type": "object", "description": "An alternative root object." },
+            "returns": { "$ref": "#/$defs/AnimationAction" }
+          }
+        },
+        "getRoot": {
+          "type": "object",
+          "description": "Returns this mixer's root object.",
+          "properties": { "returns": { "type": "object" } }
+        },
+        "setTime": {
+          "type": "object",
+          "description": "Sets the global mixer to a specific time and updates the animation accordingly. This is useful when you need to jump to an exact time in an animation. The input parameter will be scaled by AnimationMixer#timeScale.",
+          "properties": {
+            "timeInSeconds": { "type": "number", "description": "The time to set in seconds." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "stopAllAction": {
+          "type": "object",
+          "description": "Deactivates all previously scheduled actions on this mixer.",
+          "properties": { "returns": { "$ref": "#" } }
+        },
+        "uncacheAction": {
+          "type": "object",
+          "description": "Deallocates all memory resources for an action. The action is identified by the given clip and an optional root object. Before using this method make sure to call AnimationAction#stop to deactivate the action.",
+          "properties": {
+            "clip": { "type": ["object", "string"], "description": "An animation clip or alternatively the name of the animation clip." },
+            "optionalRoot": { "type": "object", "description": "An alternative root object." }
+          }
+        },
+        "uncacheClip": {
+          "type": "object",
+          "description": "Deallocates all memory resources for a clip. Before using this method make sure to call AnimationAction#stop for all related actions.",
+          "properties": {
+            "clip": { "type": "object", "description": "The clip to uncache." }
+          }
+        },
+        "uncacheRoot": {
+          "type": "object",
+          "description": "Deallocates all memory resources for a root object. Before using this method make sure to call AnimationAction#stop for all related actions or alternatively AnimationMixer#stopAllAction when the mixer operates on a single root.",
+          "properties": {
+            "root": { "type": "object", "description": "The root object to uncache." }
+          }
+        },
+        "update": {
+          "type": "object",
+          "description": "Advances the global mixer time and updates the animation. This is usually done in the render loop by passing the delta time from Clock or Timer.",
+          "properties": {
+            "deltaTimeInSeconds": { "type": "number", "description": "The delta time in seconds." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "AnimationAction": { "type": "object", "description": "An instance of AnimationAction schedules the playback of an animation." }
+  }
+}

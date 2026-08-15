@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/FunctionOverloadingNode.schema.json",
+  "title": "FunctionOverloadingNode",
+  "description": "This class allows to define multiple overloaded versions of the same function. Depending on the parameters of the function call, the node picks the best-fit overloaded version.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "FunctionOverloadingNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/utils/FunctionOverloadingNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new function overloading node.",
+      "properties": {
+        "functionNodes": {
+          "type": "array",
+          "description": "Array of Fn function definitions."
+        },
+        "parameterNodes": {
+          "type": "array",
+          "description": "A list of parameter nodes."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "functionNodes": {
+          "type": "array",
+          "description": "Array of Fn function definitions."
+        },
+        "global": {
+          "type": "boolean",
+          "description": "This node is marked as global.",
+          "default": true
+        },
+        "parameterNodes": {
+          "type": "array",
+          "description": "A list of parameter nodes."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getFunction": {
+          "type": "object",
+          "description": "Returns the candidate function for the current parameters.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getNodeType": {
+          "type": "object",
+          "description": "This method is overwritten since the node type is inferred from the function's return type.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "setup": {
+          "type": "object",
+          "description": "Sets up the node for the current parameters.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/WebGPUTimestampQueryPool.schema.json",
+  "title": "WebGPUTimestampQueryPool",
+  "description": "Manages a pool of WebGPU timestamp queries for performance measurement. Extends the base TimestampQueryPool to provide WebGPU-specific implementation.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "WebGPUTimestampQueryPool" },
+    "extends": { "const": "TimestampQueryPool" },
+    "source": { "const": "src/renderers/webgpu/utils/WebGPUTimestampQueryPool.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Creates a new WebGPU timestamp query pool.",
+      "properties": {
+        "device": { "type": "object", "description": "The WebGPU device to create queries on." },
+        "type": { "type": "string", "description": "The type identifier for this query pool." },
+        "maxQueries": { "type": "number", "description": "Maximum number of queries this pool can hold.", "default": 2048 }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "allocateQueriesForContext": {
+          "type": "object",
+          "description": "Allocates a pair of queries for a given render context.",
+          "properties": {
+            "renderContext": { "type": "string", "description": "A unique identifier for the render context." }
+          }
+        },
+        "dispose": {
+          "type": "object",
+          "description": "Dispose of the query pool."
+        },
+        "resolveTimestampsAsync": {
+          "type": "object",
+          "description": "Asynchronously resolves all pending queries and returns the total duration. If there's already a pending resolve operation, returns that promise instead.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

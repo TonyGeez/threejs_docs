@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/GLSLNodeFunction.schema.json",
+  "title": "GLSLNodeFunction",
+  "description": "This class represents a GLSL node function.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "GLSLNodeFunction" },
+    "extends": { "const": "NodeFunction" },
+    "source": { "const": "src/nodes/parsers/GLSLNodeFunction.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new GLSL node function.",
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "The GLSL source."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The function's name.",
+          "default": "this.name"
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getCode": {
+          "type": "object",
+          "description": "This method returns the GLSL code of the node function.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

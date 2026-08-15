@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/InspectorNode.schema.json",
+  "title": "InspectorNode",
+  "description": "InspectorNode is a wrapper node that allows inspection of node values during rendering. It can be used to debug or analyze node outputs in the rendering pipeline.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "InspectorNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/core/InspectorNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Creates an InspectorNode.",
+      "properties": {
+        "node": {
+          "type": "object",
+          "description": "The node to inspect."
+        },
+        "name": {
+          "type": "string",
+          "description": "Optional name for the inspector node.",
+          "default": ""
+        },
+        "callback": {
+          "type": "object",
+          "description": "Optional callback to modify the node during setup.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getNodeType": {
+          "type": "object",
+          "description": "Returns the type of the node.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        },
+        "getName": {
+          "type": "object",
+          "description": "Returns the name of the inspector node.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        },
+        "getType": {
+          "type": "object",
+          "description": "Returns the type of the wrapped node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The node builder." },
+            "returns": { "type": "string" }
+          }
+        },
+        "setup": {
+          "type": "object",
+          "description": "Sets up the inspector node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The node builder." }
+          }
+        },
+        "update": {
+          "type": "object",
+          "description": "Updates the inspector node, allowing inspection of the wrapped node.",
+          "properties": {
+            "frame": { "type": "object", "description": "A reference to the current node frame." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

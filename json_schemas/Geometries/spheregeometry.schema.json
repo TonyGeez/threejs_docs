@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Geometries/SphereGeometry.schema.json",
+  "title": "SphereGeometry",
+  "description": "A class for generating a sphere geometry.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "SphereGeometry" },
+    "extends": { "const": "BufferGeometry" },
+    "source": { "const": "src/geometries/SphereGeometry.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new sphere geometry.",
+      "properties": {
+        "radius": {
+          "type": "number",
+          "description": "The sphere radius.",
+          "default": 1
+        },
+        "widthSegments": {
+          "type": "number",
+          "description": "The number of horizontal segments. Minimum value is 3.",
+          "default": 32
+        },
+        "heightSegments": {
+          "type": "number",
+          "description": "The number of vertical segments. Minimum value is 2.",
+          "default": 16
+        },
+        "phiStart": {
+          "type": "number",
+          "description": "The horizontal starting angle in radians.",
+          "default": 0
+        },
+        "phiLength": {
+          "type": "number",
+          "description": "The horizontal sweep angle size.",
+          "default": "Math.PI*2"
+        },
+        "thetaStart": {
+          "type": "number",
+          "description": "The vertical starting angle in radians.",
+          "default": 0
+        },
+        "thetaLength": {
+          "type": "number",
+          "description": "The vertical sweep angle size.",
+          "default": "Math.PI"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "Holds the constructor parameters that have been used to generate the geometry. Any modification after instantiation does not change the geometry."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "fromJSON": {
+          "type": "object",
+          "description": "Factory method for creating an instance of this class from the given JSON object.",
+          "properties": {
+            "data": { "type": "object", "description": "A JSON object representing the serialized geometry." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

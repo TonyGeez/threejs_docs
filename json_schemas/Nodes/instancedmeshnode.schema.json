@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/InstancedMeshNode.schema.json",
+  "title": "InstancedMeshNode",
+  "description": "This is a special version of InstanceNode which requires the usage of InstancedMesh. It allows an easier setup of the instance node.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "InstancedMeshNode" },
+    "extends": { "const": "InstanceNode" },
+    "source": { "const": "src/nodes/accessors/InstancedMeshNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new instanced mesh node.",
+      "properties": {
+        "instancedMesh": {
+          "type": "object",
+          "description": "The instanced mesh."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "instancedMesh": {
+          "type": "object",
+          "description": "A reference to the instanced mesh."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ColorSpaceNode.serialization.schema.json",
+  "title": "ColorSpaceNode (Serialization)",
+  "description": "JSON serialization format produced by ColorSpaceNode.toJSON().",
+  "type": "object",
+  "required": ["uuid"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the node." },
+    "colorNode": { "type": "object", "description": "Represents the color to convert." },
+    "source": { "type": "string", "description": "The source color space." },
+    "target": { "type": "string", "description": "The target color space." }
+  },
+  "$defs": {}
+}

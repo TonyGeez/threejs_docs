@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/SpriteSheetUVNode.schema.json",
+  "title": "SpriteSheetUVNode",
+  "description": "Can be used to compute texture coordinates for animated sprite sheets.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "SpriteSheetUVNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/utils/SpriteSheetUVNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new sprite sheet uv node.",
+      "properties": {
+        "countNode": { "type": "object", "description": "The node that defines the number of sprites in the x and y direction (e.g 6x6)." },
+        "uvNode": { "type": "object", "description": "The uv node.", "default": "uv()" },
+        "frameNode": { "type": "object", "description": "The node that defines the current frame/sprite.", "default": "float()" }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "countNode": { "type": "object", "description": "The node that defines the number of sprites in the x and y direction (e.g 6x6)." },
+        "frameNode": { "type": "object", "description": "The node that defines the current frame/sprite." },
+        "uvNode": { "type": "object", "description": "The uv node." }
+      }
+    }
+  },
+  "$defs": {}
+}

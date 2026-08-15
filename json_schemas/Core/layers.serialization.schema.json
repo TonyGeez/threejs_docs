@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/Layers.serialization.schema.json",
+  "title": "Layers (Serialization)",
+  "description": "JSON serialization format produced by Layers.toJSON().",
+  "type": "object",
+  "required": ["mask"],
+  "properties": {
+    "mask": { "type": "number", "description": "A bit mask storing which of the 32 layers this layers object is currently a member of." }
+  }
+}

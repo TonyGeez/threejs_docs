@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/CubicInterpolant.serialization.schema.json",
+  "title": "CubicInterpolant (Serialization)",
+  "description": "JSON serialization format produced by CubicInterpolant.toJSON().",
+  "type": "object",
+  "required": ["parameterPositions", "sampleValues", "sampleSize", "resultBuffer"],
+  "properties": {
+    "parameterPositions": { "type": "array", "description": "The parameter positions hold the interpolation factors." },
+    "sampleValues": { "type": "array", "description": "The sample values." },
+    "sampleSize": { "type": "number", "description": "The sample size" },
+    "resultBuffer": { "type": "array", "description": "The result buffer." }
+  },
+  "$defs": {}
+}

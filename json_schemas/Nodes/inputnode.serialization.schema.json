@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/InputNode.serialization.schema.json",
+  "title": "InputNode (Serialization)",
+  "description": "JSON serialization format produced by InputNode.toJSON().",
+  "type": "object",
+  "required": ["value"],
+  "properties": {
+    "value": { "type": "object", "description": "The value of this node. This can be any JS primitive, functions, array buffers or even three.js objects (vector, matrices, colors)." },
+    "nodeType": { "type": "string", "description": "The node type." }
+  },
+  "$defs": {}
+}

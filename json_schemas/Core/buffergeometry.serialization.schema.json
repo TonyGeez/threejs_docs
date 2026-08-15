@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/BufferGeometry.serialization.schema.json",
+  "title": "BufferGeometry (Serialization)",
+  "description": "JSON serialization format produced by BufferGeometry.toJSON().",
+  "type": "object",
+  "required": ["uuid", "type"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the geometry." },
+    "type": { "type": "string", "description": "The type property is used for detecting the object type in context of serialization/deserialization." },
+    "name": { "type": "string", "description": "The name of the geometry." },
+    "data": { "type": "object", "description": "The serialized geometry data including attributes, index, and groups." }
+  }
+}

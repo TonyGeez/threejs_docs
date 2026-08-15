@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Objects/ClippingGroup.serialization.schema.json",
+  "title": "ClippingGroup (Serialization)",
+  "description": "JSON serialization format produced by ClippingGroup.toJSON().",
+  "type": "object",
+  "required": ["uuid", "type"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the clipping group." },
+    "type": { "type": "string", "description": "The class type name." },
+    "name": { "type": "string", "description": "The name of the clipping group." },
+    "clipIntersection": { "type": "boolean", "description": "Whether the intersection of the clipping planes is used to clip objects, rather than their union." },
+    "clipShadows": { "type": "boolean", "description": "Whether shadows should be clipped or not." },
+    "clippingPlanes": { "type": "array", "description": "An array with clipping planes." },
+    "enabled": { "type": "boolean", "description": "Whether clipping should be enabled or not." },
+    "children": { "type": "array", "description": "The child objects." }
+  },
+  "$defs": {}
+}

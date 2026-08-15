@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/InstancedInterleavedBuffer.serialization.schema.json",
+  "title": "InstancedInterleavedBuffer (Serialization)",
+  "description": "JSON serialization format produced by InstancedInterleavedBuffer.toJSON().",
+  "type": "object",
+  "required": ["uuid", "type", "array", "stride"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the interleaved buffer." },
+    "type": { "type": "string", "description": "The value type name." },
+    "array": { "type": "array", "description": "A typed array with a shared buffer storing attribute data." },
+    "stride": { "type": "number", "description": "The number of typed-array elements per vertex." },
+    "meshPerAttribute": { "type": "number", "description": "Defines how often a value of this buffer attribute should be repeated.", "default": 1 }
+  }
+}

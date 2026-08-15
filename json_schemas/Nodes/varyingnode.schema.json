@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/VaryingNode.schema.json",
+  "title": "VaryingNode",
+  "description": "Class for representing shader varyings as nodes. Varyings are create from existing nodes like the following:",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "VaryingNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/core/VaryingNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new varying node.",
+      "properties": {
+        "node": {
+          "type": "object",
+          "description": "The node for which a varying should be created."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the varying in the shader.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isGlobal": {
+          "type": "boolean",
+          "description": "This flag is used for global cache.",
+          "default": true
+        },
+        "interpolation": {
+          "type": "string",
+          "description": "The interpolation sampling type of varying data.",
+          "default": null
+        },
+        "interpolationType": {
+          "type": "string",
+          "description": "The interpolation type of the varying data.",
+          "default": null
+        },
+        "isVaryingNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the varying in the shader. If no name is defined, the node system auto-generates one.",
+          "default": null
+        },
+        "node": {
+          "type": "object",
+          "description": "The node for which a varying should be created."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "setInterpolationType": {
+          "type": "object",
+          "description": "Defines the interpolation type of the varying.",
+          "properties": {
+            "interpolationType": { "type": "string", "description": "The interpolation type." }
+          }
+        },
+        "getInterpolationType": {
+          "type": "object",
+          "description": "The interpolation sampling type",
+          "properties": {
+            "returns": { "type": "string", "default": null }
+          }
+        },
+        "setup": {
+          "type": "object",
+          "description": "This method performs the setup of a varying node with the current node builder.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

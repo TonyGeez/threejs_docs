@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/RenderOutputNode.schema.json",
+  "title": "RenderOutputNode",
+  "description": "Normally, tone mapping and color conversion happens automatically before outputting pixel too the default (screen) framebuffer. In certain post processing setups this happens to late because certain effects require e.g. sRGB input. For such scenarios, RenderOutputNode can be used to apply tone mapping and color space conversion at an arbitrary point in the effect chain. When applying tone mapping and color space conversion manually with this node, you have to set PostProcessing#outputColorTransform to false.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "RenderOutputNode" },
+    "extends": { "const": "TempNode" },
+    "source": { "const": "src/nodes/display/RenderOutputNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new render output node.",
+      "properties": {
+        "colorNode": { "type": "object", "description": "The color node to process." },
+        "toneMapping": { "type": "string", "description": "The tone mapping type." },
+        "outputColorSpace": { "type": "string", "description": "The output color space." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "colorNode": { "type": "object", "description": "The color node to process." },
+        "isRenderOutputNode": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "outputColorSpace": { "type": "string", "description": "The output color space." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getToneMapping": {
+          "type": "object",
+          "description": "Gets the tone mapping type."
+        },
+        "setToneMapping": {
+          "type": "object",
+          "description": "Sets the tone mapping type.",
+          "properties": {
+            "toneMapping": { "type": "string", "description": "The tone mapping type." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Cameras/ArrayCamera.serialization.schema.json",
+  "title": "ArrayCamera (Serialization)",
+  "description": "JSON serialization format produced by ArrayCamera.toJSON().",
+  "type": "object",
+  "required": ["cameras"],
+  "properties": {
+    "cameras": {
+      "type": "array",
+      "description": "An array of perspective sub cameras.",
+      "items": { "$ref": "#/$defs/PerspectiveCamera" }
+    },
+    "isArrayCamera": {
+      "type": "boolean",
+      "description": "This flag can be used for type testing.",
+      "default": true
+    },
+    "isMultiview": {
+      "type": "boolean",
+      "description": "Whether this camera is used with multiview rendering or not.",
+      "default": false
+    }
+  },
+  "$defs": {
+    "PerspectiveCamera": {
+      "type": "object",
+      "description": "Camera that uses perspective projection."
+    }
+  }
+}

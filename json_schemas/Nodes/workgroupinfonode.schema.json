@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/WorkgroupInfoNode.schema.json",
+  "title": "WorkgroupInfoNode",
+  "description": "A node allowing the user to create a 'workgroup' scoped buffer within the context of a compute shader. Typically, workgroup scoped buffers are created to hold data that is transferred from a global storage scope into a local workgroup scope. For invocations within a workgroup, data access speeds on 'workgroup' scoped buffers can be significantly faster than similar access operations on globally accessible storage buffers.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "WorkgroupInfoNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/gpgpu/WorkgroupInfoNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new buffer scoped to type scope.",
+      "properties": {
+        "scope": {
+          "type": "string",
+          "description": "The data type of a 'workgroup' scoped buffer element."
+        },
+        "bufferType": {
+          "type": "string",
+          "description": "The number of elements in the buffer.",
+          "default": 0
+        },
+        "bufferCount": {
+          "type": "number",
+          "description": "The buffer count.",
+          "default": 0
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "bufferType": {
+          "type": "string",
+          "description": "The buffer type."
+        },
+        "elementType": {
+          "type": "string",
+          "description": "The data type of the array buffer."
+        },
+        "isWorkgroupInfoNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the workgroup scoped buffer.",
+          "default": ""
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "element": {
+          "type": "object",
+          "description": "This method can be used to access elements via an index node.",
+          "properties": {
+            "indexNode": { "type": "object", "description": "The index node." }
+          }
+        },
+        "getElementType": {
+          "type": "object",
+          "description": "The data type of the array buffer."
+        },
+        "getInputType": {
+          "type": "object",
+          "description": "Overwrites the default implementation since the input type is inferred from the scope.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "label": {
+          "type": "object",
+          "description": "Sets the name/label of this node.",
+          "properties": {
+            "name": { "type": "string", "description": "The name to set." }
+          }
+        },
+        "setName": {
+          "type": "object",
+          "description": "Sets the name of this node.",
+          "properties": {
+            "name": { "type": "string", "description": "The name to set." }
+          }
+        },
+        "setScope": {
+          "type": "object",
+          "description": "Sets the scope of this node.",
+          "properties": {
+            "scope": { "type": "string", "description": "The scope to set." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

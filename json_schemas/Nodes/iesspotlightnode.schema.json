@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/IESSpotLightNode.schema.json",
+  "title": "IESSpotLightNode",
+  "description": "An IES version of the default spot light node.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "IESSpotLightNode" },
+    "extends": { "const": "SpotLightNode" },
+    "source": { "const": "src/nodes/lighting/IESSpotLightNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new IES spot light node.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getSpotAttenuation": {
+          "type": "object",
+          "description": "Overwrites the default implementation to compute an IES conform spot attenuation.",
+          "properties": {
+            "builder": { "type": "object", "description": "The node builder." },
+            "angleCosine": { "type": "number", "description": "The angle to compute the spot attenuation for." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

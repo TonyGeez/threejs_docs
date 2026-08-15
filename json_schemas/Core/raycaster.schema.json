@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/Raycaster.schema.json",
+  "title": "Raycaster",
+  "description": "This class is designed to assist with raycasting. Raycasting is used for mouse picking (working out what objects in the 3d space the mouse is over) amongst other things.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Raycaster" },
+    "extends": { "const": null },
+    "source": { "const": "src/core/Raycaster.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new raycaster.",
+      "properties": {
+        "origin": { "$ref": "#/$defs/Vector3", "description": "The origin vector where the ray casts from." },
+        "direction": { "$ref": "#/$defs/Vector3", "description": "The (normalized) direction vector that gives direction to the ray." },
+        "near": { "type": "number", "description": "All results returned are further away than near. Near can't be negative.", "default": 0 },
+        "far": { "type": "number", "description": "All results returned are closer than far. Far can't be lower than near.", "default": "Infinity" }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "camera": { "type": "object", "description": "The camera to use when raycasting against view-dependent objects such as billboarded objects like sprites. This field can be set manually or is set when calling setFromCamera().", "default": null },
+        "far": { "type": "number", "description": "All results returned are further away than near. Near can't be negative.", "default": "Infinity" },
+        "layers": { "$ref": "#/$defs/Layers", "description": "Allows to selectively ignore 3D objects when performing intersection tests. The following code example ensures that only 3D objects on layer 1 will be honored by raycaster." },
+        "near": { "type": "number", "description": "All results returned are further away than near. Near can't be negative.", "default": 0 },
+        "params": { "type": "object", "description": "A parameter object that configures the raycasting. It has the structure: Where threshold is the precision of the raycaster when intersecting objects, in world units." },
+        "ray": { "$ref": "#/$defs/Ray", "description": "The ray used for raycasting." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "intersectObject": {
+          "type": "object",
+          "description": "Checks all intersection between the ray and the object with or without the descendants. Intersections are returned sorted by distance, closest first. Raycaster delegates to the raycast() method of the passed 3D object, when evaluating whether the ray intersects the object or not. This allows meshes to respond differently to ray casting than lines or points. Note that for meshes, faces must be pointed towards the origin of the ray in order to be detected; intersections of the ray passing through the back of a face will not be detected. To raycast against both faces of an object, you'll want to set  Material#side to THREE.DoubleSide.",
+          "properties": {
+            "object": { "$ref": "#/$defs/Object3D", "description": "The 3D object to check for intersection with the ray." },
+            "recursive": { "type": "boolean", "description": "If set to true, it also checks all descendants. Otherwise it only checks intersection with the object.", "default": true },
+            "intersects": { "type": "array", "description": "The target array that holds the result of the method.", "default": "[]" },
+            "returns": { "type": "array" }
+          }
+        },
+        "intersectObjects": {
+          "type": "object",
+          "description": "Checks all intersection between the ray and the objects with or without the descendants. Intersections are returned sorted by distance, closest first.",
+          "properties": {
+            "objects": { "type": "array", "description": "The 3D objects to check for intersection with the ray." },
+            "recursive": { "type": "boolean", "description": "If set to true, it also checks all descendants. Otherwise it only checks intersection with the object.", "default": true },
+            "intersects": { "type": "array", "description": "The target array that holds the result of the method.", "default": "[]" },
+            "returns": { "type": "array" }
+          }
+        },
+        "set": {
+          "type": "object",
+          "description": "Updates the ray with a new origin and direction by copying the values from the arguments.",
+          "properties": {
+            "origin": { "$ref": "#/$defs/Vector3", "description": "The origin vector where the ray casts from." },
+            "direction": { "$ref": "#/$defs/Vector3", "description": "The (normalized) direction vector that gives direction to the ray." }
+          }
+        },
+        "setFromCamera": {
+          "type": "object",
+          "description": "Uses the given coordinates and camera to compute a new origin and direction for the internal ray.",
+          "properties": {
+            "coords": { "$ref": "#/$defs/Vector2", "description": "2D coordinates of the mouse, in normalized device coordinates (NDC). X and Y components should be between -1 and 1." },
+            "camera": { "type": "object", "description": "The camera from which the ray should originate." }
+          }
+        },
+        "setFromXRController": {
+          "type": "object",
+          "description": "Uses the given WebXR controller to compute a new origin and direction for the internal ray.",
+          "properties": {
+            "controller": { "type": "object", "description": "The controller to copy the position and direction from." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "Vector3": { "type": "object", "description": "A 3D vector." },
+    "Vector2": { "type": "object", "description": "A 2D vector." },
+    "Layers": { "type": "object", "description": "A layers object." },
+    "Ray": { "type": "object", "description": "A ray." },
+    "Object3D": { "type": "object", "description": "A 3D object." }
+  }
+}

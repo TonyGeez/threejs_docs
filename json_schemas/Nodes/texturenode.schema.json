@@ -1,0 +1,316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/TextureNode.schema.json",
+  "title": "TextureNode",
+  "description": "This type of uniform node represents a 2D texture.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "TextureNode" },
+    "extends": { "const": "UniformNode" },
+    "source": { "const": "src/nodes/accessors/TextureNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new texture node.",
+      "properties": {
+        "value": {
+          "type": "object",
+          "description": "The texture.",
+          "default": "EmptyTexture"
+        },
+        "uvNode": {
+          "type": "object",
+          "description": "The uv node.",
+          "default": null
+        },
+        "levelNode": {
+          "type": "object",
+          "description": "The level node.",
+          "default": null
+        },
+        "biasNode": {
+          "type": "object",
+          "description": "The bias node.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "biasNode": {
+          "type": "object",
+          "description": "Represents the bias to be applied during level-of-detail computation.",
+          "default": null
+        },
+        "compareNode": {
+          "type": "object",
+          "description": "Represents a reference value a texture sample is compared to.",
+          "default": null
+        },
+        "depthNode": {
+          "type": "object",
+          "description": "When using texture arrays, the depth node defines the layer to select.",
+          "default": null
+        },
+        "gradNode": {
+          "type": "object",
+          "description": "When defined, a texture is sampled using explicit gradients.",
+          "default": null
+        },
+        "isTextureNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "levelNode": {
+          "type": "object",
+          "description": "Represents the mip level that should be selected.",
+          "default": null
+        },
+        "offsetNode": {
+          "type": "object",
+          "description": "Represents the optional texel offset applied to the unnormalized texture coordinate before sampling the texture.",
+          "default": null
+        },
+        "referenceNode": {
+          "type": "object",
+          "description": "The reference node.",
+          "default": null
+        },
+        "sampler": {
+          "type": "boolean",
+          "description": "Whether texture values should be sampled or fetched.",
+          "default": true
+        },
+        "updateMatrix": {
+          "type": "boolean",
+          "description": "Whether the uv transformation matrix should be automatically updated or not. Use setUpdateMatrix() if you want to change the value of the property.",
+          "default": false
+        },
+        "updateType": {
+          "type": "string",
+          "description": "By default the update() method is not executed. Depending on whether a uv transformation matrix and/or flipY is applied, update() is executed per object.",
+          "default": "none"
+        },
+        "uvNode": {
+          "type": "object",
+          "description": "Represents the texture coordinates.",
+          "default": null
+        },
+        "value": {
+          "type": "object",
+          "description": "The texture value."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "bias": {
+          "type": "object",
+          "description": "Samples the texture with the given bias.",
+          "properties": {
+            "biasNode": { "type": "object", "description": "The bias node." }
+          }
+        },
+        "blur": {
+          "type": "object",
+          "description": "Samples a blurred version of the texture by defining an internal bias.",
+          "properties": {
+            "amountNode": { "type": "number", "description": "How blurred the texture should be." }
+          }
+        },
+        "clone": {
+          "type": "object",
+          "description": "Clones the texture node."
+        },
+        "compare": {
+          "type": "object",
+          "description": "Samples the texture by executing a compare operation.",
+          "properties": {
+            "compareNode": { "type": "object", "description": "The node that defines the compare value." }
+          }
+        },
+        "depth": {
+          "type": "object",
+          "description": "Samples the texture by defining a depth node.",
+          "properties": {
+            "depthNode": { "type": "object", "description": "The depth node." }
+          }
+        },
+        "generate": {
+          "type": "object",
+          "description": "Generates the code snippet of the texture node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "output": { "type": "object", "description": "The current output." }
+          }
+        },
+        "generateOffset": {
+          "type": "object",
+          "description": "Generates the offset code snippet.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "offset": { "type": "object", "description": "The offset node to generate code for." }
+          }
+        },
+        "generateSnippet": {
+          "type": "object",
+          "description": "Generates the snippet for the texture sampling.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "textureProperty": { "type": "object", "description": "The texture property." },
+            "uvSnippet": { "type": "string", "description": "The uv snippet." },
+            "levelSnippet": { "type": "string", "description": "The level snippet." },
+            "biasSnippet": { "type": "string", "description": "The bias snippet." },
+            "depthSnippet": { "type": "string", "description": "The depth snippet." },
+            "compareSnippet": { "type": "string", "description": "The compare snippet." },
+            "gradSnippet": { "type": "string", "description": "The grad snippet." },
+            "offsetSnippet": { "type": "string", "description": "The offset snippet." }
+          }
+        },
+        "generateUV": {
+          "type": "object",
+          "description": "Generates the uv code snippet.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "uvNode": { "type": "object", "description": "The uv node to generate code for." }
+          }
+        },
+        "getBaseTexture": {
+          "type": "object",
+          "description": "Returns the base texture of this node."
+        },
+        "getDefaultUV": {
+          "type": "object",
+          "description": "Returns a default uvs based on the current texture's channel."
+        },
+        "getTextureType": {
+          "type": "object",
+          "description": "Overwrites the default implementation to return a fixed value 'texture'.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getNodeType": {
+          "type": "object",
+          "description": "Overwritten since the node type is inferred from the texture type.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getSampler": {
+          "type": "object",
+          "description": "Returns the sampler value."
+        },
+        "getTransformedUV": {
+          "type": "object",
+          "description": "Transforms the given uv node with the texture transformation matrix.",
+          "properties": {
+            "uvNode": { "type": "object", "description": "The uv node to transform." }
+          }
+        },
+        "getUniformHash": {
+          "type": "object",
+          "description": "Overwritten since the uniform hash is defined by the texture's UUID.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "grad": {
+          "type": "object",
+          "description": "Samples the texture using an explicit gradient.",
+          "properties": {
+            "gradNodeX": { "type": "object", "description": "The gradX node." },
+            "gradNodeY": { "type": "object", "description": "The gradY node." }
+          }
+        },
+        "level": {
+          "type": "object",
+          "description": "Samples a specific mip of the texture.",
+          "properties": {
+            "levelNode": { "type": "object", "description": "The mip level to sample." }
+          }
+        },
+        "load": {
+          "type": "object",
+          "description": "TSL function for creating a texture node that fetches/loads texels without interpolation.",
+          "properties": {
+            "uvNode": { "type": "object", "description": "The uv node." }
+          }
+        },
+        "offset": {
+          "type": "object",
+          "description": "Samples the texture by defining an offset node.",
+          "properties": {
+            "offsetNode": { "type": "object", "description": "The offset node." }
+          }
+        },
+        "sample": {
+          "type": "object",
+          "description": "Samples the texture with the given uv node.",
+          "properties": {
+            "uvNode": { "type": "object", "description": "The uv node." }
+          }
+        },
+        "setSampler": {
+          "type": "object",
+          "description": "Sets the sampler value.",
+          "properties": {
+            "sampler": { "type": "boolean", "description": "The sampler value to set." }
+          }
+        },
+        "setUpdateMatrix": {
+          "type": "object",
+          "description": "Defines whether the uv transformation matrix should automatically be updated or not.",
+          "properties": {
+            "updateMatrix": { "type": "boolean", "description": "The update toggle." }
+          }
+        },
+        "setup": {
+          "type": "object",
+          "description": "Setups texture node by preparing the internal nodes for code generation.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "setupUV": {
+          "type": "object",
+          "description": "Setups the uv node. Depending on the backend as well as texture's image and type, it might be necessary to modify the uv node for correct sampling.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "uvNode": { "type": "object", "description": "The uv node to setup." }
+          }
+        },
+        "textureSize": {
+          "type": "object",
+          "description": "Returns the texture size of the requested level.",
+          "properties": {
+            "levelNode": { "type": "object", "description": "The level to compute the size for." }
+          }
+        },
+        "update": {
+          "type": "object",
+          "description": "The update is used to implement the update of the uv transformation matrix."
+        },
+        "getReference": {
+          "type": "object",
+          "description": "Overwritten to always return the texture reference of the node."
+        },
+        "getReferenceNode": {
+          "type": "object",
+          "description": "This method can be invocated in different contexts so state can refer to any object type.",
+          "properties": {
+            "uvNode": { "type": "object", "description": "The uv node." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

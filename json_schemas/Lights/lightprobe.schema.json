@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Lights/LightProbe.schema.json",
+  "title": "LightProbe",
+  "description": "Light probes are an alternative way of adding light to a 3D scene. Unlike classical light sources (e.g. directional, point or spot lights), light probes do not emit light. Instead they store information about light passing through 3D space. During rendering, the light that hits a 3D object is approximated by using the data from the light probe.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "LightProbe" },
+    "extends": { "const": "Light" },
+    "source": { "const": "src/lights/LightProbe.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new light probe.",
+      "properties": {
+        "sh": {
+          "type": "object",
+          "description": "The spherical harmonics which represents encoded lighting information."
+        },
+        "intensity": {
+          "type": "number",
+          "description": "The light's strength/intensity.",
+          "default": 1
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isLightProbe": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "sh": {
+          "type": "object",
+          "description": "A light probe uses spherical harmonics to encode lighting information."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "fromJSON": {
+          "type": "object",
+          "description": "Deserializes the light prove from the given JSON.",
+          "properties": {
+            "json": { "type": "object", "description": "The JSON holding the serialized light probe." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

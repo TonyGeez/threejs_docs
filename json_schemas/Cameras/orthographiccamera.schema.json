@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Cameras/OrthographicCamera.schema.json",
+  "title": "OrthographicCamera",
+  "description": "Camera that uses orthographic projection. In this projection mode, an object's size in the rendered image stays constant regardless of its distance from the camera. This can be useful for rendering 2D scenes and UI elements, amongst other things.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "OrthographicCamera" },
+    "extends": { "const": "Camera" },
+    "source": { "const": "src/cameras/OrthographicCamera.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new orthographic camera.",
+      "properties": {
+        "left": {
+          "type": "number",
+          "description": "The left plane of the camera's frustum.",
+          "default": -1
+        },
+        "right": {
+          "type": "number",
+          "description": "The right plane of the camera's frustum.",
+          "default": 1
+        },
+        "top": {
+          "type": "number",
+          "description": "The top plane of the camera's frustum.",
+          "default": 1
+        },
+        "bottom": {
+          "type": "number",
+          "description": "The bottom plane of the camera's frustum.",
+          "default": -1
+        },
+        "near": {
+          "type": "number",
+          "description": "The camera's near plane.",
+          "default": 0.1
+        },
+        "far": {
+          "type": "number",
+          "description": "The camera's far plane.",
+          "default": 2000
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "bottom": {
+          "type": "number",
+          "description": "The bottom plane of the camera's frustum.",
+          "default": -1
+        },
+        "far": {
+          "type": "number",
+          "description": "The camera's far plane. Must be greater than the current value of OrthographicCamera#near.",
+          "default": 2000
+        },
+        "isOrthographicCamera": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "left": {
+          "type": "number",
+          "description": "The left plane of the camera's frustum.",
+          "default": -1
+        },
+        "near": {
+          "type": "number",
+          "description": "The camera's near plane. The valid range is greater than 0 and less than the current value of OrthographicCamera#far. Note that, unlike for the PerspectiveCamera, 0 is a valid value for an orthographic camera's near plane.",
+          "default": 0.1
+        },
+        "right": {
+          "type": "number",
+          "description": "The right plane of the camera's frustum.",
+          "default": 1
+        },
+        "top": {
+          "type": "number",
+          "description": "The top plane of the camera's frustum.",
+          "default": 1
+        },
+        "view": {
+          "type": "object",
+          "description": "Represents the frustum window specification. This property should not be edited directly but via PerspectiveCamera#setViewOffset and PerspectiveCamera#clearViewOffset.",
+          "default": null
+        },
+        "zoom": {
+          "type": "number",
+          "description": "The zoom factor of the camera.",
+          "default": 1
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "clearViewOffset": {
+          "type": "object",
+          "description": "Removes the view offset from the projection matrix."
+        },
+        "setViewOffset": {
+          "type": "object",
+          "description": "Sets an offset in a larger frustum. This is useful for multi-window or multi-monitor/multi-machine setups.",
+          "properties": {
+            "fullWidth": { "type": "number", "description": "The full width of multiview setup." },
+            "fullHeight": { "type": "number", "description": "The full height of multiview setup." },
+            "x": { "type": "number", "description": "The horizontal offset of the subcamera." },
+            "y": { "type": "number", "description": "The vertical offset of the subcamera." },
+            "width": { "type": "number", "description": "The width of subcamera." },
+            "height": { "type": "number", "description": "The height of subcamera." }
+          }
+        },
+        "updateProjectionMatrix": {
+          "type": "object",
+          "description": "Updates the camera's projection matrix. Must be called after any change of camera properties."
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

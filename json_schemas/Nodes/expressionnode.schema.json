@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ExpressionNode.schema.json",
+  "title": "ExpressionNode",
+  "description": "This class can be used to implement basic expressions in shader code. Basic examples for that are return, continue or discard statements.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ExpressionNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/code/ExpressionNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new expression node.",
+      "properties": {
+        "snippet": {
+          "type": "string",
+          "description": "The native code snippet.",
+          "default": ""
+        },
+        "nodeType": {
+          "type": "string",
+          "description": "The node type.",
+          "default": "void"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "snippet": {
+          "type": "string",
+          "description": "The native code snippet.",
+          "default": ""
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

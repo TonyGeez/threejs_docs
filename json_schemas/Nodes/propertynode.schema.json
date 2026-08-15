@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/PropertyNode.schema.json",
+  "title": "PropertyNode",
+  "description": "This class represents a shader property. It can be used to explicitly define a property and assign a value to it. PropertyNode is used by the engine to predefined common material properties for TSL code.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PropertyNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/core/PropertyNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new property node.",
+      "properties": {
+        "nodeType": { "type": "string", "description": "The type of the node." },
+        "name": { "type": "string", "description": "The name of the property in the shader.", "default": null },
+        "varying": { "type": "boolean", "description": "Whether this property is a varying or not.", "default": false }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isGlobal": { "type": "boolean", "description": "This flag is used for global cache.", "default": true },
+        "isPropertyNode": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "name": { "type": "string", "description": "The name of the property in the shader. If no name is defined, the node system auto-generates one.", "default": null },
+        "varying": { "type": "boolean", "description": "Whether this property is a varying or not.", "default": false }
+      }
+    }
+  },
+  "$defs": {}
+}

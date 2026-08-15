@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/InspectorNode.serialization.schema.json",
+  "title": "InspectorNode (Serialization)",
+  "description": "JSON serialization format produced by InspectorNode.toJSON().",
+  "type": "object",
+  "required": ["node"],
+  "properties": {
+    "node": { "type": "object", "description": "The node to inspect." },
+    "name": { "type": "string", "description": "Optional name for the inspector node." }
+  },
+  "$defs": {}
+}

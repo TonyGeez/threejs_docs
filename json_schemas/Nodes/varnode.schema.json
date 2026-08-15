@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/VarNode.schema.json",
+  "title": "VarNode",
+  "description": "Class for representing shader variables as nodes. Variables are created from existing nodes like the following:",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "VarNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/core/VarNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new variable node.",
+      "properties": {
+        "node": {
+          "type": "object",
+          "description": "The node for which a variable should be created."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the variable in the shader.",
+          "default": null
+        },
+        "readOnly": {
+          "type": "boolean",
+          "description": "The read-only flag.",
+          "default": false
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isVarNode": {
+          "type": "boolean",
+          "description": "VarNode sets this property to true by default.",
+          "default": true
+        },
+        "intent": {
+          "type": "boolean",
+          "description": "This flag is used to indicate that this node is used for intent.",
+          "default": false
+        },
+        "isVarNodeType": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the variable in the shader. If no name is defined, the node system auto-generates one.",
+          "default": null
+        },
+        "node": {
+          "type": "object",
+          "description": "The node for which a variable should be created."
+        },
+        "readOnly": {
+          "type": "boolean",
+          "description": "The read-only flag.",
+          "default": false
+        },
+        "needsParent": {
+          "type": "boolean",
+          "description": "Add this flag to the node system to indicate that this node require parents.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getIntent": {
+          "type": "object",
+          "description": "Returns the intent flag of this node."
+        },
+        "setIntent": {
+          "type": "object",
+          "description": "Sets the intent flag for this node. This flag is used to indicate that this node is used for intent and should not be built directly. Instead, it is used to indicate that the node should be treated as a variable intent. It's useful for assigning variables without needing creating a new variable node.",
+          "properties": {
+            "intent": { "type": "boolean", "description": "The value to set for the intent flag." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

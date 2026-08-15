@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/StructNode.serialization.schema.json",
+  "title": "StructNode (Serialization)",
+  "description": "JSON serialization format produced by StructNode.toJSON().",
+  "type": "object",
+  "properties": {},
+  "$defs": {}
+}

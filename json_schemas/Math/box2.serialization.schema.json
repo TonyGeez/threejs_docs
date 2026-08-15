@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Box2.serialization.schema.json",
+  "title": "Box2 (Serialization)",
+  "description": "JSON serialization format produced by Box2.toJSON().",
+  "type": "object",
+  "required": ["min", "max"],
+  "properties": {
+    "min": { "$ref": "#/$defs/Vector2", "description": "The lower boundary of the box." },
+    "max": { "$ref": "#/$defs/Vector2", "description": "The upper boundary of the box." }
+  },
+  "$defs": {
+    "Vector2": {
+      "type": "object",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Geometries/CapsuleGeometry.serialization.schema.json",
+  "title": "CapsuleGeometry (Serialization)",
+  "description": "JSON serialization format produced by CapsuleGeometry.toJSON().",
+  "type": "object",
+  "required": ["type", "uuid"],
+  "properties": {
+    "type": { "type": "string", "description": "The class name." },
+    "uuid": { "type": "string", "description": "The UUID of the geometry." },
+    "name": { "type": "string", "description": "The name of the geometry." },
+    "data": {
+      "type": "object",
+      "description": "The serialized geometry data.",
+      "properties": {
+        "radius": { "type": "number", "description": "Radius of the capsule." },
+        "height": { "type": "number", "description": "Height of the middle section." },
+        "capSegments": { "type": "number", "description": "Number of curve segments used to build each cap." },
+        "radialSegments": { "type": "number", "description": "Number of segmented faces around the circumference of the capsule. Must be an integer >= 3." },
+        "heightSegments": { "type": "number", "description": "Number of rows of faces along the height of the middle section. Must be an integer >= 1." }
+      }
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/AONode.schema.json",
+  "title": "AONode",
+  "description": "A generic class that can be used by nodes which contribute ambient occlusion to the scene. E.g. an ambient occlusion map node can be used as input for this module. Used in NodeMaterial.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "AONode" },
+    "extends": { "const": "LightingNode" },
+    "source": { "const": "src/nodes/lighting/AONode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new AO node.",
+      "properties": {
+        "aoNode": {
+          "type": "object",
+          "description": "The ambient occlusion node.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "aoNode": {
+          "type": "object",
+          "description": "The ambient occlusion node.",
+          "default": null
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

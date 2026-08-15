@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/InterleavedBuffer.schema.json",
+  "title": "InterleavedBuffer",
+  "description": "\"Interleaved\" means that multiple attributes, possibly of different types, (e.g., position, normal, uv, color) are packed into a single array buffer.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "InterleavedBuffer" },
+    "extends": { "const": null },
+    "source": { "const": "src/core/InterleavedBuffer.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new interleaved buffer.",
+      "properties": {
+        "array": { "type": "array", "description": "A typed array with a shared buffer storing attribute data." },
+        "stride": { "type": "number", "description": "The number of typed-array elements per vertex." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "array": { "type": "array", "description": "A typed array with a shared buffer storing attribute data." },
+        "count": { "type": "number", "description": "The total number of elements in the array" },
+        "isInterleavedBuffer": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "needsUpdate": { "type": "boolean", "description": "Flag to indicate that this attribute has changed and should be re-sent to the GPU. Set this to true when you modify the value of the array.", "default": false },
+        "stride": { "type": "number", "description": "The number of typed-array elements per vertex." },
+        "updateRanges": { "type": "array", "description": "This can be used to only update some components of stored vectors (for example, just the component related to color). Use the addUpdateRange() function to add ranges to this array." },
+        "usage": { "type": "number", "description": "Defines the intended usage pattern of the data store for optimization purposes. Note: After the initial use of a buffer, its usage cannot be changed. Instead, instantiate a new one and set the desired usage before the next render.", "default": "StaticDrawUsage" },
+        "uuid": { "type": "string", "description": "The UUID of the interleaved buffer." },
+        "version": { "type": "number", "description": "A version number, incremented every time the needsUpdate is set to true." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "addUpdateRange": {
+          "type": "object",
+          "description": "Adds a range of data in the data array to be updated on the GPU.",
+          "properties": {
+            "start": { "type": "number", "description": "Position at which to start update." },
+            "count": { "type": "number", "description": "The number of components to update." }
+          }
+        },
+        "clearUpdateRanges": {
+          "type": "object",
+          "description": "Clears the update ranges."
+        },
+        "clone": {
+          "type": "object",
+          "description": "Returns a new interleaved buffer with copied values from this instance.",
+          "properties": {
+            "data": { "type": "object", "description": "An object with shared array buffers that allows to retain shared structures." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the values of the given interleaved buffer to this instance.",
+          "properties": {
+            "source": { "$ref": "#", "description": "The interleaved buffer to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "copyAt": {
+          "type": "object",
+          "description": "Copies a vector from the given interleaved buffer to this one. The start and destination position in the attribute buffers are represented by the given indices.",
+          "properties": {
+            "index1": { "type": "number", "description": "The destination index into this interleaved buffer." },
+            "attribute": { "$ref": "#", "description": "The interleaved buffer to copy from." },
+            "index2": { "type": "number", "description": "The source index into the given interleaved buffer." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "onUpload": {
+          "type": "object",
+          "description": "Sets the given callback function that is executed after the Renderer has transferred the array data to the GPU. Can be used to perform clean-up operations after the upload when data are not needed anymore on the CPU side.",
+          "properties": {
+            "callback": { "type": "object", "description": "The onUpload() callback." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "onUploadCallback": {
+          "type": "object",
+          "description": "A callback function that is executed after the renderer has transferred the attribute array data to the GPU."
+        },
+        "set": {
+          "type": "object",
+          "description": "Sets the given array data in the interleaved buffer.",
+          "properties": {
+            "value": { "type": "array", "description": "The array data to set." },
+            "offset": { "type": "number", "description": "The offset in this interleaved buffer's array.", "default": 0 },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setUsage": {
+          "type": "object",
+          "description": "Sets the usage of this interleaved buffer.",
+          "properties": {
+            "value": { "type": "number", "description": "The usage to set." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "toJSON": {
+          "type": "object",
+          "description": "Serializes the interleaved buffer into JSON.",
+          "properties": {
+            "data": { "type": "object", "description": "An optional value holding meta information about the serialization." },
+            "returns": { "type": "object" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

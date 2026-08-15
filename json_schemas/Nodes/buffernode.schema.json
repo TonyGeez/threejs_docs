@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/BufferNode.schema.json",
+  "title": "BufferNode",
+  "description": "A special type of uniform node which represents array-like data as uniform buffers. The access usually happens via element() which returns an instance of ArrayElementNode.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "BufferNode" },
+    "extends": { "const": "UniformNode" },
+    "source": { "const": "src/nodes/accessors/BufferNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new buffer node.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "Array-like buffer data."
+        },
+        "bufferType": {
+          "type": "string",
+          "description": "The data type of the buffer."
+        },
+        "bufferCount": {
+          "type": "number",
+          "description": "The count of buffer elements.",
+          "default": 0
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "bufferCount": {
+          "type": "number",
+          "description": "The uniform node that holds the value of the reference node.",
+          "default": 0
+        },
+        "bufferType": {
+          "type": "string",
+          "description": "The data type of the buffer."
+        },
+        "isBufferNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getElementType": {
+          "type": "object",
+          "description": "The data type of the buffer elements.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getInputType": {
+          "type": "object",
+          "description": "Overwrites the default implementation to return a fixed value 'buffer'.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

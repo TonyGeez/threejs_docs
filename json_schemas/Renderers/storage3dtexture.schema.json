@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/Storage3DTexture.schema.json",
+  "title": "Storage3DTexture",
+  "description": "This special type of texture is intended for compute shaders. It can be used to compute the data of a texture with a compute shader.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Storage3DTexture" },
+    "extends": { "const": "Texture" },
+    "source": { "const": "src/renderers/common/Storage3DTexture.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new storage texture.",
+      "properties": {
+        "width": { "type": "number", "description": "The storage texture's width.", "default": 1 },
+        "height": { "type": "number", "description": "The storage texture's height.", "default": 1 },
+        "depth": { "type": "number", "description": "The storage texture's depth.", "default": 1 }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "image": { "type": "object", "description": "The image object which just represents the texture's dimension." },
+        "is3DTexture": { "type": "boolean", "description": "Indicates whether this texture is a 3D texture." },
+        "isStorageTexture": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "magFilter": { "type": "number", "description": "The default magFilter for storage textures is THREE.LinearFilter." },
+        "minFilter": { "type": "number", "description": "The default minFilter for storage textures is THREE.LinearFilter." },
+        "wrapR": { "type": "number", "description": "This defines how the texture is wrapped in the depth direction and corresponds to W in UVW mapping." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "setSize": {
+          "type": "object",
+          "description": "Sets the size of the storage 3d texture.",
+          "properties": {
+            "width": { "type": "number", "description": "The new width of the storage texture." },
+            "height": { "type": "number", "description": "The new height of the storage texture." },
+            "depth": { "type": "number", "description": "The new depth of the storage texture." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

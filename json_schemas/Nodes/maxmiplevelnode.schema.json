@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/MaxMipLevelNode.schema.json",
+  "title": "MaxMipLevelNode",
+  "description": "A special type of uniform node that computes the maximum mipmap level for a given texture node.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "MaxMipLevelNode" },
+    "extends": { "const": "UniformNode" },
+    "source": { "const": "src/nodes/utils/MaxMipLevelNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new max mip level node.",
+      "properties": {
+        "textureNode": {
+          "type": "object",
+          "description": "The texture node to compute the max mip level for."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "textureNode": {
+          "type": "object",
+          "description": "The texture node to compute the max mip level for."
+        },
+        "updateType": {
+          "type": "string",
+          "description": "The updateType is set to NodeUpdateType.FRAME since the node updates the texture once per frame in its MaxMipLevelNode#update method.",
+          "default": "frame"
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

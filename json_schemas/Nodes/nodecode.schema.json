@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/NodeCode.schema.json",
+  "title": "NodeCode",
+  "description": "NodeBuilder is going to create instances of this class during the build process of nodes. They represent user-defined, native shader code portions that are going to be injected by the builder. A dictionary of node codes is maintained in NodeBuilder#codes for this purpose.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "NodeCode" },
+    "extends": { "const": null },
+    "source": { "const": "src/nodes/core/NodeCode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new code node.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the code."
+        },
+        "type": {
+          "type": "string",
+          "description": "The node type."
+        },
+        "code": {
+          "type": "string",
+          "description": "The native shader code.",
+          "default": ""
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "The native shader code.",
+          "default": ""
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the code."
+        },
+        "type": {
+          "type": "string",
+          "description": "The node type."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

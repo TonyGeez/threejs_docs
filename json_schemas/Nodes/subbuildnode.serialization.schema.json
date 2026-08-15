@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/SubBuildNode.serialization.schema.json",
+  "title": "SubBuildNode (Serialization)",
+  "description": "JSON serialization format produced by SubBuildNode.toJSON().",
+  "type": "object",
+  "required": ["node", "name"],
+  "properties": {
+    "node": { "type": "object", "description": "The node to be built in the sub-build." },
+    "name": { "type": "string", "description": "The name of the sub-build." },
+    "nodeType": { "type": "string", "description": "The type of the node, if known." }
+  },
+  "$defs": {}
+}

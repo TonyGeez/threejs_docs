@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Geometries/OctahedronGeometry.schema.json",
+  "title": "OctahedronGeometry",
+  "description": "A geometry class for representing an octahedron.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "OctahedronGeometry" },
+    "extends": { "const": "PolyhedronGeometry" },
+    "source": { "const": "src/geometries/OctahedronGeometry.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new octahedron geometry.",
+      "properties": {
+        "radius": {
+          "type": "number",
+          "description": "Radius of the octahedron.",
+          "default": 1
+        },
+        "detail": {
+          "type": "number",
+          "description": "Setting this to a value greater than 0 adds vertices making it no longer a octahedron.",
+          "default": 0
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "Holds the constructor parameters that have been used to generate the geometry. Any modification after instantiation does not change the geometry."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "fromJSON": {
+          "type": "object",
+          "description": "Factory method for creating an instance of this class from the given JSON object.",
+          "properties": {
+            "data": { "type": "object", "description": "A JSON object representing the serialized geometry." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

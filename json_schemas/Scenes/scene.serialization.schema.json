@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Scenes/Scene.serialization.schema.json",
+  "title": "Scene (Serialization)",
+  "description": "JSON serialization format produced by Scene.toJSON().",
+  "type": "object",
+  "required": ["uuid", "type"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the scene." },
+    "type": { "type": "string", "description": "The type name of the scene." },
+    "background": {
+      "type": ["object", "number"],
+      "description": "Defines the background of the scene.",
+      "default": null
+    },
+    "backgroundBlurriness": {
+      "type": "number",
+      "description": "Sets the blurriness of the background.",
+      "default": 0
+    },
+    "backgroundIntensity": {
+      "type": "number",
+      "description": "Attenuates the color of the background.",
+      "default": 1
+    },
+    "backgroundRotation": {
+      "type": "object",
+      "description": "The rotation of the background in radians.",
+      "default": "(0,0,0)"
+    },
+    "environment": {
+      "type": "object",
+      "description": "Sets the environment map for all physical materials in the scene.",
+      "default": null
+    },
+    "environmentIntensity": {
+      "type": "number",
+      "description": "Attenuates the color of the environment.",
+      "default": 1
+    },
+    "environmentRotation": {
+      "type": "object",
+      "description": "The rotation of the environment map in radians.",
+      "default": "(0,0,0)"
+    },
+    "fog": {
+      "type": "object",
+      "description": "A fog instance defining the type of fog that affects everything rendered in the scene.",
+      "default": null
+    },
+    "overrideMaterial": {
+      "type": "object",
+      "description": "Forces everything in the scene to be rendered with the defined material.",
+      "default": null
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Materials/LineDashedMaterial.serialization.schema.json",
+  "title": "LineDashedMaterial (Serialization)",
+  "description": "JSON serialization format produced by LineDashedMaterial.toJSON().",
+  "type": "object",
+  "required": ["uuid", "type"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the material." },
+    "type": { "type": "string", "description": "The type property is used for detecting the object type in context of serialization/deserialization." },
+    "name": { "type": "string", "description": "The name of the material." },
+    "dashSize": { "type": "number", "description": "The size of the dash. This is both the gap with the stroke.", "default": 3 },
+    "gapSize": { "type": "number", "description": "The size of the gap.", "default": 1 },
+    "scale": { "type": "number", "description": "The scale of the dashed part of a line.", "default": 1 }
+  },
+  "$defs": {}
+}

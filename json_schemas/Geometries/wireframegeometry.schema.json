@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Geometries/WireframeGeometry.schema.json",
+  "title": "WireframeGeometry",
+  "description": "Can be used as a helper object to visualize a geometry as a wireframe.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "WireframeGeometry" },
+    "extends": { "const": "BufferGeometry" },
+    "source": { "const": "src/geometries/WireframeGeometry.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new wireframe geometry.",
+      "properties": {
+        "geometry": {
+          "$ref": "#/$defs/BufferGeometry",
+          "description": "The geometry.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "Holds the constructor parameters that have been used to generate the geometry. Any modification after instantiation does not change the geometry."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "BufferGeometry": {
+      "type": "object",
+      "description": "A representation of mesh, line, or point geometry."
+    }
+  }
+}

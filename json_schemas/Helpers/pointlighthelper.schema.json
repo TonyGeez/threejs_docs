@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Helpers/PointLightHelper.schema.json",
+  "title": "PointLightHelper",
+  "description": "This displays a helper object consisting of a spherical mesh for visualizing an instance of PointLight.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PointLightHelper" },
+    "extends": { "const": "Mesh" },
+    "source": { "const": "src/helpers/PointLightHelper.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new point light helper.",
+      "properties": {
+        "light": {
+          "$ref": "#/$defs/PointLight",
+          "description": "The light to be visualized."
+        },
+        "sphereSize": {
+          "type": "number",
+          "description": "The size of the sphere helper.",
+          "default": 1
+        },
+        "color": {
+          "type": "number",
+          "description": "The helper's color. If not set, the helper will take the color of the light."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "number",
+          "description": "The color parameter passed in the constructor. If not set, the helper will take the color of the light."
+        },
+        "light": {
+          "$ref": "#/$defs/PointLight",
+          "description": "The light being visualized."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "dispose": {
+          "type": "object",
+          "description": "Frees the GPU-related resources allocated by this instance. Call this method whenever this instance is no longer used in your app."
+        },
+        "update": {
+          "type": "object",
+          "description": "Updates the helper to match the position of the light being visualized."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "PointLight": {
+      "type": "object",
+      "description": "A light that gets emitted from a single point in all directions."
+    }
+  }
+}

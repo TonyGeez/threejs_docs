@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Helpers/PolarGridHelper.schema.json",
+  "title": "PolarGridHelper",
+  "description": "This helper is an object to define polar grids. Grids are two-dimensional arrays of lines.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PolarGridHelper" },
+    "extends": { "const": "LineSegments" },
+    "source": { "const": "src/helpers/PolarGridHelper.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new polar grid helper.",
+      "properties": {
+        "radius": {
+          "type": "number",
+          "description": "The radius of the polar grid. This can be any positive number.",
+          "default": 10
+        },
+        "sectors": {
+          "type": "number",
+          "description": "The number of sectors the grid will be divided into. This can be any positive integer.",
+          "default": 16
+        },
+        "rings": {
+          "type": "number",
+          "description": "The number of rings. This can be any positive integer.",
+          "default": 16
+        },
+        "divisions": {
+          "type": "number",
+          "description": "The number of line segments used for each circle. This can be any positive integer.",
+          "default": 64
+        },
+        "color1": {
+          "type": "number",
+          "description": "The first color used for grid elements.",
+          "default": "0x444444"
+        },
+        "color2": {
+          "type": "number",
+          "description": "The second color used for grid elements.",
+          "default": "0x888888"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "dispose": {
+          "type": "object",
+          "description": "Frees the GPU-related resources allocated by this instance. Call this method whenever this instance is no longer used in your app."
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

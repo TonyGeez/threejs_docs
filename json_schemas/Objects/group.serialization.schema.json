@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Objects/Group.serialization.schema.json",
+  "title": "Group (Serialization)",
+  "description": "JSON serialization format produced by Group.toJSON().",
+  "type": "object",
+  "required": ["uuid", "type"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the group." },
+    "type": { "type": "string", "description": "The class type name." },
+    "name": { "type": "string", "description": "The name of the group." },
+    "matrix": { "type": "array", "items": { "type": "number" }, "description": "The local transformation matrix." },
+    "children": { "type": "array", "description": "The child objects." }
+  },
+  "$defs": {}
+}

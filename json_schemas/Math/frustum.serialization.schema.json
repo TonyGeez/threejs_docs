@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Frustum.serialization.schema.json",
+  "title": "Frustum (Serialization)",
+  "description": "JSON serialization format produced by Frustum.toJSON().",
+  "type": "object",
+  "required": ["planes"],
+  "properties": {
+    "planes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Plane" },
+      "description": "This array holds the planes that enclose the frustum."
+    }
+  },
+  "$defs": {
+    "Plane": {
+      "type": "object",
+      "description": "A two dimensional surface that extends infinitely in 3D space."
+    }
+  }
+}

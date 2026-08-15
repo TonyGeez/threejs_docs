@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/NodeFrame.schema.json",
+  "title": "NodeFrame",
+  "description": "Management class for updating nodes. The module tracks metrics like the elapsed time, delta time, the render and frame ID to correctly call the node update methods Node#updateBefore, Node#update and Node#updateAfter depending on the node's configuration.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "NodeFrame" },
+    "extends": { "const": null },
+    "source": { "const": "src/nodes/core/NodeFrame.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new node fame.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "camera": {
+          "type": "object",
+          "description": "A reference to the current camera.",
+          "default": null
+        },
+        "deltaTime": {
+          "type": "number",
+          "description": "The delta time in seconds.",
+          "default": 0
+        },
+        "frameId": {
+          "type": "number",
+          "description": "The frame ID.",
+          "default": 0
+        },
+        "material": {
+          "type": "object",
+          "description": "A reference to the current material.",
+          "default": null
+        },
+        "object": {
+          "type": "object",
+          "description": "A reference to the current 3D object.",
+          "default": null
+        },
+        "renderId": {
+          "type": "number",
+          "description": "The render ID.",
+          "default": 0
+        },
+        "renderer": {
+          "type": "object",
+          "description": "A reference to the current renderer.",
+          "default": null
+        },
+        "scene": {
+          "type": "object",
+          "description": "A reference to the current scene.",
+          "default": null
+        },
+        "time": {
+          "type": "number",
+          "description": "The elapsed time in seconds.",
+          "default": 0
+        },
+        "updateAfterId": {
+          "type": "number",
+          "description": "Used to control the Node#updateAfter call."
+        },
+        "updateBeforeId": {
+          "type": "number",
+          "description": "Used to control the Node#updateBefore call."
+        },
+        "updateId": {
+          "type": "number",
+          "description": "Used to control the Node#update call."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "update": {
+          "type": "object",
+          "description": "Updates the internal state of the node frame. This method is called by the renderer in its internal animation loop."
+        },
+        "updateAfter": {
+          "type": "object",
+          "description": "This method executes the Node#updateAfter for the given node. It makes sure Node#updateAfterType is honored meaning the update is only executed once per frame, render or object depending on the update type.",
+          "properties": {
+            "node": { "type": "object", "description": "The node that should be updated." }
+          }
+        },
+        "updateBefore": {
+          "type": "object",
+          "description": "This method executes the Node#updateBefore for the given node. It makes sure Node#updateBeforeType is honored meaning the update is only executed once per frame, render or object depending on the update type.",
+          "properties": {
+            "node": { "type": "object", "description": "The node that should be updated." }
+          }
+        },
+        "updateNode": {
+          "type": "object",
+          "description": "This method executes the Node#update for the given node. It makes sure Node#updateType is honored meaning the update is only executed once per frame, render or object depending on the update type.",
+          "properties": {
+            "node": { "type": "object", "description": "The node that should be updated." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

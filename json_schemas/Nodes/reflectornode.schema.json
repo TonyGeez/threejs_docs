@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ReflectorNode.schema.json",
+  "title": "ReflectorNode",
+  "description": "This node can be used to implement mirror-like flat reflective surfaces.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ReflectorNode" },
+    "extends": { "const": "TextureNode" },
+    "source": { "const": "src/nodes/utils/ReflectorNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new reflector node.",
+      "properties": {
+        "parameters": { "type": "object", "description": "An object holding configuration parameters.", "default": {} }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "target": { "type": "object", "description": "The 3D object the reflector is linked to.", "default": "new Object3D()" },
+        "resolutionScale": { "type": "number", "description": "The resolution scale.", "default": 1 },
+        "generateMipmaps": { "type": "boolean", "description": "Whether mipmaps should be generated or not.", "default": false },
+        "recursive": { "type": "boolean", "description": "Whether reflectors can render other reflector nodes or not.", "default": true },
+        "generateDepth": { "type": "boolean", "description": "Whether depth data should be generated or not.", "default": false },
+        "samples": { "type": "number", "description": "Anti-Aliasing samples of the internal render-target." },
+        "textureNode": { "type": "object", "description": "The default texture node." },
+        "reflectorBaseNode": { "type": "object", "description": "The reflector base node." },
+        "reflectorNode": { "type": "object", "description": "A reference to the internal reflector node." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "dispose": {
+          "type": "object",
+          "description": "Frees internal resources. Should be called when the node is no longer in use."
+        },
+        "getDepthNode": {
+          "type": "object",
+          "description": "Returns a node representing the mirror's depth. That can be used to implement more advanced reflection effects like distance attenuation."
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

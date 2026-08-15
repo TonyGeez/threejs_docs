@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Lights/LightShadow.serialization.schema.json",
+  "title": "LightShadow (Serialization)",
+  "description": "JSON serialization format produced by LightShadow.toJSON().",
+  "type": "object",
+  "required": ["bias", "normalBias", "radius", "mapSize", "camera"],
+  "properties": {
+    "bias": { "type": "number", "description": "Shadow map bias, how much to add or subtract from the normalized depth when deciding whether a surface is in shadow.", "default": 0 },
+    "normalBias": { "type": "number", "description": "Defines how much the position used to query the shadow map is offset along the object normal.", "default": 0 },
+    "radius": { "type": "number", "description": "Setting this to values greater than 1 will blur the edges of the shadow.", "default": 1 },
+    "mapSize": { "type": "object", "description": "Defines the width and height of the shadow map.", "default": "(512,512)" },
+    "camera": { "type": "object", "description": "The light's view of the world." }
+  },
+  "$defs": {}
+}

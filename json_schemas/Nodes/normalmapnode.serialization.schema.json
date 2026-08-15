@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/NormalMapNode.serialization.schema.json",
+  "title": "NormalMapNode (Serialization)",
+  "description": "JSON serialization format produced by NormalMapNode.toJSON().",
+  "type": "object",
+  "required": ["node"],
+  "properties": {
+    "node": { "type": "object", "description": "Represents the normal map data." },
+    "scaleNode": { "type": "object", "description": "Controls the intensity of the effect." },
+    "normalMapType": { "type": "string", "description": "The normal map type." }
+  },
+  "$defs": {}
+}

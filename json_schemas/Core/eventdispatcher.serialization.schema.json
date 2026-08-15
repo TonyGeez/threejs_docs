@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/EventDispatcher.serialization.schema.json",
+  "title": "EventDispatcher (Serialization)",
+  "description": "JSON serialization format produced by EventDispatcher.toJSON().",
+  "type": "object",
+  "required": [],
+  "properties": {}
+}

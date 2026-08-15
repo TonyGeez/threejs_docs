@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/OperatorNode.schema.json",
+  "title": "OperatorNode",
+  "description": "This node represents basic mathematical and logical operations like addition, subtraction or comparisons (e.g. equal()).",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "OperatorNode" },
+    "extends": { "const": "TempNode" },
+    "source": { "const": "src/nodes/math/OperatorNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new operator node.",
+      "properties": {
+        "op": { "type": "string", "description": "The operator." },
+        "aNode": { "type": "object", "description": "The first input." },
+        "bNode": { "type": "object", "description": "The second input." },
+        "params": { "type": "array", "description": "Additional input parameters." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "aNode": { "type": "object", "description": "The first input." },
+        "bNode": { "type": "object", "description": "The second input." },
+        "isOperatorNode": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "op": { "type": "string", "description": "The operator." },
+        "outputType": { "type": "string", "description": "The output type.", "default": null }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getNodeType": {
+          "type": "object",
+          "description": "This method is overwritten since the node type is inferred from the operator and the input node types.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        },
+        "getOperatorMethod": {
+          "type": "object",
+          "description": "Returns the operator method name.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "outputType": { "type": "string", "description": "The output type." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

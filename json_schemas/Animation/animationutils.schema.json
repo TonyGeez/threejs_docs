@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Animation/AnimationUtils.schema.json",
+  "title": "AnimationUtils",
+  "description": "A class with various methods to assist with animations.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "AnimationUtils" },
+    "extends": { "const": null },
+    "source": { "const": "src/animation/AnimationUtils.js" },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "arraySlice": {
+          "type": "object",
+          "description": "Converts an array to a specific type.",
+          "properties": {
+            "array": { "type": "array", "description": "The array to convert." },
+            "from": { "type": "number", "description": "The start index." },
+            "to": { "type": "number", "description": "The end index." },
+            "returns": { "type": "array" }
+          }
+        },
+        "convertArray": {
+          "type": "object",
+          "description": "Converts an array to a specific type.",
+          "properties": {
+            "array": { "type": "array", "description": "The array to convert." },
+            "type": { "type": "object", "description": "The constructor of a type array." },
+            "forceClone": { "type": "boolean", "description": "Whether to force cloning." },
+            "returns": { "type": "array" }
+          }
+        },
+        "flattenJSON": {
+          "type": "object",
+          "description": "Used for parsing AOS keyframe formats.",
+          "properties": {
+            "jsonKeys": { "type": "array", "description": "A list of JSON keyframes." },
+            "times": { "type": "array", "description": "This array will be filled with keyframe times by this method." },
+            "values": { "type": "array", "description": "This array will be filled with keyframe values by this method." },
+            "valuePropertyName": { "type": "string", "description": "The name of the property to use." }
+          }
+        },
+        "getKeyframeOrder": {
+          "type": "object",
+          "description": "Returns an array by which times and values can be sorted.",
+          "properties": {
+            "times": { "type": "array", "description": "The keyframe time values." },
+            "returns": { "type": "array" }
+          }
+        },
+        "isTypedArray": {
+          "type": "object",
+          "description": "Returns true if the given object is a typed array.",
+          "properties": {
+            "object": { "type": "object", "description": "The object to check." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "makeClipAdditive": {
+          "type": "object",
+          "description": "Converts the keyframes of the given animation clip to an additive format.",
+          "properties": {
+            "targetClip": { "type": "object", "description": "The clip to make additive." },
+            "referenceFrame": { "type": "number", "description": "The reference frame.", "default": 0 },
+            "referenceClip": { "type": "object", "description": "The reference clip.", "default": "targetClip" },
+            "fps": { "type": "number", "description": "The Frames-Per-Second value.", "default": 30 },
+            "returns": { "type": "object" }
+          }
+        },
+        "sortedArray": {
+          "type": "object",
+          "description": "Sorts the given array by the previously computed order via getKeyframeOrder().",
+          "properties": {
+            "values": { "type": "array", "description": "The values to sort." },
+            "stride": { "type": "number", "description": "The stride." },
+            "order": { "type": "array", "description": "The sort order." },
+            "returns": { "type": "array" }
+          }
+        },
+        "subclip": {
+          "type": "object",
+          "description": "Creates a new clip, containing only the segment of the original clip between the given frames.",
+          "properties": {
+            "clip": { "type": "object", "description": "The values to sort." },
+            "name": { "type": "string", "description": "The name of the clip." },
+            "startFrame": { "type": "number", "description": "The start frame." },
+            "endFrame": { "type": "number", "description": "The end frame." },
+            "fps": { "type": "number", "description": "The Frames-Per-Second value.", "default": 30 },
+            "returns": { "type": "object" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Plane.serialization.schema.json",
+  "title": "Plane (Serialization)",
+  "description": "JSON serialization format produced by Plane.toJSON().",
+  "type": "object",
+  "required": ["normal", "constant"],
+  "properties": {
+    "normal": { "$ref": "#/$defs/Vector3", "description": "A unit length vector defining the normal of the plane." },
+    "constant": { "type": "number", "description": "The signed distance from the origin to the plane." }
+  },
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    }
+  }
+}

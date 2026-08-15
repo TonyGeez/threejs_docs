@@ -1,0 +1,359 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/WebGLRenderer.schema.json",
+  "title": "WebGLRenderer",
+  "description": "This renderer uses WebGL 2 to display scenes. WebGL 1 is not supported since r163.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "WebGLRenderer" },
+    "extends": { "const": null },
+    "source": { "const": "src/renderers/WebGLRenderer.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new WebGL renderer.",
+      "properties": {
+        "parameters": { "type": "object", "description": "The configuration parameter." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "autoClear": { "type": "boolean", "description": "Whether the renderer should automatically clear its output before rendering a frame or not.", "default": true },
+        "autoClearColor": { "type": "boolean", "description": "If WebGLRenderer#autoClear set to true, whether the renderer should clear the color buffer or not.", "default": true },
+        "autoClearDepth": { "type": "boolean", "description": "If WebGLRenderer#autoClear set to true, whether the renderer should clear the depth buffer or not.", "default": true },
+        "autoClearStencil": { "type": "boolean", "description": "If WebGLRenderer#autoClear set to true, whether the renderer should clear the stencil buffer or not.", "default": true },
+        "capabilities": { "type": "object", "description": "Holds details about the capabilities of the current rendering context." },
+        "clippingPlanes": { "type": "array", "description": "User-defined clipping planes specified in world space. These planes apply globally. Points in space whose dot product with the plane is negative are cut away." },
+        "coordinateSystem": { "type": "number", "description": "Defines the coordinate system of the renderer. In WebGLRenderer, the value is always WebGLCoordinateSystem.", "default": "WebGLCoordinateSystem" },
+        "debug": { "type": "object", "description": "A object with debug configuration settings." },
+        "domElement": { "type": "object", "description": "A canvas where the renderer draws its output.This is automatically created by the renderer in the constructor (if not provided already); you just need to add it to your page like so: document.body.appendChild( renderer.domElement );" },
+        "extensions": { "type": "object", "description": "Provides methods for retrieving and testing WebGL extensions." },
+        "info": { "type": "object", "description": "Holds a series of statistical information about the GPU memory and the rendering process. Useful for debugging and monitoring. By default these data are reset at each render call but when having multiple render passes per frame (e.g. when using post processing) it can be preferred to reset with a custom pattern. First, set autoReset to false. Call reset() whenever you have finished to render a single frame." },
+        "isWebGLRenderer": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "localClippingEnabled": { "type": "boolean", "description": "Whether the renderer respects object-level clipping planes or not.", "default": false },
+        "outputColorSpace": { "type": "string", "description": "Defines the output color space of the renderer.", "default": "SRGBColorSpace" },
+        "properties": { "type": "object", "description": "Used to track properties of other objects like native WebGL objects." },
+        "renderLists": { "type": "object", "description": "Manages the render lists of the renderer." },
+        "shadowMap": { "type": "object", "description": "Interface for managing shadows." },
+        "sortObjects": { "type": "boolean", "description": "Whether the renderer should sort objects or not. Note: Sorting is used to attempt to properly render objects that have some degree of transparency. By definition, sorting objects may not work in all cases. Depending on the needs of application, it may be necessary to turn off sorting and use other methods to deal with transparency rendering e.g. manually determining each object's rendering order.", "default": true },
+        "state": { "type": "object", "description": "Interface for managing the WebGL state." },
+        "toneMapping": { "type": "number", "description": "The tone mapping technique of the renderer.", "default": "NoToneMapping" },
+        "toneMappingExposure": { "type": "number", "description": "Exposure level of tone mapping.", "default": 1 },
+        "transmissionResolutionScale": { "type": "number", "description": "The normalized resolution scale for the transmission render target, measured in percentage of viewport dimensions. Lowering this value can result in significant performance improvements when using MeshPhysicalMaterial#transmission.", "default": 1 },
+        "xr": { "type": "object", "description": "A reference to the XR manager." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "clear": {
+          "type": "object",
+          "description": "Tells the renderer to clear its color, depth or stencil drawing buffer(s). This method initializes the buffers to the current clear color values.",
+          "properties": {
+            "color": { "type": "boolean", "description": "Whether the color buffer should be cleared or not.", "default": true },
+            "depth": { "type": "boolean", "description": "Whether the depth buffer should be cleared or not.", "default": true },
+            "stencil": { "type": "boolean", "description": "Whether the stencil buffer should be cleared or not.", "default": true }
+          }
+        },
+        "clearColor": {
+          "type": "object",
+          "description": "Clears the color buffer. Equivalent to calling renderer.clear( true, false, false )."
+        },
+        "clearDepth": {
+          "type": "object",
+          "description": "Clears the depth buffer. Equivalent to calling renderer.clear( false, true, false )."
+        },
+        "clearStencil": {
+          "type": "object",
+          "description": "Clears the stencil buffer. Equivalent to calling renderer.clear( false, false, true )."
+        },
+        "compile": {
+          "type": "object",
+          "description": "Compiles all materials in the scene with the camera. This is useful to precompile shaders before the first rendering. If you want to add a 3D object to an existing scene, use the third optional parameter for applying the target scene. Note that the (target) scene's lighting and environment must be configured before calling this method.",
+          "properties": {
+            "scene": { "type": "object", "description": "The scene or another type of 3D object to precompile." },
+            "camera": { "type": "object", "description": "The camera." },
+            "targetScene": { "type": "object", "description": "The target scene.", "default": null }
+          }
+        },
+        "compileAsync": {
+          "type": "object",
+          "description": "Asynchronous version of WebGLRenderer#compile. This method makes use of the KHR_parallel_shader_compile WebGL extension. Hence, it is recommended to use this version of compile() whenever possible.",
+          "properties": {
+            "scene": { "type": "object", "description": "The scene or another type of 3D object to precompile." },
+            "camera": { "type": "object", "description": "The camera." },
+            "targetScene": { "type": "object", "description": "The target scene.", "default": null }
+          }
+        },
+        "copyFramebufferToTexture": {
+          "type": "object",
+          "description": "Copies pixels from the current bound framebuffer into the given texture.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture." },
+            "position": { "type": "object", "description": "The start position of the copy operation.", "default": null },
+            "level": { "type": "number", "description": "The mip level. The default represents the base mip.", "default": 0 }
+          }
+        },
+        "copyTextureToTexture": {
+          "type": "object",
+          "description": "Copies data of the given source texture into a destination texture. When using render target textures as srcTexture and dstTexture, you must make sure both render targets are initialized WebGLRenderer#initRenderTarget.",
+          "properties": {
+            "srcTexture": { "type": "object", "description": "The source texture." },
+            "dstTexture": { "type": "object", "description": "The destination texture." },
+            "srcRegion": { "type": "object", "description": "A bounding box which describes the source region. Can be two or three-dimensional.", "default": null },
+            "dstPosition": { "type": "object", "description": "A vector that represents the origin of the destination region. Can be two or three-dimensional.", "default": null },
+            "srcLevel": { "type": "number", "description": "The source mipmap level to copy.", "default": 0 },
+            "dstLevel": { "type": "number", "description": "The destination mipmap level.", "default": null }
+          }
+        },
+        "dispose": {
+          "type": "object",
+          "description": "Frees the GPU-related resources allocated by this instance. Call this method whenever this instance is no longer used in your app."
+        },
+        "forceContextLoss": {
+          "type": "object",
+          "description": "Simulates a loss of the WebGL context. This requires support for the WEBGL_lose_context extension."
+        },
+        "forceContextRestore": {
+          "type": "object",
+          "description": "Simulates a restore of the WebGL context. This requires support for the WEBGL_lose_context extension."
+        },
+        "getActiveCubeFace": {
+          "type": "object",
+          "description": "Returns the active cube face.",
+          "properties": { "returns": { "type": "number" } }
+        },
+        "getActiveMipmapLevel": {
+          "type": "object",
+          "description": "Returns the active mipmap level.",
+          "properties": { "returns": { "type": "number" } }
+        },
+        "getClearAlpha": {
+          "type": "object",
+          "description": "Returns the clear alpha. Ranges within [0,1].",
+          "properties": { "returns": { "type": "number" } }
+        },
+        "getClearColor": {
+          "type": "object",
+          "description": "Returns the clear color. The method writes the result in this target object.",
+          "properties": {
+            "target": { "type": "object", "description": "The target object to write the result into." }
+          }
+        },
+        "getContext": {
+          "type": "object",
+          "description": "Returns the rendering context.",
+          "properties": { "returns": { "type": "object" } }
+        },
+        "getContextAttributes": {
+          "type": "object",
+          "description": "Returns the rendering context attributes.",
+          "properties": { "returns": { "type": "object" } }
+        },
+        "getCurrentViewport": {
+          "type": "object",
+          "description": "Returns the current viewport definition. The method writes the result in this target object.",
+          "properties": {
+            "target": { "type": "object", "description": "The target object to write the result into." }
+          }
+        },
+        "getDrawingBufferSize": {
+          "type": "object",
+          "description": "Returns the drawing buffer size in physical pixels. This method honors the pixel ratio. The method writes the result in this target object.",
+          "properties": {
+            "target": { "type": "object", "description": "The target object to write the result into." }
+          }
+        },
+        "getPixelRatio": {
+          "type": "object",
+          "description": "Returns the pixel ratio.",
+          "properties": { "returns": { "type": "number" } }
+        },
+        "getRenderTarget": {
+          "type": "object",
+          "description": "Returns the active render target.",
+          "properties": { "returns": { "type": "object" } }
+        },
+        "getScissor": {
+          "type": "object",
+          "description": "Returns the scissor region. The method writes the result in this target object.",
+          "properties": {
+            "target": { "type": "object", "description": "The target object to write the result into." }
+          }
+        },
+        "getScissorTest": {
+          "type": "object",
+          "description": "Returns true if the scissor test is enabled.",
+          "properties": { "returns": { "type": "boolean" } }
+        },
+        "getSize": {
+          "type": "object",
+          "description": "Returns the renderer's size in logical pixels. This method does not honor the pixel ratio. The method writes the result in this target object.",
+          "properties": {
+            "target": { "type": "object", "description": "The target object to write the result into." }
+          }
+        },
+        "getViewport": {
+          "type": "object",
+          "description": "Returns the viewport definition. The method writes the result in this target object.",
+          "properties": {
+            "target": { "type": "object", "description": "The target object to write the result into." }
+          }
+        },
+        "initRenderTarget": {
+          "type": "object",
+          "description": "Initializes the given WebGLRenderTarget memory. Useful for initializing a render target so data can be copied into it using WebGLRenderer#copyTextureToTexture before it has been rendered to.",
+          "properties": {
+            "target": { "type": "object", "description": "The render target." }
+          }
+        },
+        "initTexture": {
+          "type": "object",
+          "description": "Initializes the given texture. Useful for preloading a texture rather than waiting until first render (which can cause noticeable lags due to decode and GPU upload overhead).",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture." }
+          }
+        },
+        "readRenderTargetPixels": {
+          "type": "object",
+          "description": "Reads the pixel data from the given render target into the given buffer.",
+          "properties": {
+            "renderTarget": { "type": "object", "description": "The render target to read from." },
+            "x": { "type": "number", "description": "The x coordinate of the copy region's origin." },
+            "y": { "type": "number", "description": "The y coordinate of the copy region's origin." },
+            "width": { "type": "number", "description": "The width of the copy region." },
+            "height": { "type": "number", "description": "The height of the copy region." },
+            "buffer": { "type": "object", "description": "The result buffer." },
+            "activeCubeFaceIndex": { "type": "number", "description": "The active cube face index." },
+            "textureIndex": { "type": "number", "description": "The texture index of an MRT render target.", "default": 0 }
+          }
+        },
+        "readRenderTargetPixelsAsync": {
+          "type": "object",
+          "description": "Asynchronous, non-blocking version of WebGLRenderer#readRenderTargetPixels. It is recommended to use this version of readRenderTargetPixels() whenever possible.",
+          "properties": {
+            "renderTarget": { "type": "object", "description": "The render target to read from." },
+            "x": { "type": "number", "description": "The x coordinate of the copy region's origin." },
+            "y": { "type": "number", "description": "The y coordinate of the copy region's origin." },
+            "width": { "type": "number", "description": "The width of the copy region." },
+            "height": { "type": "number", "description": "The height of the copy region." },
+            "buffer": { "type": "object", "description": "The result buffer." },
+            "activeCubeFaceIndex": { "type": "number", "description": "The active cube face index." },
+            "textureIndex": { "type": "number", "description": "The texture index of an MRT render target.", "default": 0 }
+          }
+        },
+        "render": {
+          "type": "object",
+          "description": "Renders the given scene (or other type of 3D object) using the given camera. The render is done to a previously specified render target set by calling WebGLRenderer#setRenderTarget or to the canvas as usual. By default render buffers are cleared before rendering but you can prevent this by setting the property autoClear to false. If you want to prevent only certain buffers being cleared you can autoClearColor, autoClearDepth or autoClearStencil to false. To force a clear, use WebGLRenderer#clear.",
+          "properties": {
+            "scene": { "type": "object", "description": "The scene to render." },
+            "camera": { "type": "object", "description": "The camera." }
+          }
+        },
+        "resetState": {
+          "type": "object",
+          "description": "Can be used to reset the internal WebGL state. This method is mostly relevant for applications which share a single WebGL context across multiple WebGL libraries."
+        },
+        "setAnimationLoop": {
+          "type": "object",
+          "description": "Applications are advised to always define the animation loop with this method and not manually with requestAnimationFrame() for best compatibility.",
+          "properties": {
+            "callback": { "type": "object", "description": "The application's animation loop." }
+          }
+        },
+        "setClearAlpha": {
+          "type": "object",
+          "description": "Sets the clear alpha.",
+          "properties": {
+            "alpha": { "type": "number", "description": "The clear alpha." }
+          }
+        },
+        "setClearColor": {
+          "type": "object",
+          "description": "Sets the clear color and alpha.",
+          "properties": {
+            "color": { "type": "object", "description": "The clear color." },
+            "alpha": { "type": "number", "description": "The clear alpha.", "default": 1 }
+          }
+        },
+        "setDrawingBufferSize": {
+          "type": "object",
+          "description": "This method allows to define the drawing buffer size by specifying width, height and pixel ratio all at once. The size of the drawing buffer is computed with this formula: size.x = width * pixelRatio; size.y = height * pixelRatio.",
+          "properties": {
+            "width": { "type": "number", "description": "The width in logical pixels." },
+            "height": { "type": "number", "description": "The height in logical pixels." },
+            "pixelRatio": { "type": "number", "description": "The pixel ratio." }
+          }
+        },
+        "setOpaqueSort": {
+          "type": "object",
+          "description": "Sets a custom opaque sort function for the render lists. Pass null to use the default painterSortStable function.",
+          "properties": {
+            "sortFunction": { "type": "object", "description": "The opaque sort function." }
+          }
+        },
+        "setPixelRatio": {
+          "type": "object",
+          "description": "Sets the given pixel ratio and resizes the canvas if necessary.",
+          "properties": {
+            "pixelRatio": { "type": "number", "description": "The pixel ratio." }
+          }
+        },
+        "setRenderTarget": {
+          "type": "object",
+          "description": "Sets the active rendertarget.",
+          "properties": {
+            "renderTarget": { "type": "object", "description": "The render target to set. When null is given, the canvas is set as the active render target instead." },
+            "activeCubeFace": { "type": "number", "description": "The active cube face when using a cube render target. Indicates the z layer to render in to when using 3D or array render targets.", "default": 0 },
+            "activeMipmapLevel": { "type": "number", "description": "The active mipmap level.", "default": 0 }
+          }
+        },
+        "setScissor": {
+          "type": "object",
+          "description": "Sets the scissor region to render from (x, y) to (x + width, y + height).",
+          "properties": {
+            "x": { "type": "number", "description": "The horizontal coordinate for the lower left corner of the scissor region origin in logical pixel unit. Or alternatively a four-component vector specifying all the parameters of the scissor region." },
+            "y": { "type": "number", "description": "The vertical coordinate for the lower left corner of the scissor region origin in logical pixel unit." },
+            "width": { "type": "number", "description": "The width of the scissor region in logical pixel unit." },
+            "height": { "type": "number", "description": "The height of the scissor region in logical pixel unit." }
+          }
+        },
+        "setScissorTest": {
+          "type": "object",
+          "description": "Enable or disable the scissor test. When this is enabled, only the pixels within the defined scissor area will be affected by further renderer actions.",
+          "properties": {
+            "boolean": { "type": "boolean", "description": "Whether the scissor test is enabled or not." }
+          }
+        },
+        "setSize": {
+          "type": "object",
+          "description": "Resizes the output canvas to (width, height) with device pixel ratio taken into account, and also sets the viewport to fit that size, starting in (0, 0). Setting updateStyle to false prevents any style changes to the output canvas.",
+          "properties": {
+            "width": { "type": "number", "description": "The width in logical pixels." },
+            "height": { "type": "number", "description": "The height in logical pixels." },
+            "updateStyle": { "type": "boolean", "description": "Whether to update the style attribute of the canvas or not.", "default": true }
+          }
+        },
+        "setTransparentSort": {
+          "type": "object",
+          "description": "Sets a custom transparent sort function for the render lists. Pass null to use the default reversePainterSortStable function.",
+          "properties": {
+            "sortFunction": { "type": "object", "description": "The opaque sort function." }
+          }
+        },
+        "setViewport": {
+          "type": "object",
+          "description": "Sets the viewport to render from (x, y) to (x + width, y + height).",
+          "properties": {
+            "x": { "type": "number", "description": "The horizontal coordinate for the lower left corner of the viewport origin in logical pixel unit. Or alternatively a four-component vector specifying all the parameters of the viewport." },
+            "y": { "type": "number", "description": "The vertical coordinate for the lower left corner of the viewport origin in logical pixel unit." },
+            "width": { "type": "number", "description": "The width of the viewport in logical pixel unit." },
+            "height": { "type": "number", "description": "The height of the viewport in logical pixel unit." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

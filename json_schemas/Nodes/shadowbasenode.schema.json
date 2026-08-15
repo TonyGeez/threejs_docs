@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ShadowBaseNode.schema.json",
+  "title": "ShadowBaseNode",
+  "description": "Base class for all shadow nodes. Shadow nodes encapsulate shadow related logic and are always coupled to lighting nodes. Lighting nodes might share the same shadow node type or use specific ones depending on their requirements.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "ShadowBaseNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/lighting/ShadowBaseNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new shadow base node.",
+      "properties": {
+        "light": { "type": "object", "description": "The shadow casting light." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isShadowNode": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "light": { "type": "object", "description": "The shadow casting light." },
+        "updateType": { "type": "string", "description": "Overwritten since shadows are updated by default per render.", "default": "render" }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "setupShadowPosition": {
+          "type": "object",
+          "description": "Setups the shadow position node which is by default the predefined TSL node object shadowPositionWorld.",
+          "properties": {
+            "material": { "type": "object", "description": "A configuration object that must at least hold a material reference." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

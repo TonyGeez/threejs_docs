@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Lights/DirectionalLightShadow.schema.json",
+  "title": "DirectionalLightShadow",
+  "description": "Represents the shadow configuration of directional lights.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "DirectionalLightShadow" },
+    "extends": { "const": "LightShadow" },
+    "source": { "const": "src/lights/DirectionalLightShadow.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new directional light shadow.",
+      "properties": {}
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isDirectionalLightShadow": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

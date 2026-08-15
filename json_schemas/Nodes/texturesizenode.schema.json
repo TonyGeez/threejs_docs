@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/TextureSizeNode.schema.json",
+  "title": "TextureSizeNode",
+  "description": "A node that represents the dimensions of a texture. The texture size is retrieved in the shader via built-in shader functions like textureDimensions() or textureSize().",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "TextureSizeNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/accessors/TextureSizeNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new texture size node.",
+      "properties": {
+        "textureNode": {
+          "type": "object",
+          "description": "A texture node which size should be retrieved."
+        },
+        "levelNode": {
+          "type": "object",
+          "description": "A level node which defines the requested mip.",
+          "default": null
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isTextureSizeNode": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "levelNode": {
+          "type": "object",
+          "description": "A level node which defines the requested mip.",
+          "default": null
+        },
+        "textureNode": {
+          "type": "object",
+          "description": "A texture node which size should be retrieved."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

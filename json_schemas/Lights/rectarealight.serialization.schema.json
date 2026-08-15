@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Lights/RectAreaLight.serialization.schema.json",
+  "title": "RectAreaLight (Serialization)",
+  "description": "JSON serialization format produced by RectAreaLight.toJSON().",
+  "type": "object",
+  "required": ["color", "intensity", "width", "height"],
+  "properties": {
+    "color": { "type": "number", "description": "The light's color.", "default": "0xffffff" },
+    "intensity": { "type": "number", "description": "The light's strength/intensity.", "default": 1 },
+    "width": { "type": "number", "description": "The width of the light.", "default": 10 },
+    "height": { "type": "number", "description": "The height of the light.", "default": 10 }
+  },
+  "$defs": {}
+}

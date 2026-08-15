@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/SphericalHarmonics3.serialization.schema.json",
+  "title": "SphericalHarmonics3 (Serialization)",
+  "description": "JSON serialization format produced by SphericalHarmonics3.toJSON().",
+  "type": "object",
+  "required": ["coefficients"],
+  "properties": {
+    "coefficients": {
+      "type": "array",
+      "items": { "type": "number" },
+      "description": "An array holding the (9) SH coefficients."
+    }
+  },
+  "$defs": {}
+}

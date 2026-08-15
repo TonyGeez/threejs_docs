@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Materials/MeshLambertMaterial.schema.json",
+  "title": "MeshLambertMaterial",
+  "description": "A material for non-shiny surfaces, without specular highlights.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "MeshLambertMaterial" },
+    "extends": { "const": "Material" },
+    "source": { "const": "src/materials/MeshLambertMaterial.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new mesh lambert material.",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "An object with one or more properties defining the material's appearance. Any property of the material (including any property from inherited materials) can be passed in here. Color values can be passed any type of value accepted by Color#set."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "alphaMap": {
+          "type": "object",
+          "description": "The alpha map is a grayscale texture that controls the opacity across the surface (black: fully transparent; white: fully opaque). Only the color of the texture is used, ignoring the alpha channel if one exists. For RGB and RGBA textures, the renderer will use the green channel when sampling this texture due to the extra bit of precision provided for green in DXT-compressed and uncompressed RGB 565 formats. Luminance-only and luminance/alpha textures will also still work as expected.",
+          "default": null
+        },
+        "aoMap": {
+          "type": "object",
+          "description": "The red channel of this texture is used as the ambient occlusion map. Requires a second set of UVs.",
+          "default": null
+        },
+        "aoMapIntensity": {
+          "type": "number",
+          "description": "Intensity of the ambient occlusion effect. Range is [0,1], where 0 disables ambient occlusion. Where intensity is 1 and the AO map's red channel is also 1, ambient light is fully occluded on a surface.",
+          "default": 1
+        },
+        "bumpMap": {
+          "type": "object",
+          "description": "The texture to create a bump map. The black and white values map to the perceived depth in relation to the lights. Bump doesn't actually affect the geometry of the object, only the lighting. If a normal map is defined this will be ignored.",
+          "default": null
+        },
+        "bumpScale": {
+          "type": "number",
+          "description": "How much the bump map affects the material. Typical range is [0,1].",
+          "default": 1
+        },
+        "color": {
+          "type": "object",
+          "description": "Color of the material.",
+          "default": "(1,1,1)"
+        },
+        "combine": {
+          "type": "number",
+          "description": "How to combine the result of the surface's color with the environment map, if any. When set to MixOperation, the MeshBasicMaterial#reflectivity is used to blend between the two colors.",
+          "default": "MultiplyOperation"
+        },
+        "displacementBias": {
+          "type": "number",
+          "description": "The offset of the displacement map's values on the mesh's vertices. The bias is added to the scaled sample of the displacement map. Without a displacement map set, this value is not applied.",
+          "default": 0
+        },
+        "displacementMap": {
+          "type": "object",
+          "description": "The displacement map affects the position of the mesh's vertices. Unlike other maps which only affect the light and shade of the material the displaced vertices can cast shadows, block other objects, and otherwise act as real geometry. The displacement texture is an image where the value of each pixel (white being the highest) is mapped against, and repositions, the vertices of the mesh.",
+          "default": null
+        },
+        "displacementScale": {
+          "type": "number",
+          "description": "How much the displacement map affects the mesh (where black is no displacement, and white is maximum displacement). Without a displacement map set, this value is not applied.",
+          "default": 0
+        },
+        "emissive": {
+          "type": "object",
+          "description": "Emissive (light) color of the material, essentially a solid color unaffected by other lighting.",
+          "default": "(0,0,0)"
+        },
+        "emissiveIntensity": {
+          "type": "number",
+          "description": "Intensity of the emissive light. Modulates the emissive color.",
+          "default": 1
+        },
+        "emissiveMap": {
+          "type": "object",
+          "description": "Set emissive (glow) map. The emissive map color is modulated by the emissive color and the emissive intensity. If you have an emissive map, be sure to set the emissive color to something other than black.",
+          "default": null
+        },
+        "envMap": {
+          "type": "object",
+          "description": "The environment map.",
+          "default": null
+        },
+        "envMapRotation": {
+          "type": "object",
+          "description": "The rotation of the environment map in radians.",
+          "default": "(0,0,0)"
+        },
+        "flatShading": {
+          "type": "boolean",
+          "description": "Whether the material is rendered with flat shading or not.",
+          "default": false
+        },
+        "fog": {
+          "type": "boolean",
+          "description": "Whether the material is affected by fog or not.",
+          "default": true
+        },
+        "isMeshLambertMaterial": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "lightMap": {
+          "type": "object",
+          "description": "The light map. Requires a second set of UVs.",
+          "default": null
+        },
+        "lightMapIntensity": {
+          "type": "number",
+          "description": "Intensity of the baked light.",
+          "default": 1
+        },
+        "map": {
+          "type": "object",
+          "description": "The color map. May optionally include an alpha channel, typically combined with Material#transparent or Material#alphaTest. The texture map color is modulated by the diffuse color.",
+          "default": null
+        },
+        "normalMap": {
+          "type": "object",
+          "description": "The texture to create a normal map. The RGB values affect the surface normal for each pixel fragment and change the way the color is lit. Normal maps do not change the actual shape of the surface, only the lighting. In case the material has a normal map authored using the left handed convention, the y component of normalScale should be negated to compensate for the different handedness.",
+          "default": null
+        },
+        "normalMapType": {
+          "type": "number",
+          "description": "The type of normal map.",
+          "default": "TangentSpaceNormalMap"
+        },
+        "normalScale": {
+          "type": "object",
+          "description": "How much the normal map affects the material. Typical value range is [0,1].",
+          "default": "(1,1)"
+        },
+        "reflectivity": {
+          "type": "number",
+          "description": "How much the environment map affects the surface. The valid range is between 0 (no reflections) and 1 (full reflections).",
+          "default": 1
+        },
+        "refractionRatio": {
+          "type": "number",
+          "description": "The index of refraction (IOR) of air (approximately 1) divided by the index of refraction of the material. It is used with environment mapping modes CubeRefractionMapping and EquirectangularRefractionMapping. The refraction ratio should not exceed 1.",
+          "default": 0.98
+        },
+        "specularMap": {
+          "type": "object",
+          "description": "Specular map used by the material.",
+          "default": null
+        },
+        "wireframe": {
+          "type": "boolean",
+          "description": "Renders the geometry as a wireframe.",
+          "default": false
+        },
+        "wireframeLinecap": {
+          "type": "string",
+          "description": "Defines appearance of wireframe ends. Can only be used with SVGRenderer.",
+          "default": "round"
+        },
+        "wireframeLinejoin": {
+          "type": "string",
+          "description": "Defines appearance of wireframe joints. Can only be used with SVGRenderer.",
+          "default": "round"
+        },
+        "wireframeLinewidth": {
+          "type": "number",
+          "description": "Controls the thickness of the wireframe. Can only be used with SVGRenderer.",
+          "default": 1
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

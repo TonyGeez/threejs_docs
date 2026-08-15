@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Animation/PropertyMixer.schema.json",
+  "title": "PropertyMixer",
+  "description": "Buffered scene graph property that allows weighted accumulation; used internally.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PropertyMixer" },
+    "extends": { "const": null },
+    "source": { "const": "src/animation/PropertyMixer.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new property mixer.",
+      "properties": {
+        "binding": { "type": "object", "description": "The property binding." },
+        "typeName": { "type": "string", "description": "The keyframe track type name." },
+        "valueSize": { "type": "number", "description": "The keyframe track value size." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "binding": {
+          "type": "object",
+          "description": "The property binding."
+        },
+        "buffer": {
+          "type": "array",
+          "description": "The accumulation buffer.",
+          "default": 0
+        },
+        "cumulativeWeight": {
+          "type": "number",
+          "description": "The cumulative weight.",
+          "default": 0
+        },
+        "cumulativeWeightAdditive": {
+          "type": "number",
+          "description": "The cumulative additive weight.",
+          "default": 0
+        },
+        "referenceCount": {
+          "type": "number",
+          "description": "The reference count.",
+          "default": 0
+        },
+        "useCount": {
+          "type": "number",
+          "description": "The use count.",
+          "default": 0
+        },
+        "valueSize": {
+          "type": "number",
+          "description": "The keyframe track value size."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "accumulate": {
+          "type": "object",
+          "description": "Accumulates data in the incoming region into accu<i>.",
+          "properties": {
+            "accuIndex": { "type": "number", "description": "The accumulation index." },
+            "weight": { "type": "number", "description": "The weight." }
+          }
+        },
+        "accumulateAdditive": {
+          "type": "object",
+          "description": "Accumulates data in the incoming region into add.",
+          "properties": {
+            "weight": { "type": "number", "description": "The weight." }
+          }
+        },
+        "apply": {
+          "type": "object",
+          "description": "Applies the state of accu<i> to the binding when accus differ.",
+          "properties": {
+            "accuIndex": { "type": "number", "description": "The accumulation index." }
+          }
+        },
+        "restoreOriginalState": {
+          "type": "object",
+          "description": "Applies the state previously taken via PropertyMixer#saveOriginalState to the binding."
+        },
+        "saveOriginalState": {
+          "type": "object",
+          "description": "Remembers the state of the bound property and copy it to both accus."
+        }
+      }
+    }
+  }
+}

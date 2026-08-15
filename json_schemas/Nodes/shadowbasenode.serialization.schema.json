@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/ShadowBaseNode.serialization.schema.json",
+  "title": "ShadowBaseNode (Serialization)",
+  "description": "JSON serialization format produced by ShadowBaseNode.toJSON().",
+  "type": "object",
+  "required": ["light"],
+  "properties": {
+    "light": { "type": "object", "description": "The shadow casting light." }
+  },
+  "$defs": {}
+}

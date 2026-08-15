@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/RotateNode.schema.json",
+  "title": "RotateNode",
+  "description": "Applies a rotation to the given position node.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "RotateNode" },
+    "extends": { "const": "TempNode" },
+    "source": { "const": "src/nodes/utils/RotateNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new rotate node.",
+      "properties": {
+        "positionNode": { "type": "object", "description": "The position node." },
+        "rotationNode": { "type": "object", "description": "Represents the rotation that is applied to the position node. Depending on whether the position data are 2D or 3D, the rotation is expressed a single float value or an Euler value." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "positionNode": { "type": "object", "description": "The position node." },
+        "rotationNode": { "type": "object", "description": "Represents the rotation that is applied to the position node. Depending on whether the position data are 2D or 3D, the rotation is expressed a single float value or an Euler value." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getNodeType": {
+          "type": "object",
+          "description": "The type of the RotateNode#positionNode defines the node's type.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

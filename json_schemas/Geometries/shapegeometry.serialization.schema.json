@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Geometries/ShapeGeometry.serialization.schema.json",
+  "title": "ShapeGeometry (Serialization)",
+  "description": "JSON serialization format produced by ShapeGeometry.toJSON().",
+  "type": "object",
+  "required": ["type", "uuid"],
+  "properties": {
+    "type": { "type": "string", "description": "The class name." },
+    "uuid": { "type": "string", "description": "The UUID of the geometry." },
+    "name": { "type": "string", "description": "The name of the geometry." },
+    "data": {
+      "type": "object",
+      "description": "The serialized geometry data.",
+      "properties": {
+        "shapes": { "type": "array", "description": "An array of shapes." },
+        "curveSegments": { "type": "number", "description": "Number of segments per shape." }
+      }
+    }
+  },
+  "$defs": {}
+}

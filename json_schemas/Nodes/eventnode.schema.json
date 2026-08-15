@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/EventNode.schema.json",
+  "title": "EventNode",
+  "description": "EventNode is a node that executes a callback during specific update phases.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "EventNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/utils/EventNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Creates an EventNode.",
+      "properties": {
+        "eventType": {
+          "type": "string",
+          "description": "The type of event"
+        },
+        "callback": {
+          "type": "object",
+          "description": "The callback to execute on update."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

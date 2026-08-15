@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Scenes/Fog.serialization.schema.json",
+  "title": "Fog (Serialization)",
+  "description": "JSON serialization format produced by Fog.toJSON().",
+  "type": "object",
+  "required": ["color", "near", "far"],
+  "properties": {
+    "color": { "type": "number", "description": "The fog's color." },
+    "near": { "type": "number", "description": "The minimum distance to start applying fog.", "default": 1 },
+    "far": { "type": "number", "description": "The maximum distance at which fog stops being calculated and applied.", "default": 1000 },
+    "name": { "type": "string", "description": "The name of the fog." }
+  },
+  "$defs": {}
+}

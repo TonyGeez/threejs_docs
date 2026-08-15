@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Core/BufferAttribute.schema.json",
+  "title": "BufferAttribute",
+  "description": "This class stores data for an attribute (such as vertex positions, face indices, normals, colors, UVs, and any custom attributes ) associated with a geometry, which allows for more efficient passing of data to the GPU.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "BufferAttribute" },
+    "extends": { "const": null },
+    "source": { "const": "src/core/BufferAttribute.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new buffer attribute.",
+      "properties": {
+        "array": { "type": "array", "description": "The array holding the attribute data." },
+        "itemSize": { "type": "number", "description": "The item size." },
+        "normalized": { "type": "boolean", "description": "Whether the data are normalized or not.", "default": false }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "array": { "type": "array", "description": "The array holding the attribute data. It should have itemSize * numVertices elements, where numVertices is the number of vertices in the associated geometry." },
+        "count": { "type": "number", "description": "Represents the number of items this buffer attribute stores. It is internally computed by dividing the array length by the itemSize." },
+        "gpuType": { "type": "number", "description": "Configures the bound GPU type for use in shaders. Note: this only has an effect for integer arrays and is not configurable for float arrays. For lower precision float types, use Float16BufferAttribute.", "default": "FloatType" },
+        "id": { "type": "number", "description": "The ID of the buffer attribute." },
+        "isBufferAttribute": { "type": "boolean", "description": "This flag can be used for type testing.", "default": true },
+        "itemSize": { "type": "number", "description": "The number of values of the array that should be associated with a particular vertex. For instance, if this attribute is storing a 3-component vector (such as a position, normal, or color), then the value should be 3." },
+        "name": { "type": "string", "description": "The name of the buffer attribute." },
+        "needsUpdate": { "type": "boolean", "description": "Flag to indicate that this attribute has changed and should be re-sent to the GPU. Set this to true when you modify the value of the array.", "default": false },
+        "normalized": { "type": "boolean", "description": "Applies to integer data only. Indicates how the underlying data in the buffer maps to the values in the GLSL code. For instance, if array is an instance of UInt16Array, and normalized is true, the values 0 - +65535 in the array data will be mapped to 0.0f - +1.0f in the GLSL attribute. If normalized is false, the values will be converted to floats unmodified, i.e. 65535 becomes 65535.0f." },
+        "updateRanges": { "type": "array", "description": "This can be used to only update some components of stored vectors (for example, just the component related to color). Use the addUpdateRange() function to add ranges to this array." },
+        "usage": { "type": "number", "description": "Defines the intended usage pattern of the data store for optimization purposes. Note: After the initial use of a buffer, its usage cannot be changed. Instead, instantiate a new one and set the desired usage before the next render.", "default": "StaticDrawUsage" },
+        "version": { "type": "number", "description": "A version number, incremented every time the needsUpdate is set to true." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "addUpdateRange": {
+          "type": "object",
+          "description": "Adds a range of data in the data array to be updated on the GPU.",
+          "properties": {
+            "start": { "type": "number", "description": "Position at which to start update." },
+            "count": { "type": "number", "description": "The number of components to update." }
+          }
+        },
+        "applyMatrix3": {
+          "type": "object",
+          "description": "Applies the given 3x3 matrix to the given attribute. Works with item size 2 and 3.",
+          "properties": {
+            "m": { "$ref": "#/$defs/Matrix3", "description": "The matrix to apply." }
+          }
+        },
+        "applyMatrix4": {
+          "type": "object",
+          "description": "Applies the given 4x4 matrix to the given attribute. Only works with item size 3.",
+          "properties": {
+            "m": { "$ref": "#/$defs/Matrix4", "description": "The matrix to apply." }
+          }
+        },
+        "applyNormalMatrix": {
+          "type": "object",
+          "description": "Applies the given 3x3 normal matrix to the given attribute. Only works with item size 3.",
+          "properties": {
+            "m": { "$ref": "#/$defs/Matrix3", "description": "The normal matrix to apply." }
+          }
+        },
+        "clearUpdateRanges": {
+          "type": "object",
+          "description": "Clears the update ranges."
+        },
+        "clone": {
+          "type": "object",
+          "description": "Returns a new buffer attribute with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the values of the given buffer attribute to this instance.",
+          "properties": {
+            "source": { "$ref": "#", "description": "The buffer attribute to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "copyArray": {
+          "type": "object",
+          "description": "Copies the given array data into this buffer attribute.",
+          "properties": {
+            "array": { "type": "array", "description": "The array to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "copyAt": {
+          "type": "object",
+          "description": "Copies a vector from the given buffer attribute to this one. The start and destination position in the attribute buffers are represented by the given indices.",
+          "properties": {
+            "index1": { "type": "number", "description": "The destination index into this buffer attribute." },
+            "attribute": { "$ref": "#", "description": "The buffer attribute to copy from." },
+            "index2": { "type": "number", "description": "The source index into the given buffer attribute." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "getComponent": {
+          "type": "object",
+          "description": "Returns the given component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "component": { "type": "number", "description": "The component index." },
+            "returns": { "type": "number" }
+          }
+        },
+        "getW": {
+          "type": "object",
+          "description": "Returns the w component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "returns": { "type": "number" }
+          }
+        },
+        "getX": {
+          "type": "object",
+          "description": "Returns the x component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "returns": { "type": "number" }
+          }
+        },
+        "getY": {
+          "type": "object",
+          "description": "Returns the y component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "returns": { "type": "number" }
+          }
+        },
+        "getZ": {
+          "type": "object",
+          "description": "Returns the z component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "returns": { "type": "number" }
+          }
+        },
+        "onUpload": {
+          "type": "object",
+          "description": "Sets the given callback function that is executed after the Renderer has transferred the attribute array data to the GPU. Can be used to perform clean-up operations after the upload when attribute data are not needed anymore on the CPU side.",
+          "properties": {
+            "callback": { "type": "object", "description": "The onUpload() callback." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "onUploadCallback": {
+          "type": "object",
+          "description": "A callback function that is executed after the renderer has transferred the attribute array data to the GPU."
+        },
+        "set": {
+          "type": "object",
+          "description": "Sets the given array data in the buffer attribute.",
+          "properties": {
+            "value": { "type": "array", "description": "The array data to set." },
+            "offset": { "type": "number", "description": "The offset in this buffer attribute's array.", "default": 0 },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setComponent": {
+          "type": "object",
+          "description": "Sets the given value to the given component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "component": { "type": "number", "description": "The component index." },
+            "value": { "type": "number", "description": "The value to set." }
+          }
+        },
+        "setUsage": {
+          "type": "object",
+          "description": "Sets the usage of this buffer attribute.",
+          "properties": {
+            "value": { "type": "number", "description": "The usage to set." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setW": {
+          "type": "object",
+          "description": "Sets the w component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "value": { "type": "number", "description": "The value to set." }
+          }
+        },
+        "setX": {
+          "type": "object",
+          "description": "Sets the x component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "value": { "type": "number", "description": "The value to set." }
+          }
+        },
+        "setXY": {
+          "type": "object",
+          "description": "Sets the x and y component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "x": { "type": "number", "description": "The value for the x component to set." },
+            "y": { "type": "number", "description": "The value for the y component to set." }
+          }
+        },
+        "setXYZ": {
+          "type": "object",
+          "description": "Sets the x, y and z component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "x": { "type": "number", "description": "The value for the x component to set." },
+            "y": { "type": "number", "description": "The value for the y component to set." },
+            "z": { "type": "number", "description": "The value for the z component to set." }
+          }
+        },
+        "setXYZW": {
+          "type": "object",
+          "description": "Sets the x, y, z and w component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "x": { "type": "number", "description": "The value for the x component to set." },
+            "y": { "type": "number", "description": "The value for the y component to set." },
+            "z": { "type": "number", "description": "The value for the z component to set." },
+            "w": { "type": "number", "description": "The value for the w component to set." }
+          }
+        },
+        "setY": {
+          "type": "object",
+          "description": "Sets the y component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "value": { "type": "number", "description": "The value to set." }
+          }
+        },
+        "setZ": {
+          "type": "object",
+          "description": "Sets the z component of the vector at the given index.",
+          "properties": {
+            "index": { "type": "number", "description": "The index into the buffer attribute." },
+            "value": { "type": "number", "description": "The value to set." }
+          }
+        },
+        "toJSON": {
+          "type": "object",
+          "description": "Serializes the buffer attribute into JSON.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "transformDirection": {
+          "type": "object",
+          "description": "Applies the given 4x4 matrix to the given attribute. Only works with item size 3 and with direction vectors.",
+          "properties": {
+            "m": { "$ref": "#/$defs/Matrix4", "description": "The matrix to apply." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "Matrix3": { "type": "object", "description": "A 3x3 matrix." },
+    "Matrix4": { "type": "object", "description": "A 4x4 matrix." }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/IrradianceNode.schema.json",
+  "title": "IrradianceNode",
+  "description": "A generic class that can be used by nodes which contribute irradiance to the scene. E.g. a light map node can be used as input for this module. Used in NodeMaterial.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "IrradianceNode" },
+    "extends": { "const": "LightingNode" },
+    "source": { "const": "src/nodes/lighting/IrradianceNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new irradiance node.",
+      "properties": {
+        "node": {
+          "type": "object",
+          "description": "A node contributing irradiance."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "node": {
+          "type": "object",
+          "description": "A node contributing irradiance."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/GLSLNodeBuilder.serialization.schema.json",
+  "title": "GLSLNodeBuilder (Serialization)",
+  "description": "JSON serialization format produced by GLSLNodeBuilder.toJSON().",
+  "type": "object",
+  "required": [],
+  "properties": {
+    "builtins": { "type": "object", "description": "A dictionary that holds for each shader stage an Array of used builtins." },
+    "extensions": { "type": "object", "description": "A dictionary that holds for each shader stage a Map of used extensions." },
+    "transformFeedbackVaryings": { "type": "array", "description": "An array that holds objects defining the varying and attribute data in context of Transform Feedback." },
+    "uniformsGroup": { "type": "object", "description": "A dictionary holds for each shader stage ('vertex', 'fragment', 'compute') another dictionary which manages UBOs per group ('render','frame','object')." }
+  },
+  "$defs": {}
+}

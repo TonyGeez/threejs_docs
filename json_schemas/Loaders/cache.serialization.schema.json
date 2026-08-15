@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/Cache.serialization.schema.json",
+  "title": "Cache (Serialization)",
+  "description": "JSON serialization format produced by Cache.toJSON().",
+  "type": "object",
+  "required": [],
+  "properties": {
+    "enabled": { "type": "boolean", "description": "Whether caching is enabled or not.", "default": false },
+    "files": { "type": "object", "description": "A dictionary that holds cached files." }
+  },
+  "$defs": {}
+}

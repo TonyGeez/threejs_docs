@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/SubgroupFunctionNode.serialization.schema.json",
+  "title": "SubgroupFunctionNode (Serialization)",
+  "description": "JSON serialization format produced by SubgroupFunctionNode.toJSON().",
+  "type": "object",
+  "required": ["method"],
+  "properties": {
+    "method": { "type": "string", "description": "The subgroup/wave intrinsic method to construct." },
+    "arg1": { "type": "object", "description": "The method's first argument." },
+    "arg2": { "type": "object", "description": "The method's second argument." }
+  },
+  "$defs": {}
+}

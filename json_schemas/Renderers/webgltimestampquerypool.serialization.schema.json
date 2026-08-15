@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/WebGLTimestampQueryPool.serialization.schema.json",
+  "title": "WebGLTimestampQueryPool (Serialization)",
+  "description": "JSON serialization format produced by WebGLTimestampQueryPool.toJSON().",
+  "type": "object",
+  "required": ["maxQueries"],
+  "properties": {
+    "maxQueries": { "type": "number", "description": "Maximum number of queries this pool can hold.", "default": 2048 }
+  },
+  "$defs": {}
+}

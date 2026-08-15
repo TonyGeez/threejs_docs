@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/WebXRManager.schema.json",
+  "title": "WebXRManager",
+  "description": "This class represents an abstraction of the WebXR Device API and is internally used by WebGLRenderer. WebXRManager also provides a public interface that allows users to enable/disable XR and perform XR related tasks like for instance retrieving controllers.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "WebXRManager" },
+    "extends": { "const": "EventDispatcher" },
+    "source": { "const": "src/renderers/webxr/WebXRManager.js" },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "cameraAutoUpdate": { "type": "boolean", "description": "Whether the manager's XR camera should be automatically updated or not.", "default": true },
+        "enabled": { "type": "boolean", "description": "This flag notifies the renderer to be ready for XR rendering. Set it to true if you are going to use XR in your app.", "default": false },
+        "isPresenting": { "type": "boolean", "description": "Whether XR presentation is active or not.", "default": false }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getBaseLayer": {
+          "type": "object",
+          "description": "Returns the current base layer. This is an XRProjectionLayer when the targeted XR device supports the WebXR Layers API, or an XRWebGLLayer otherwise.",
+          "properties": { "returns": { "type": "object" } }
+        },
+        "getBinding": {
+          "type": "object",
+          "description": "Returns the current XR binding. Creates a new binding if needed and the browser is capable of doing so.",
+          "properties": { "returns": { "type": "object" } }
+        },
+        "getCamera": {
+          "type": "object",
+          "description": "Returns an instance of ArrayCamera which represents the XR camera of the active XR session. For each view it holds a separate camera object. The camera's fov is currently not used and does not reflect the fov of the XR camera. If you need the fov on app level, you have to compute in manually from the XR camera's projection matrices.",
+          "properties": { "returns": { "type": "object" } }
+        },
+        "getCameraTexture": {
+          "type": "object",
+          "description": "Retrieves an opaque texture from the view-aligned XRCamera. Only available during the current animation loop.",
+          "properties": {
+            "camera": { "type": "object", "description": "The camera to query." },
+            "returns": { "type": "object" }
+          }
+        },
+        "getController": {
+          "type": "object",
+          "description": "Returns a group representing the target ray space of the XR controller. Use this space for visualizing 3D objects that support the user in pointing tasks like UI interaction.",
+          "properties": {
+            "index": { "type": "number", "description": "The index of the controller." },
+            "returns": { "type": "object" }
+          }
+        },
+        "getControllerGrip": {
+          "type": "object",
+          "description": "Returns a group representing the grip space of the XR controller. Use this space for visualizing 3D objects that support the user in pointing tasks like UI interaction. Note: If you want to show something in the user's hand AND offer a pointing ray at the same time, you'll want to attached the handheld object to the group returned by getControllerGrip() and the ray to the group returned by getController(). The idea is to have two different groups in two different coordinate spaces for the same WebXR controller.",
+          "properties": {
+            "index": { "type": "number", "description": "The index of the controller." },
+            "returns": { "type": "object" }
+          }
+        },
+        "getDepthSensingMesh": {
+          "type": "object",
+          "description": "Returns the depth sensing mesh. See WebXRDepthSensing#getMesh.",
+          "properties": { "returns": { "type": "object" } }
+        },
+        "getDepthTexture": {
+          "type": "object",
+          "description": "Returns the current depth texture computed via depth sensing. See WebXRDepthSensing#getDepthTexture.",
+          "properties": { "returns": { "type": "object" } }
+        },
+        "getEnvironmentBlendMode": {
+          "type": "object",
+          "description": "Returns the environment blend mode from the current XR session.",
+          "properties": { "returns": { "type": "string" } }
+        },
+        "getFoveation": {
+          "type": "object",
+          "description": "Returns the amount of foveation used by the XR compositor for the projection layer.",
+          "properties": { "returns": { "type": "number" } }
+        },
+        "getFrame": {
+          "type": "object",
+          "description": "Returns the current XR frame.",
+          "properties": { "returns": { "type": "object" } }
+        },
+        "getHand": {
+          "type": "object",
+          "description": "Returns a group representing the hand space of the XR controller. Use this space for visualizing 3D objects that support the user in pointing tasks like UI interaction.",
+          "properties": {
+            "index": { "type": "number", "description": "The index of the controller." },
+            "returns": { "type": "object" }
+          }
+        },
+        "getReferenceSpace": {
+          "type": "object",
+          "description": "Returns the XR reference space.",
+          "properties": { "returns": { "type": "object" } }
+        },
+        "getSession": {
+          "type": "object",
+          "description": "Returns the current XR session.",
+          "properties": { "returns": { "type": "object" } }
+        },
+        "isDepthSensingSupported": {
+          "type": "object",
+          "description": "Returns true if depth sensing is supported.",
+          "properties": { "returns": { "type": "boolean" } }
+        },
+        "setFoveation": {
+          "type": "object",
+          "description": "Sets the foveation value.",
+          "properties": {
+            "foveation": { "type": "number", "description": "A number in the range [0,1] where 0 means no foveation (full resolution) and 1 means maximum foveation (the edges render at lower resolution)." }
+          }
+        },
+        "setFramebufferScaleFactor": {
+          "type": "object",
+          "description": "Sets the framebuffer scale factor. This method can not be used during a XR session.",
+          "properties": {
+            "framebufferScaleFactor": { "type": "number", "description": "The framebuffer scale factor." }
+          }
+        },
+        "setReferenceSpace": {
+          "type": "object",
+          "description": "Sets a custom XR reference space.",
+          "properties": {
+            "referenceSpace": { "type": "object", "description": "The XR reference space." }
+          }
+        },
+        "setReferenceSpaceType": {
+          "type": "object",
+          "description": "Sets the reference space type. Can be used to configure a spatial relationship with the user's physical environment. Depending on how the user moves in 3D space, setting an appropriate reference space can improve tracking. Default is local-floor. Valid values can be found here https://developer.mozilla.org/en-US/docs/Web/API/XRReferenceSpace#reference_space_types. This method can not be used during a XR session.",
+          "properties": {
+            "referenceSpaceType": { "type": "string", "description": "The reference space type." }
+          }
+        },
+        "setSession": {
+          "type": "object",
+          "description": "After a XR session has been requested usually with one of the *Button modules, it is injected into the renderer with this method. This method triggers the start of the actual XR rendering.",
+          "properties": {
+            "session": { "type": "object", "description": "The XR session to set." }
+          }
+        },
+        "updateCamera": {
+          "type": "object",
+          "description": "Updates the state of the XR camera. Use this method on app level if you set cameraAutoUpdate to false. The method requires the non-XR camera of the scene as a parameter. The passed in camera's transformation is automatically adjusted to the position of the XR camera when calling this method.",
+          "properties": {
+            "camera": { "type": "object", "description": "The camera." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

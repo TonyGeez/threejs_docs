@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/InspectorBase.schema.json",
+  "title": "InspectorBase",
+  "description": "InspectorBase is the base class for all inspectors.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "InspectorBase" },
+    "extends": { "const": null },
+    "source": { "const": "src/renderers/common/InspectorBase.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Creates a new InspectorBase."
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "frame": { "type": "object", "description": "The current frame being processed." }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getNodeFrame": {
+          "type": "object",
+          "description": "Returns the node frame for the current renderer.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "onFrameStart": {
+          "type": "object",
+          "description": "Called when a frame begins."
+        },
+        "onComputeStart": {
+          "type": "object",
+          "description": "Called when a compute operation begins.",
+          "properties": {
+            "renderContext": { "type": "string", "description": "A unique identifier for the render context." },
+            "computeNode": { "type": "object", "description": "The compute node being executed." }
+          }
+        },
+        "onRenderStart": {
+          "type": "object",
+          "description": "Called when a render operation begins.",
+          "properties": {
+            "renderContext": { "type": "string", "description": "A unique identifier for the render context." },
+            "scene": { "type": "object", "description": "The scene being rendered." },
+            "camera": { "type": "object", "description": "The camera being used for rendering." },
+            "renderTarget": { "type": "object", "description": "The render target, if any." }
+          }
+        },
+        "onCompute": {
+          "type": "object",
+          "description": "When a compute operation is performed.",
+          "properties": {
+            "computeNode": { "type": "object", "description": "The compute node being executed." },
+            "dispatchSize": { "type": "number", "description": "The dispatch size or count." }
+          }
+        },
+        "onCopyFramebufferToTexture": {
+          "type": "object",
+          "description": "Called when a framebuffer copy operation is performed.",
+          "properties": {
+            "texture": { "type": "object", "description": "The texture associated with the framebuffer." }
+          }
+        },
+        "onCopyTextureToTexture": {
+          "type": "object",
+          "description": "Called when a texture copy operation is performed.",
+          "properties": {
+            "srcTexture": { "type": "object", "description": "The source texture." },
+            "dstTexture": { "type": "object", "description": "The destination texture." }
+          }
+        },
+        "onFrameEnd": {
+          "type": "object",
+          "description": "Called when a frame ends."
+        },
+        "onComputeEnd": {
+          "type": "object",
+          "description": "Called when a compute operation ends.",
+          "properties": {
+            "renderContext": { "type": "string", "description": "A unique identifier for the render context." },
+            "computeNode": { "type": "object", "description": "The compute node being executed." }
+          }
+        },
+        "onAnimationLoopEnd": {
+          "type": "object",
+          "description": "Called when an animation loop ends.",
+          "properties": {
+            "renderContext": { "type": "string", "description": "A unique identifier for the render context." }
+          }
+        },
+        "getRenderer": {
+          "type": "object",
+          "description": "Returns the renderer associated with this inspector.",
+          "properties": {
+            "returns": { "type": "object" }
+          }
+        },
+        "init": {
+          "type": "object",
+          "description": "Initializes the inspector."
+        },
+        "inspect": {
+          "type": "object",
+          "description": "Inspects a node.",
+          "properties": {
+            "node": { "type": "object", "description": "The node to inspect." }
+          }
+        },
+        "setRenderer": {
+          "type": "object",
+          "description": "Sets the renderer for this inspector.",
+          "properties": {
+            "renderer": { "type": "object", "description": "The renderer to associate with this inspector." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

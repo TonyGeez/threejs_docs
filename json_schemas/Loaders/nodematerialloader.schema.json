@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/NodeMaterialLoader.schema.json",
+  "title": "NodeMaterialLoader",
+  "description": "A special type of material loader for loading node materials.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "NodeMaterialLoader" },
+    "extends": { "const": "MaterialLoader" },
+    "source": { "const": "src/loaders/nodes/NodeMaterialLoader.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new node material loader.",
+      "properties": {
+        "manager": { "type": "object", "description": "A reference to a loading manager." },
+        "library": { "type": "object", "description": "Represents a dictionary of node material types." },
+        "nodes": { "type": "object", "description": "Represents a dictionary of node types." }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "createMaterialFromType": {
+          "type": "object",
+          "description": "Creates a node material from the given type.",
+          "properties": {
+            "type": { "type": "string", "description": "The node material type." },
+            "returns": { "type": "object" }
+          }
+        },
+        "parse": {
+          "type": "object",
+          "description": "Parses the node material from the given JSON.",
+          "properties": {
+            "json": { "type": "object", "description": "The JSON definition" },
+            "returns": { "type": "object" }
+          }
+        },
+        "setLibrary": {
+          "type": "object",
+          "description": "Defines the dictionary of node material types.",
+          "properties": {
+            "library": { "type": "object", "description": "The node material library defined as <classname,class>." }
+          }
+        },
+        "setNodes": {
+          "type": "object",
+          "description": "Defines the dictionary of node types.",
+          "properties": {
+            "nodes": { "type": "object", "description": "The node library defined as <classname,class>." }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

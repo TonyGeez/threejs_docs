@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Materials/LineDashedNodeMaterial.schema.json",
+  "title": "LineDashedNodeMaterial",
+  "description": "Node material version of LineDashedMaterial.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "LineDashedNodeMaterial" },
+    "extends": { "const": "NodeMaterial" },
+    "source": { "const": "src/materials/nodes/LineDashedNodeMaterial.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new line dashed node material.",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "The configuration parameter."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "dashOffset": {
+          "type": "number",
+          "description": "The dash offset.",
+          "default": 0
+        },
+        "dashScaleNode": {
+          "type": "object",
+          "description": "The scale of dash materials is by default inferred from the scale property. This node property allows to overwrite the default and define the scale with a node instead. If you don't want to overwrite the scale but modify the existing value instead, use materialLineScale.",
+          "default": null
+        },
+        "dashSizeNode": {
+          "type": "object",
+          "description": "The dash size of dash materials is by default inferred from the dashSize property. This node property allows to overwrite the default and define the dash size with a node instead. If you don't want to overwrite the dash size but modify the existing value instead, use materialLineDashSize.",
+          "default": null
+        },
+        "gapSizeNode": {
+          "type": "object",
+          "description": "The gap size of dash materials is by default inferred from the gapSize property. This node property allows to overwrite the default and define the gap size with a node instead. If you don't want to overwrite the gap size but modify the existing value instead, use materialLineGapSize.",
+          "default": null
+        },
+        "isLineDashedNodeMaterial": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "offsetNode": {
+          "type": "object",
+          "description": "The offset of dash materials is by default inferred from the dashOffset property. This node property allows to overwrite the default and define the offset with a node instead. If you don't want to overwrite the offset but modify the existing value instead, use materialLineDashOffset.",
+          "default": null
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "setup": {
+          "type": "object",
+          "description": "Setups the dash specific node variables.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

@@ -1,0 +1,354 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Textures/Texture.schema.json",
+  "title": "Texture",
+  "description": "Base class for all textures.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Texture" },
+    "extends": { "const": "EventDispatcher" },
+    "source": { "const": "src/textures/Texture.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new texture.",
+      "properties": {
+        "image": {
+          "type": "object",
+          "description": "The image holding the texture data.",
+          "default": "Texture.DEFAULT_IMAGE"
+        },
+        "mapping": {
+          "type": "number",
+          "description": "The texture mapping.",
+          "default": "Texture.DEFAULT_MAPPING"
+        },
+        "wrapS": {
+          "type": "number",
+          "description": "The wrapS value.",
+          "default": "ClampToEdgeWrapping"
+        },
+        "wrapT": {
+          "type": "number",
+          "description": "The wrapT value.",
+          "default": "ClampToEdgeWrapping"
+        },
+        "magFilter": {
+          "type": "number",
+          "description": "The mag filter value.",
+          "default": "LinearFilter"
+        },
+        "minFilter": {
+          "type": "number",
+          "description": "The min filter value.",
+          "default": "LinearMipmapLinearFilter"
+        },
+        "format": {
+          "type": "number",
+          "description": "The texture format.",
+          "default": "RGBAFormat"
+        },
+        "type": {
+          "type": "number",
+          "description": "The texture type.",
+          "default": "UnsignedByteType"
+        },
+        "anisotropy": {
+          "type": "number",
+          "description": "The anisotropy value.",
+          "default": "Texture.DEFAULT_ANISOTROPY"
+        },
+        "colorSpace": {
+          "type": "string",
+          "description": "The color space.",
+          "default": "NoColorSpace"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "anisotropy": {
+          "type": "number",
+          "description": "The number of samples taken along the axis through the pixel that has the highest density of texels. By default, this value is 1. A higher value gives a less blurry result than a basic mipmap, at the cost of more texture samples being used.",
+          "default": 0
+        },
+        "center": {
+          "type": "object",
+          "description": "The point around which rotation occurs. A value of (0.5, 0.5) corresponds to the center of the texture. Default is (0, 0), the lower left.",
+          "default": "(0,0)"
+        },
+        "channel": {
+          "type": "number",
+          "description": "Lets you select the uv attribute to map the texture to. 0 for uv, 1 for uv1, 2 for uv2 and 3 for uv3.",
+          "default": 0
+        },
+        "colorSpace": {
+          "type": "string",
+          "description": "Textures containing color data should be annotated with SRGBColorSpace or LinearSRGBColorSpace.",
+          "default": "NoColorSpace"
+        },
+        "depth": {
+          "type": "number",
+          "description": "The depth of the texture in pixels."
+        },
+        "flipY": {
+          "type": "boolean",
+          "description": "If set to true, the texture is flipped along the vertical axis when uploaded to the GPU. Note that this property has no effect when using ImageBitmap. You need to configure the flip on bitmap creation instead.",
+          "default": true
+        },
+        "format": {
+          "type": "number",
+          "description": "The format of the texture.",
+          "default": "RGBAFormat"
+        },
+        "generateMipmaps": {
+          "type": "boolean",
+          "description": "Whether to generate mipmaps (if possible) for a texture. Set this to false if you are creating mipmaps manually.",
+          "default": true
+        },
+        "height": {
+          "type": "number",
+          "description": "The height of the texture in pixels."
+        },
+        "id": {
+          "type": "number",
+          "description": "The ID of the texture."
+        },
+        "image": {
+          "type": "object",
+          "description": "The image object holding the texture data."
+        },
+        "internalFormat": {
+          "type": "string",
+          "description": "The default internal format is derived from Texture#format and Texture#type and defines how the texture data is going to be stored on the GPU. This property allows to overwrite the default format.",
+          "default": null
+        },
+        "isRenderTargetTexture": {
+          "type": "boolean",
+          "description": "Indicates if a texture should be handled like a texture array.",
+          "default": false
+        },
+        "isTexture": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "magFilter": {
+          "type": "number",
+          "description": "How the texture is sampled when a texel covers more than one pixel.",
+          "default": "LinearFilter"
+        },
+        "mapping": {
+          "type": "number",
+          "description": "How the texture is applied to the object. The value UVMapping is the default, where texture or uv coordinates are used to apply the map.",
+          "default": "UVMapping"
+        },
+        "matrix": {
+          "type": "object",
+          "description": "The uv-transformation matrix of the texture."
+        },
+        "matrixAutoUpdate": {
+          "type": "boolean",
+          "description": "Whether to update the texture's uv-transformation Texture#matrix from the properties Texture#offset, Texture#repeat, Texture#rotation, and Texture#center. Set this to false if you are specifying the uv-transform matrix directly.",
+          "default": true
+        },
+        "minFilter": {
+          "type": "number",
+          "description": "How the texture is sampled when a texel covers less than one pixel.",
+          "default": "LinearMipmapLinearFilter"
+        },
+        "mipmaps": {
+          "type": "array",
+          "description": "An array holding user-defined mipmaps."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the material."
+        },
+        "needsPMREMUpdate": {
+          "type": "boolean",
+          "description": "Setting this property to true indicates the engine the PMREM must be regenerated.",
+          "default": false
+        },
+        "needsUpdate": {
+          "type": "boolean",
+          "description": "Setting this property to true indicates the engine the texture must be updated in the next render. This triggers a texture upload to the GPU and ensures correct texture parameter configuration.",
+          "default": false
+        },
+        "offset": {
+          "type": "object",
+          "description": "How much a single repetition of the texture is offset from the beginning, in each direction U and V. Typical range is 0.0 to 1.0.",
+          "default": "(0,0)"
+        },
+        "onUpdate": {
+          "type": "object",
+          "description": "A callback function, called when the texture is updated (e.g., when Texture#needsUpdate has been set to true and then the texture is used).",
+          "default": null
+        },
+        "pmremGenerator": {
+          "type": "number",
+          "description": "Indicates whether this texture should be processed by PMREMGenerator or not (only relevant for render target textures).",
+          "default": 0
+        },
+        "premultiplyAlpha": {
+          "type": "boolean",
+          "description": "If set to true, the alpha channel, if present, is multiplied into the color channels when the texture is uploaded to the GPU. Note that this property has no effect when using ImageBitmap. You need to configure premultiply alpha on bitmap creation instead.",
+          "default": false
+        },
+        "renderTarget": {
+          "type": "object",
+          "description": "An optional back reference to the textures render target.",
+          "default": null
+        },
+        "repeat": {
+          "type": "object",
+          "description": "How many times the texture is repeated across the surface, in each direction U and V. If repeat is set greater than 1 in either direction, the corresponding wrap parameter should also be set to RepeatWrapping or MirroredRepeatWrapping to achieve the desired tiling effect.",
+          "default": "(1,1)"
+        },
+        "rotation": {
+          "type": "number",
+          "description": "How much the texture is rotated around the center point, in radians. Positive values are counter-clockwise.",
+          "default": 0
+        },
+        "source": {
+          "$ref": "#/$defs/Source",
+          "description": "The data definition of a texture. A reference to the data source can be shared across textures. This is often useful in context of spritesheets where multiple textures render the same data but with different texture transformations."
+        },
+        "type": {
+          "type": "number",
+          "description": "The data type of the texture.",
+          "default": "UnsignedByteType"
+        },
+        "unpackAlignment": {
+          "type": "number",
+          "description": "Specifies the alignment requirements for the start of each pixel row in memory. The allowable values are 1 (byte-alignment), 2 (rows aligned to even-numbered bytes), 4 (word-alignment), and 8 (rows start on double-word boundaries).",
+          "default": 4
+        },
+        "updateRanges": {
+          "type": "array",
+          "description": "This can be used to only update a subregion or specific rows of the texture (for example, just the first 3 rows). Use the addUpdateRange() function to add ranges to this array."
+        },
+        "userData": {
+          "type": "object",
+          "description": "An object that can be used to store custom data about the texture. It should not hold references to functions as these will not be cloned."
+        },
+        "uuid": {
+          "type": "string",
+          "description": "The UUID of the material."
+        },
+        "version": {
+          "type": "number",
+          "description": "This starts at 0 and counts how many times Texture#needsUpdate is set to true.",
+          "default": 0
+        },
+        "width": {
+          "type": "number",
+          "description": "The width of the texture in pixels."
+        },
+        "wrapS": {
+          "type": "number",
+          "description": "This defines how the texture is wrapped horizontally and corresponds to U in UV mapping.",
+          "default": "ClampToEdgeWrapping"
+        },
+        "wrapT": {
+          "type": "number",
+          "description": "This defines how the texture is wrapped horizontally and corresponds to V in UV mapping.",
+          "default": "ClampToEdgeWrapping"
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "addUpdateRange": {
+          "type": "object",
+          "description": "Adds a range of data in the data texture to be updated on the GPU.",
+          "properties": {
+            "start": { "type": "number", "description": "Position at which to start update." },
+            "count": { "type": "number", "description": "The number of components to update." }
+          }
+        },
+        "clearUpdateRanges": {
+          "type": "object",
+          "description": "Clears the update ranges."
+        },
+        "clone": {
+          "type": "object",
+          "description": "Returns a new texture with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the values of the given texture to this instance.",
+          "properties": {
+            "source": { "$ref": "#", "description": "The texture to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "dispose": {
+          "type": "object",
+          "description": "Frees the GPU-related resources allocated by this instance. Call this method whenever this instance is no longer used in your app."
+        },
+        "fromEquirectangularToSpherical": {
+          "type": "object",
+          "description": "Sets this texture's properties based on values.",
+          "properties": {
+            "values": { "type": "object", "description": "A container with texture parameters." }
+          }
+        },
+        "toJSON": {
+          "type": "object",
+          "description": "Serializes the texture into JSON.",
+          "properties": {
+            "meta": { "type": "object", "description": "An optional value holding meta information about the serialization." },
+            "returns": { "type": "object" }
+          }
+        },
+        "transformUv": {
+          "type": "object",
+          "description": "Transforms the given uv vector with the textures uv transformation matrix.",
+          "properties": {
+            "uv": { "type": "object", "description": "The uv vector." }
+          }
+        },
+        "updateMatrix": {
+          "type": "object",
+          "description": "Updates the texture transformation matrix from the from the properties Texture#offset, Texture#repeat, Texture#rotation, and Texture#center."
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "DEFAULT_ANISOTROPY": {
+          "type": "number",
+          "description": "The default anisotropy value for all textures.",
+          "default": 1
+        },
+        "DEFAULT_IMAGE": {
+          "type": "object",
+          "description": "The default image for all textures.",
+          "default": null
+        },
+        "DEFAULT_MAPPING": {
+          "type": "number",
+          "description": "The default mapping for all textures.",
+          "default": "UVMapping"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Source": {
+      "type": "object",
+      "description": "Represents the data source of a texture.",
+      "properties": {
+        "data": { "type": "object" },
+        "uuid": { "type": "string" }
+      }
+    }
+  }
+}

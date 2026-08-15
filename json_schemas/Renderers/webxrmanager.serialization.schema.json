@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Renderers/WebXRManager.serialization.schema.json",
+  "title": "WebXRManager (Serialization)",
+  "description": "JSON serialization format produced by WebXRManager.toJSON().",
+  "type": "object",
+  "required": ["cameraAutoUpdate", "enabled", "isPresenting"],
+  "properties": {
+    "cameraAutoUpdate": { "type": "boolean", "description": "Whether the manager's XR camera should be automatically updated or not.", "default": true },
+    "enabled": { "type": "boolean", "description": "This flag notifies the renderer to be ready for XR rendering.", "default": false },
+    "isPresenting": { "type": "boolean", "description": "Whether XR presentation is active or not.", "default": false }
+  },
+  "$defs": {}
+}

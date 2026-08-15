@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/DataUtils.serialization.schema.json",
+  "title": "DataUtils (Serialization)",
+  "description": "JSON serialization format produced by DataUtils.toJSON().",
+  "type": "object",
+  "required": [],
+  "properties": {},
+  "$defs": {}
+}

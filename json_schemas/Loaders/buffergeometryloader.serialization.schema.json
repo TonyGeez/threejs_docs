@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Loaders/BufferGeometryLoader.serialization.schema.json",
+  "title": "BufferGeometryLoader (Serialization)",
+  "description": "JSON serialization format produced by BufferGeometryLoader.toJSON().",
+  "type": "object",
+  "required": [],
+  "properties": {},
+  "$defs": {}
+}

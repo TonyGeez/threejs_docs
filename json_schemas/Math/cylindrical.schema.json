@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Cylindrical.schema.json",
+  "title": "Cylindrical",
+  "description": "This class can be used to represent points in 3D space as Cylindrical coordinates.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Cylindrical" },
+    "extends": { "const": null },
+    "source": { "const": "src/math/Cylindrical.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new cylindrical.",
+      "properties": {
+        "radius": { "type": "number", "description": "The distance from the origin to a point in the x-z plane.", "default": 1 },
+        "theta": { "type": "number", "description": "A counterclockwise angle in the x-z plane measured in radians from the positive z-axis.", "default": 0 },
+        "y": { "type": "number", "description": "The height above the x-z plane.", "default": 0 }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "radius": { "type": "number", "description": "The distance from the origin to a point in the x-z plane.", "default": 1 },
+        "theta": { "type": "number", "description": "A counterclockwise angle in the x-z plane measured in radians from the positive z-axis.", "default": 0 },
+        "y": { "type": "number", "description": "The height above the x-z plane.", "default": 0 }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "clone": {
+          "type": "object",
+          "description": "Returns a new cylindrical with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the values of the given cylindrical to this instance.",
+          "properties": {
+            "other": { "$ref": "#", "description": "The cylindrical to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "set": {
+          "type": "object",
+          "description": "Sets the cylindrical components by copying the given values.",
+          "properties": {
+            "radius": { "type": "number", "description": "The radius." },
+            "theta": { "type": "number", "description": "The theta angle." },
+            "y": { "type": "number", "description": "The height value." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromCartesianCoords": {
+          "type": "object",
+          "description": "Sets the cylindrical components from the given Cartesian coordinates.",
+          "properties": {
+            "x": { "type": "number", "description": "The x value." },
+            "y": { "type": "number", "description": "The x value." },
+            "z": { "type": "number", "description": "The x value." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromVector3": {
+          "type": "object",
+          "description": "Sets the cylindrical components from the given vector which is assumed to hold Cartesian coordinates.",
+          "properties": {
+            "vec3": { "$ref": "#/$defs/Vector3", "description": "The vector to set." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "description": "A 3D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    }
+  }
+}

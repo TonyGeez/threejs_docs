@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/NodeVarying.serialization.schema.json",
+  "title": "NodeVarying (Serialization)",
+  "description": "JSON serialization format produced by NodeVarying.toJSON().",
+  "type": "object",
+  "required": ["name", "type"],
+  "properties": {
+    "name": { "type": "string", "description": "The name of the varying." },
+    "type": { "type": "string", "description": "The type of the varying." },
+    "interpolation": { "type": "string", "description": "The interpolation type of the varying." },
+    "interpolationSampling": { "type": "string", "description": "The interpolation sampling type of the varying." }
+  },
+  "$defs": {}
+}

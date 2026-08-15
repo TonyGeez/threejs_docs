@@ -1,0 +1,349 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Math/Box3.schema.json",
+  "title": "Box3",
+  "description": "Represents an axis-aligned bounding box (AABB) in 3D space.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "Box3" },
+    "extends": { "const": null },
+    "source": { "const": "src/math/Box3.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new bounding box.",
+      "properties": {
+        "min": {
+          "$ref": "#/$defs/Vector3",
+          "description": "A vector representing the lower boundary of the box.",
+          "default": "(Infinity,Infinity,Infinity)"
+        },
+        "max": {
+          "$ref": "#/$defs/Vector3",
+          "description": "A vector representing the upper boundary of the box.",
+          "default": "(-Infinity,-Infinity,-Infinity)"
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "isBox3": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "max": {
+          "$ref": "#/$defs/Vector3",
+          "description": "The upper boundary of the box."
+        },
+        "min": {
+          "$ref": "#/$defs/Vector3",
+          "description": "The lower boundary of the box."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "applyMatrix4": {
+          "type": "object",
+          "description": "Transforms this bounding box by the given 4x4 transformation matrix.",
+          "properties": {
+            "matrix": { "$ref": "#/$defs/Matrix4", "description": "The transformation matrix." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "clampPoint": {
+          "type": "object",
+          "description": "Clamps the given point within the bounds of this box.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "The point to clamp." },
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "clone": {
+          "type": "object",
+          "description": "Returns a new box with copied values from this instance.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "containsBox": {
+          "type": "object",
+          "description": "Returns true if this bounding box includes the entirety of the given bounding box. If this box and the given one are identical, this function also returns true.",
+          "properties": {
+            "box": { "$ref": "#", "description": "The bounding box to test." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "containsPoint": {
+          "type": "object",
+          "description": "Returns true if the given point lies within or on the boundaries of this box.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "The point to test." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copies the values of the given box to this instance.",
+          "properties": {
+            "box": { "$ref": "#", "description": "The box to copy." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "distanceToPoint": {
+          "type": "object",
+          "description": "Returns the euclidean distance from any edge of this box to the specified point. If the given point lies inside of this box, the distance will be 0.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "The point to compute the distance to." },
+            "returns": { "type": "number" }
+          }
+        },
+        "equals": {
+          "type": "object",
+          "description": "Returns true if this bounding box is equal with the given one.",
+          "properties": {
+            "box": { "$ref": "#", "description": "The box to test for equality." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "expandByObject": {
+          "type": "object",
+          "description": "Expands the boundaries of this box to include the given 3D object and its children, accounting for the object's, and children's, world transforms. The function may result in a larger box than strictly necessary (unless the precise parameter is set to true).",
+          "properties": {
+            "object": { "type": "object", "description": "The 3D object that should expand the bounding box." },
+            "precise": { "type": "boolean", "description": "If set to true, the method expands the bounding box as little as necessary at the expense of more computation.", "default": false },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "expandByPoint": {
+          "type": "object",
+          "description": "Expands the boundaries of this box to include the given point.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "The point that should be included by the bounding box." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "expandByScalar": {
+          "type": "object",
+          "description": "Expands each dimension of the box by the given scalar. If negative, the dimensions of the box will be contracted.",
+          "properties": {
+            "scalar": { "type": "number", "description": "The scalar value that should expand the bounding box." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "expandByVector": {
+          "type": "object",
+          "description": "Expands this box equilaterally by the given vector. The width of this box will be expanded by the x component of the vector in both directions. The height of this box will be expanded by the y component of the vector in both directions. The depth of this box will be expanded by the z component of the vector in both directions.",
+          "properties": {
+            "vector": { "$ref": "#/$defs/Vector3", "description": "The vector that should expand the bounding box." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "fromArray": {
+          "type": "object",
+          "description": "Returns a serialized structure of the bounding box.",
+          "properties": {
+            "array": { "type": "array", "description": "The serialized json to set the box from." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "getBoundingSphere": {
+          "type": "object",
+          "description": "Returns a bounding sphere that encloses this bounding box.",
+          "properties": {
+            "target": { "$ref": "#/$defs/Sphere", "description": "The target sphere that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Sphere" }
+          }
+        },
+        "getCenter": {
+          "type": "object",
+          "description": "Returns the center point of this box.",
+          "properties": {
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "getParameter": {
+          "type": "object",
+          "description": "Returns a point as a proportion of this box's width, height and depth.",
+          "properties": {
+            "point": { "$ref": "#/$defs/Vector3", "description": "A point in 3D space." },
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "getSize": {
+          "type": "object",
+          "description": "Returns the dimensions of this box.",
+          "properties": {
+            "target": { "$ref": "#/$defs/Vector3", "description": "The target vector that is used to store the method's result." },
+            "returns": { "$ref": "#/$defs/Vector3" }
+          }
+        },
+        "intersect": {
+          "type": "object",
+          "description": "Computes the intersection of this bounding box and the given one, setting the upper bound of this box to the lesser of the two boxes' upper bounds and the lower bound of this box to the greater of the two boxes' lower bounds. If there's no overlap, makes this box empty.",
+          "properties": {
+            "box": { "$ref": "#", "description": "The bounding box to intersect with." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "intersectsBox": {
+          "type": "object",
+          "description": "Returns true if the given bounding box intersects with this bounding box.",
+          "properties": {
+            "box": { "$ref": "#", "description": "The bounding box to test." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "intersectsPlane": {
+          "type": "object",
+          "description": "Returns true if the given plane intersects with this bounding box.",
+          "properties": {
+            "plane": { "$ref": "#/$defs/Plane", "description": "The plane to test." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "intersectsSphere": {
+          "type": "object",
+          "description": "Returns true if the given bounding sphere intersects with this bounding box.",
+          "properties": {
+            "sphere": { "$ref": "#/$defs/Sphere", "description": "The bounding sphere to test." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "intersectsTriangle": {
+          "type": "object",
+          "description": "Returns true if the given triangle intersects with this bounding box.",
+          "properties": {
+            "triangle": { "$ref": "#/$defs/Triangle", "description": "The triangle to test." },
+            "returns": { "type": "boolean" }
+          }
+        },
+        "isEmpty": {
+          "type": "object",
+          "description": "Returns true if this box includes zero points within its bounds. Note that a box with equal lower and upper bounds still includes one point, the one both bounds share.",
+          "properties": {
+            "returns": { "type": "boolean" }
+          }
+        },
+        "makeEmpty": {
+          "type": "object",
+          "description": "Makes this box empty which means in encloses a zero space in 3D.",
+          "properties": {
+            "returns": { "$ref": "#" }
+          }
+        },
+        "set": {
+          "type": "object",
+          "description": "Sets the lower and upper boundaries of this box. Please note that this method only copies the values from the given objects.",
+          "properties": {
+            "min": { "$ref": "#/$defs/Vector3", "description": "The lower boundary of the box." },
+            "max": { "$ref": "#/$defs/Vector3", "description": "The upper boundary of the box." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromArray": {
+          "type": "object",
+          "description": "Sets the upper and lower bounds of this box so it encloses the position data in the given array.",
+          "properties": {
+            "array": { "type": "array", "description": "An array holding 3D position data." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromBufferAttribute": {
+          "type": "object",
+          "description": "Sets the upper and lower bounds of this box so it encloses the position data in the given buffer attribute.",
+          "properties": {
+            "attribute": { "type": "object", "description": "A buffer attribute holding 3D position data." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromCenterAndSize": {
+          "type": "object",
+          "description": "Centers this box on the given center vector and sets this box's width, height and depth to the given size values.",
+          "properties": {
+            "center": { "$ref": "#/$defs/Vector3", "description": "The center of the box." },
+            "size": { "$ref": "#/$defs/Vector3", "description": "The x, y and z dimensions of the box." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromObject": {
+          "type": "object",
+          "description": "Computes the world-axis-aligned bounding box for the given 3D object (including its children), accounting for the object's, and children's, world transforms. The function may result in a larger box than strictly necessary.",
+          "properties": {
+            "object": { "type": "object", "description": "The 3D object to compute the bounding box for." },
+            "precise": { "type": "boolean", "description": "If set to true, the method computes the smallest world-axis-aligned bounding box at the expense of more computation.", "default": false },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "setFromPoints": {
+          "type": "object",
+          "description": "Sets the upper and lower bounds of this box so it encloses the position data in the given array.",
+          "properties": {
+            "points": { "type": "array", "items": { "$ref": "#/$defs/Vector3" }, "description": "An array holding 3D position data as instances of Vector3." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "toArray": {
+          "type": "object",
+          "description": "Returns a serialized structure of the bounding box.",
+          "properties": {
+            "returns": { "type": "array" }
+          }
+        },
+        "translate": {
+          "type": "object",
+          "description": "Adds the given offset to both the upper and lower bounds of this bounding box, effectively moving it in 3D space.",
+          "properties": {
+            "offset": { "$ref": "#/$defs/Vector3", "description": "The offset that should be used to translate the bounding box." },
+            "returns": { "$ref": "#" }
+          }
+        },
+        "union": {
+          "type": "object",
+          "description": "Computes the union of this box and another and the given one, setting the upper bound of this box to the greater of the two boxes' upper bounds and the lower bound of this box to the lesser of the two boxes' lower bounds.",
+          "properties": {
+            "box": { "$ref": "#", "description": "The bounding box that will be unioned with this instance." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "description": "A 3D vector.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
+    "Matrix4": {
+      "type": "object",
+      "description": "A 4x4 matrix."
+    },
+    "Sphere": {
+      "type": "object",
+      "description": "An analytical 3D sphere defined by a center and radius."
+    },
+    "Plane": {
+      "type": "object",
+      "description": "A two dimensional surface that extends infinitely in 3D space."
+    },
+    "Triangle": {
+      "type": "object",
+      "description": "A geometric triangle as defined by three vectors."
+    }
+  }
+}

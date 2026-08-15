@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Objects/InstancedMesh.serialization.schema.json",
+  "title": "InstancedMesh (Serialization)",
+  "description": "JSON serialization format produced by InstancedMesh.toJSON().",
+  "type": "object",
+  "required": ["uuid", "type"],
+  "properties": {
+    "uuid": { "type": "string", "description": "The UUID of the instanced mesh." },
+    "type": { "type": "string", "description": "The class type name." },
+    "name": { "type": "string", "description": "The name of the instanced mesh." },
+    "geometry": { "type": "string", "description": "The UUID of the geometry." },
+    "material": { "type": "string", "description": "The UUID of the material." },
+    "count": { "type": "number", "description": "The number of instances." }
+  },
+  "$defs": {}
+}

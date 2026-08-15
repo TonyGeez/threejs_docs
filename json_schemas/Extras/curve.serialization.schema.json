@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Extras/Curve.serialization.schema.json",
+  "title": "Curve (Serialization)",
+  "description": "JSON serialization format produced by Curve.toJSON().",
+  "type": "object",
+  "required": ["type"],
+  "properties": {
+    "type": { "type": "string", "description": "The type property is used for detecting the object type in context of serialization/deserialization." },
+    "arcLengthDivisions": { "type": "number", "description": "This value determines the amount of divisions when calculating the cumulative segment lengths of a curve via Curve#getLengths." }
+  },
+  "$defs": {}
+}

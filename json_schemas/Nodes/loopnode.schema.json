@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Nodes/LoopNode.schema.json",
+  "title": "LoopNode",
+  "description": "This module offers a variety of ways to implement loops in TSL. In it's basic form it's:",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "LoopNode" },
+    "extends": { "const": "Node" },
+    "source": { "const": "src/nodes/utils/LoopNode.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new loop node.",
+      "properties": {
+        "params": {
+          "type": "array",
+          "description": "Depending on the loop type, array holds different parameterization values for the loop."
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {}
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "getProperties": {
+          "type": "object",
+          "description": "Returns properties about this node.",
+          "properties": {
+            "builder": { "type": "object", "description": "The current node builder." },
+            "returns": { "type": "object" }
+          }
+        },
+        "getVarName": {
+          "type": "object",
+          "description": "Returns a loop variable name based on an index. The pattern is 0 = i, 1= j, 2= k and so on.",
+          "properties": {
+            "returns": { "type": "string" }
+          }
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}

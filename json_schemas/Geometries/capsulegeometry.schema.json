@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Geometries/CapsuleGeometry.schema.json",
+  "title": "CapsuleGeometry",
+  "description": "A geometry class for representing a capsule.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "CapsuleGeometry" },
+    "extends": { "const": "BufferGeometry" },
+    "source": { "const": "src/geometries/CapsuleGeometry.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new capsule geometry.",
+      "properties": {
+        "radius": {
+          "type": "number",
+          "description": "Radius of the capsule.",
+          "default": 1
+        },
+        "height": {
+          "type": "number",
+          "description": "Height of the middle section.",
+          "default": 1
+        },
+        "capSegments": {
+          "type": "number",
+          "description": "Number of curve segments used to build each cap.",
+          "default": 4
+        },
+        "radialSegments": {
+          "type": "number",
+          "description": "Number of segmented faces around the circumference of the capsule. Must be an integer >= 3.",
+          "default": 8
+        },
+        "heightSegments": {
+          "type": "number",
+          "description": "Number of rows of faces along the height of the middle section. Must be an integer >= 1.",
+          "default": 1
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "Holds the constructor parameters that have been used to generate the geometry. Any modification after instantiation does not change the geometry."
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {}
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {
+        "fromJSON": {
+          "type": "object",
+          "description": "Factory method for creating an instance of this class from the given JSON object.",
+          "properties": {
+            "data": { "type": "object", "description": "A JSON object representing the serialized geometry." },
+            "returns": { "$ref": "#" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {}
+}

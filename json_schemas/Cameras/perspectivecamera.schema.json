@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threejs.org/schemas/Cameras/PerspectiveCamera.schema.json",
+  "title": "PerspectiveCamera",
+  "description": "Camera that uses perspective projection. This projection mode is designed to mimic the way the human eye sees. It is the most common projection mode used for rendering a 3D scene.",
+  "type": "object",
+  "required": ["className"],
+  "properties": {
+    "className": { "const": "PerspectiveCamera" },
+    "extends": { "const": "Camera" },
+    "source": { "const": "src/cameras/PerspectiveCamera.js" },
+    "constructor": {
+      "type": "object",
+      "description": "Constructs a new perspective camera.",
+      "properties": {
+        "fov": {
+          "type": "number",
+          "description": "The vertical field of view.",
+          "default": 50
+        },
+        "aspect": {
+          "type": "number",
+          "description": "The aspect ratio.",
+          "default": 1
+        },
+        "near": {
+          "type": "number",
+          "description": "The camera's near plane.",
+          "default": 0.1
+        },
+        "far": {
+          "type": "number",
+          "description": "The camera's far plane.",
+          "default": 2000
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "aspect": {
+          "type": "number",
+          "description": "The aspect ratio, usually the canvas width / canvas height.",
+          "default": 1
+        },
+        "far": {
+          "type": "number",
+          "description": "The camera's far plane. Must be greater than the current value of PerspectiveCamera#near.",
+          "default": 2000
+        },
+        "filmGauge": {
+          "type": "number",
+          "description": "Film size used for the larger axis. Default is 35 (millimeters). This parameter does not influence the projection matrix unless PerspectiveCamera#filmOffset is set to a nonzero value.",
+          "default": 35
+        },
+        "filmOffset": {
+          "type": "number",
+          "description": "Horizontal off-center offset in the same unit as PerspectiveCamera#filmGauge.",
+          "default": 0
+        },
+        "focus": {
+          "type": "number",
+          "description": "Object distance used for stereoscopy and depth-of-field effects. This parameter does not influence the projection matrix unless a StereoCamera is being used.",
+          "default": 10
+        },
+        "fov": {
+          "type": "number",
+          "description": "The vertical field of view, from bottom to top of view, in degrees.",
+          "default": 50
+        },
+        "isPerspectiveCamera": {
+          "type": "boolean",
+          "description": "This flag can be used for type testing.",
+          "default": true
+        },
+        "near": {
+          "type": "number",
+          "description": "The camera's near plane. The valid range is greater than 0 and less than the current value of PerspectiveCamera#far. Note that, unlike for the OrthographicCamera, 0 is not a valid value for a perspective camera's near plane.",
+          "default": 0.1
+        },
+        "view": {
+          "type": "object",
+          "description": "Represents the frustum window specification. This property should not be edited directly but via PerspectiveCamera#setViewOffset and PerspectiveCamera#clearViewOffset.",
+          "default": null
+        },
+        "zoom": {
+          "type": "number",
+          "description": "The zoom factor of the camera.",
+          "default": 1
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "properties": {
+        "clearViewOffset": {
+          "type": "object",
+          "description": "Removes the view offset from the projection matrix."
+        },
+        "getEffectiveFOV": {
+          "type": "object",
+          "description": "Returns the current vertical field of view angle in degrees considering PerspectiveCamera#zoom.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "getFilmHeight": {
+          "type": "object",
+          "description": "Returns the height of the image on the film. If PerspectiveCamera#aspect is greater than or equal to one (landscape format), the result equals PerspectiveCamera#filmGauge.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "getFilmWidth": {
+          "type": "object",
+          "description": "Returns the width of the image on the film. If PerspectiveCamera#aspect is greater than or equal to one (landscape format), the result equals PerspectiveCamera#filmGauge.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "getFocalLength": {
+          "type": "object",
+          "description": "Returns the focal length from the current PerspectiveCamera#fov and PerspectiveCamera#filmGauge.",
+          "properties": {
+            "returns": { "type": "number" }
+          }
+        },
+        "getViewBounds": {
+          "type": "object",
+          "description": "Computes the 2D bounds of the camera's viewable rectangle at a given distance along the viewing direction. Sets minTarget and maxTarget to the coordinates of the lower-left and upper-right corners of the view rectangle.",
+          "properties": {
+            "distance": { "type": "number", "description": "The viewing distance." },
+            "minTarget": { "type": "object", "description": "The lower-left corner of the view rectangle is written into this vector." },
+            "maxTarget": { "type": "object", "description": "The upper-right corner of the view rectangle is written into this vector." }
+          }
+        },
+        "getViewSize": {
+          "type": "object",
+          "description": "Computes the width and height of the camera's viewable rectangle at a given distance along the viewing direction.",
+          "properties": {
+            "distance": { "type": "number", "description": "The viewing distance." },
+            "target": { "type": "object", "description": "The target vector that is used to store result where x is width and y is height." }
+          }
+        },
+        "setFocalLength": {
+          "type": "object",
+          "description": "Sets the FOV by focal length in respect to the current PerspectiveCamera#filmGauge. The default film gauge is 35, so that the focal length can be specified for a 35mm (full frame) camera. Values for focal length and film gauge must have the same unit.",
+          "properties": {
+            "focalLength": { "type": "number", "description": "The focal length." }
+          }
+        },
+        "setViewOffset": {
+          "type": "object",
+          "description": "Sets an offset in a larger frustum. This is useful for multi-window or multi-monitor/multi-machine setups. For example, if you have 3x2 monitors and each monitor is 1920x1080 and the monitors are in grid like this then for each monitor you would call it like this: Note there is no reason monitors have to be the same size or in a grid.",
+          "properties": {
+            "fullWidth": { "type": "number", "description": "The full width of multiview setup." },
+            "fullHeight": { "type": "number", "description": "The full height of multiview setup." },
+            "x": { "type": "number", "description": "The horizontal offset of the subcamera." },
+            "y": { "type": "number", "description": "The vertical offset of the subcamera." },
+            "width": { "type": "number", "description": "The width of subcamera." },
+            "height": { "type": "number", "description": "The height of subcamera." }
+          }
+        },
+        "updateProjectionMatrix": {
+          "type": "object",
+          "description": "Updates the camera's projection matrix. Must be called after any change of camera properties."
+        }
+      }
+    },
+    "staticMethods": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "$defs": {}
+}
